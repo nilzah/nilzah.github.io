@@ -156,9 +156,11 @@
 .is-embed .foot { display: none !important; }
 
 /* ==========================================================
-   PHONES — the stage unwinds into a single column
+   NARROWER THAN A FULL DESKTOP — the stage unwinds into a
+   single column. The artboard's absolute coordinates only
+   hold at desktop width, so below that everything flows.
    ========================================================== */
-@media (max-width: 900px) {
+@media (max-width: 999px) {
   .stage, .certs-stage { position: static; height: auto; margin-top: 0; }
 
   .title, .intro, .rule-in, .ctrl-k, .opt, .dash, .dl-t, .dl-ico,
@@ -197,4 +199,41 @@
   .cert-n, .cert-d { font-size: 15px; line-height: 1.45; }
 
   .foot { margin-top: 52px; }
+}
+
+/* ==========================================================
+   COMPACT — the flowed stage, sized against the 1250 canvas
+   so it sits beside the site's compact tier rather than
+   jumping to phone type.
+   ========================================================== */
+@media (max-width: 999px) and (min-width: 600px) {
+  .title { font-size: calc(150 * var(--u)); line-height: calc(144 * var(--u));
+           margin: calc(70 * var(--u)) 0 calc(36 * var(--u)); }
+  .intro { font-size: calc(26 * var(--u)); line-height: calc(31 * var(--u));
+           margin-bottom: calc(60 * var(--u)); }
+
+  .ctrl-grp { padding: calc(34 * var(--u)) 0; }
+  .ctrl-k { font-size: calc(22 * var(--u)); margin-bottom: calc(20 * var(--u)); }
+  .opt { font-size: calc(30 * var(--u)); line-height: calc(44 * var(--u)); padding: calc(6 * var(--u)) 0; }
+
+  .dl-link { gap: calc(26 * var(--u)); padding: calc(30 * var(--u)) 0;
+             margin: calc(14 * var(--u)) 0 calc(26 * var(--u)); }
+  .dl-t { font-size: calc(27 * var(--u)); line-height: calc(33 * var(--u)); }
+  .dl-ico { width: calc(66 * var(--u)) !important; height: calc(66 * var(--u)); }
+  .dl-ico svg { width: calc(40 * var(--u)); height: calc(40 * var(--u)); }
+  .tailored { font-size: calc(24 * var(--u)); margin-bottom: calc(54 * var(--u)); }
+
+  .stage .sec-h, #h-cert { font-size: calc(50 * var(--u)); line-height: calc(52 * var(--u));
+                           margin-bottom: calc(22 * var(--u)); }
+  .stage .sec-rule, #sr3 { height: calc(4 * var(--u)); margin-bottom: calc(40 * var(--u)); }
+  .pairs-m { gap: calc(60 * var(--u)); margin-bottom: calc(40 * var(--u)); }
+  .pair-k { font-size: calc(22 * var(--u)); margin-bottom: calc(10 * var(--u)); }
+  .pair-v { font-size: calc(26 * var(--u)); }
+  .sum-p { font-size: calc(27 * var(--u)); line-height: calc(33 * var(--u)); }
+
+  .cert { margin-bottom: calc(44 * var(--u)); }
+  .cert-y { font-size: calc(22 * var(--u)); margin-bottom: calc(10 * var(--u)); }
+  .cert-n, .cert-d { font-size: calc(26 * var(--u)); line-height: calc(32 * var(--u)); }
+
+  .foot { margin-top: calc(90 * var(--u)); }
 }

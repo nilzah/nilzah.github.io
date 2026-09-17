@@ -133,7 +133,7 @@ a { color: inherit; text-decoration: none; }
    SECTION — heading in the left column, rule bleeding right
    ========================================================== */
 .sec { display: grid; gap: calc(34 * var(--u)); padding-block: calc(110 * var(--u)) 0; }
-@media (min-width: 62rem) {
+@media (min-width: 1000px) {
   .sec { grid-template-columns: calc(831 * var(--u)) minmax(0, 1fr); gap: 0; }
 }
 .sec-h {
@@ -314,9 +314,60 @@ a { color: inherit; text-decoration: none; }
 .foot-soc:hover { color: var(--accent); transform: translateY(calc(-3 * var(--u))); }
 
 /* ==========================================================
+   NARROWER THAN A FULL DESKTOP
+   Shared by the compact and phone tiers: the two-column
+   section becomes one column, and fixed widths let go.
+   ========================================================== */
+@media (max-width: 999px) {
+  .sec { grid-template-columns: 1fr; gap: calc(20 * var(--u)); padding-top: calc(80 * var(--u)); }
+  .sec-rule { margin-bottom: calc(40 * var(--u)); }
+  .lead { width: auto; }
+  .statement { max-width: none; }
+  .sec-body p { max-width: none; }
+}
+
+/* ==========================================================
+   COMPACT — a laptop half-screen, a small window, a tablet.
+   The artboard is redrawn against a 1250 canvas instead of
+   1920, so type stays readable, and the cards go fluid with
+   their insides measured as proportions of the card. That
+   keeps the notches, the tick and the connectors, which is
+   the whole character of the thing.
+   ========================================================== */
+@media (max-width: 999px) and (min-width: 600px) {
+  /* capped so type does not balloon just under the breakpoint */
+  :root { --u: calc(min(100vw, 960px) / 1250); }
+
+  /* the big word is sized against the viewport, not the canvas,
+     because it is the one line that must never wrap or overflow */
+  .foot-big { font-size: calc(100vw / 6.4); line-height: 1.02; }
+
+  .cards { margin-top: calc(50 * var(--u));
+           padding-left: calc(53 * var(--u)); padding-right: calc(52 * var(--u)); }
+
+  .card { width: auto; min-height: calc(420 * var(--u)); margin-bottom: calc(26 * var(--u)); }
+  .card.short { min-height: calc(360 * var(--u)); }
+  .card.o1 { margin-left: calc(30 * var(--u)); margin-right: 0; }
+  .card.o2 { margin-left: 0; margin-right: calc(30 * var(--u)); }
+  .card.o3 { margin-left: calc(52 * var(--u)); margin-right: 0; }
+
+  /* proportions of the card, so the silhouette is the artboard's */
+  .c-cat   { left: 1.5%; }
+  .c-date  { right: 2.3%; }
+  .c-left  { left: 1.7%; width: 37.4%; top: calc(150 * var(--u)); }
+  .c-tick  { left: 41%; top: calc(210 * var(--u)); height: calc(110 * var(--u)); }
+  .c-right { margin-left: 41.1%; width: 54%;
+             padding-top: calc(330 * var(--u)); padding-bottom: calc(100 * var(--u)); }
+  .card.short .c-right { padding-top: calc(270 * var(--u)); padding-bottom: calc(80 * var(--u)); }
+  .card.short .c-tick { top: calc(150 * var(--u)); }
+
+  .trans { margin: calc(50 * var(--u)) 0 calc(70 * var(--u)) calc(83 * var(--u)); width: auto; }
+}
+
+/* ==========================================================
    PHONES
    ========================================================== */
-@media (max-width: 900px) {
+@media (max-width: 599px) {
   :root { --u: 1px; }
   .board { padding-inline: 20px; }
   .wrap { padding-inline: 0; }

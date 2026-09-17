@@ -197,8 +197,18 @@ Development</button>
         (bits[1] ? '<span class="cert-d">' + esc(bits[1]) + "</span>" : "") +
       "</div>";
     }).join("");
-    document.querySelector(".certs-stage").style.height =
-      "calc(" + (107 + list.length * 181) + " * var(--u))";
+    certsHeight = 107 + list.length * 181;
+    sizeCerts();
+  }
+
+  // The certificates block is only an absolute stage at desktop width.
+  // Below that it flows, so the measured height has to come back off.
+  var certsHeight = 0;
+  function sizeCerts() {
+    var el = document.querySelector(".certs-stage");
+    el.style.height = window.innerWidth >= 1000
+      ? "calc(" + certsHeight + " * var(--u))"
+      : "";
   }
 
   /* ---------- download row and confirmation line ---------- */
@@ -255,7 +265,7 @@ Development</button>
 
   var rt;
   window.addEventListener("resize", function () {
-    clearTimeout(rt); rt = setTimeout(function () { NZ.layoutTapes(cardHost); postHeight(); }, 120);
+    clearTimeout(rt); rt = setTimeout(function () { sizeCerts(); NZ.layoutTapes(cardHost); postHeight(); }, 120);
   });
 
   if (EMBED) {

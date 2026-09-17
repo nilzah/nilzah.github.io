@@ -93,14 +93,16 @@ window.NZ = (function () {
     host = host || document.querySelector("[data-cards]");
     if (!host) return;
     host.querySelectorAll(".tape").forEach(function (t) { t.remove(); });
-    if (window.innerWidth <= 900) return;
+    if (window.innerWidth <= 599) return;
 
-    var u = unit();
     var cards = Array.prototype.slice.call(host.querySelectorAll(".card"));
 
     cards.forEach(function (c, i) {
       var next = cards[i + 1];
       if (!next) return;
+      // Measure against the card itself, not the viewport, so the connector
+      // keeps the same proportions whichever tier the page is in.
+      var u = c.offsetWidth / 1325;
       var from = c.dataset.lens || "research";
       var to = next.dataset.lens || from;
       var start = c.offsetTop + c.offsetHeight - 52 * u;
@@ -112,7 +114,9 @@ window.NZ = (function () {
       t.setAttribute("aria-hidden", "true");
       t.style.left = x + "px";
       t.style.top = start + "px";
-      t.style.height = Math.max(120 * u, end - start) + "px";
+      t.style.width = 32 * u + "px";
+      t.style.borderRadius = "0 0 " + 16 * u + "px " + 16 * u + "px";
+      t.style.height = Math.max(90 * u, end - start) + "px";
       t.style.background = (from === to) ? CAT[from]
         : "linear-gradient(to bottom, " + CAT[from] + ", " + CAT[to] + ")";
       host.appendChild(t);
