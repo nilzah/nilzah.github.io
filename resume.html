@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resume — Niloofar Zahirisorouri</title>
+<meta name="description" content="Resume and selected work for Niloofar Zahirisorouri, UX researcher. Adapts to what you came to see, and downloads as a PDF.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/core.css">
+<link rel="stylesheet" href="assets/css/resume.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="board" id="main">
+
+  <div data-header></div>
+
+  <!-- ============ stage: title, control, summary ============ -->
+  <div class="stage">
+
+    <h1 class="title">Resume</h1>
+    <p class="intro" data-intro></p>
+
+    <!-- adaptive control -->
+    <span class="rule-in draw" id="r1" aria-hidden="true"></span>
+    <p class="ctrl-k rise" id="k1">Visiting as</p>
+    <div role="group" aria-label="Visiting as" data-grp="who">
+      <button class="opt rise" id="o-recruiter" type="button" data-val="recruiter" aria-pressed="false">Recruiter</button>
+      <button class="opt rise" id="o-peer"      type="button" data-val="peer"      aria-pressed="false">Peer</button>
+    </div>
+
+    <span class="rule-in draw" id="r2" aria-hidden="true"></span>
+    <p class="ctrl-k rise" id="k2">Interested in</p>
+    <div role="group" aria-label="Interested in" data-grp="interest">
+      <button class="opt rise" id="o-research" type="button" data-val="research" aria-pressed="false">Research &amp;
+Development</button>
+      <button class="opt rise" id="o-design"   type="button" data-val="design"   aria-pressed="false">Design</button>
+      <button class="opt rise" id="o-all"      type="button" data-val="all"      aria-pressed="true">Show me all</button>
+    </div>
+
+    <span class="dash draw" id="d1" aria-hidden="true"></span>
+    <a class="dl-link" data-cv href="#" download>
+      <p class="dl-t rise" data-cv-label></p>
+      <span class="dl-ico rise" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"><path d="M6 6 18 18M18 9v9H9"/></svg>
+      </span>
+    </a>
+    <span class="dash draw-r" id="d2" aria-hidden="true"></span>
+
+    <p class="tailored rise" data-tailored role="status" aria-live="polite"></p>
+
+    <!-- summary -->
+    <h2 class="sec-h rise" id="h-sum">Summary</h2>
+    <span class="sec-rule draw-r" id="sr1" aria-hidden="true"></span>
+    <p class="pair-k rise" id="pk1">LOCATION</p>
+    <p class="pair-v rise" id="pv1" data-loc></p>
+    <p class="pair-k rise" id="pk2">LANGUAGES</p>
+    <p class="pair-v rise" id="pv2" data-langs></p>
+    <p class="sum-p rise" data-summary></p>
+
+    <!-- experiences heading -->
+    <h2 class="sec-h rise" id="h-exp">Experiences</h2>
+    <span class="sec-rule draw-r" id="sr2" aria-hidden="true"></span>
+  </div>
+
+  <!-- ============ experience cards ============ -->
+  <div class="cards" data-cards></div>
+
+  <!-- ============ certificates ============ -->
+  <div class="certs-stage">
+    <h2 id="h-cert" class="rise">Certificates</h2>
+    <span id="sr3" class="draw-r" aria-hidden="true"></span>
+    <div data-certs></div>
+  </div>
+
+  <div data-footer></div>
+</div>
+
+<script src="assets/js/content.js"></script>
+<script src="assets/js/core.js"></script>
+<script>
+(function () {
+  "use strict";
+  var R = SITE.resume;
+  var esc = NZ.esc;
+  var board = document.querySelector(".board");
+  var cardHost = document.querySelector("[data-cards]");
+
+  /* ---------- embed mode ----------
+     ?embed=1 (or simply being inside an iframe) hides this page's own
+     header and footer and streams the page height to the parent, so the
+     Framer page shows the resume with no inner scrollbar. */
+  var EMBED = new URLSearchParams(location.search).get("embed") === "1" ||
+              (function () { try { return window.self !== window.top; } catch (e) { return true; } })();
+  if (EMBED) document.documentElement.classList.add("is-embed");
+
+  var lastH = 0;
+  function postHeight() {
+    if (!EMBED) return;
+    // Measure the content, not the document. Once the parent sizes the
+    // iframe, scrollHeight can never report smaller than that height.
+    var h = Math.ceil(board.getBoundingClientRect().height);
+    if (Math.abs(h - lastH) < 2) return;
+    lastH = h;
+    try { parent.postMessage({ type: "nz-resume-height", height: h }, "*"); } catch (e) {}
+  }
+
+  /* ---------- the visitor's choice, shared with the rest of the site ---------- */
+  var state = NZ.getView();
+  var LABEL = { research: "Research &amp; Development", design: "Design" };
+
+  /* ---------- static text ---------- */
+  document.querySelector("[data-intro]").textContent =
+    "This page adapts. Tell it who you are and what you came for, and it will lead with the relevant parts. Nothing is ever hidden, and the PDF changes to match.";
+  document.querySelector("[data-loc]").textContent = SITE.location + ".";
+  document.querySelector("[data-langs]").textContent = SITE.languages;
+
+  /* ---------- cards ---------- */
+  function card(e, i, isDesign) {
+    var on = state.interest === "all" || (e.interests || []).indexOf(state.interest) > -1;
+    // A recruiter sees the top two lines with the rest one click away.
+    // Everyone else sees the whole entry.
+    var cut = state.who === "recruiter" ? 2 : e.bullets.length;
+    var proj = SITE.projects.find(function (p) { return p.slug === e.project; });
+
+    var bullets = e.bullets.map(function (b, n) {
+      return '<li' + (n >= cut ? ' class="hid"' : "") + ">" + esc(b) + "</li>";
+    }).join("");
+
+    return '<article class="card ' + NZ.OFF[i % 3] + (isDesign ? " olive" : "") + (on ? "" : " off") +
+      '" data-lens="' + e.lens + '">' +
+      '<p class="c-cat">' + esc(e.cat).replace(/ &amp; /, " &amp;\n") + "</p>" +
+      '<p class="c-date">' + esc(e.dates).replace(/\s*–\s*/, "-") + "</p>" +
+      '<div class="c-left">' +
+        '<h3 class="c-title">' + esc(e.title).replace(/,\s+/, ",\n") + "</h3>" +
+        '<p class="c-org">' + esc(e.org).replace(/\s+(\S+)$/, " $1") + "</p>" +
+      "</div>" +
+      '<span class="c-tick" aria-hidden="true"></span>' +
+      '<div class="c-right"><ul class="c-bul">' + bullets + "</ul>" +
+        (cut < e.bullets.length
+          ? '<button class="c-more" type="button" aria-expanded="false">Show more</button>'
+          : "") +
+      "</div>" +
+      (proj
+        ? '<a class="c-go" href="project.html?p=' + encodeURIComponent(proj.slug) +
+          '" aria-label="Read the ' + esc(e.title) + ' case study">' + NZ.ARROW + "</a>"
+        : "") +
+    "</article>";
+  }
+
+  function renderCards() {
+    var first = state.interest === "design" ? "design" : "research";
+    var second = first === "design" ? "research" : "design";
+    var g1 = R.experience.filter(function (x) { return x.lens === first; });
+    var g2 = R.experience.filter(function (x) { return x.lens === second; });
+
+    cardHost.innerHTML =
+      g1.map(function (x, i) { return card(x, i, first === "design"); }).join("") +
+      (g2.length ? '<p class="trans rise">moving to <em>' + LABEL[second] + "</em> experiences …</p>" : "") +
+      g2.map(function (x, i) { return card(x, i, second === "design"); }).join("");
+
+    // Show more / Show less
+    cardHost.querySelectorAll(".c-more").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var open = btn.getAttribute("aria-expanded") === "true";
+        btn.closest(".c-right").querySelectorAll(".c-bul li").forEach(function (li, n) {
+          if (n >= 2) li.classList.toggle("hid", open);
+        });
+        btn.setAttribute("aria-expanded", String(!open));
+        btn.textContent = open ? "Show more" : "Show less";
+        NZ.layoutTapes(cardHost); NZ.observeAll(cardHost); postHeight();
+      });
+    });
+  }
+
+  /* ---------- certificates ---------- */
+  function renderCerts() {
+    var host = document.querySelector("[data-certs]");
+    var list = R.certifications.slice();
+    if (state.interest !== "all") {
+      list.sort(function (a, b) {
+        return ((a.interests || []).indexOf(state.interest) > -1 ? 0 : 1) -
+               ((b.interests || []).indexOf(state.interest) > -1 ? 0 : 1);
+      });
+    }
+    host.innerHTML = list.map(function (c, i) {
+      var year = (c.name.match(/\((\d{4})\)/) || [])[1] || "";
+      var text = c.name.replace(/\s*\(\d{4}\)\s*/, "");
+      var bits = text.split(/,\s*(.+)/);
+      var off = (state.interest !== "all" && (c.interests || []).indexOf(state.interest) === -1) ? ";opacity:.4" : "";
+      return '<div class="cert rise" style="top:calc(' + (107 + i * 181) + ' * var(--u))' + off + '">' +
+        (year ? '<span class="cert-y">' + year + "</span>" : "") +
+        '<span class="cert-n">' + esc(bits[0]) + (bits[1] ? "," : "") + "</span>" +
+        (bits[1] ? '<span class="cert-d">' + esc(bits[1]) + "</span>" : "") +
+      "</div>";
+    }).join("");
+    document.querySelector(".certs-stage").style.height =
+      "calc(" + (107 + list.length * 181) + " * var(--u))";
+  }
+
+  /* ---------- download row and confirmation line ---------- */
+  function renderCV() {
+    var cv = R.cvFiles[state.interest] || R.cvFiles.all;
+    document.querySelector("[data-cv]").setAttribute("href", cv.file);
+    document.querySelector("[data-cv-label]").innerHTML =
+      state.interest === "all"
+        ? "Download the full CV"
+        : "Download CV tailored to <em>" + LABEL[state.interest] + "</em>";
+
+    var t = document.querySelector("[data-tailored]");
+    if (state.interest === "all") {
+      t.innerHTML = state.who
+        ? "OK, showing everything, written for a <em>" + state.who + "</em> :)"
+        : "Showing everything. Pick a category and this page rearranges itself.";
+    } else {
+      t.innerHTML = "OK, content tailored to <em>" + LABEL[state.interest] + "</em> first :)";
+    }
+  }
+
+  function renderSummary() {
+    document.querySelector("[data-summary]").textContent =
+      R.summaries[state.interest] || R.summaries.all;
+  }
+
+  function syncOpts() {
+    document.querySelectorAll("[data-grp]").forEach(function (g) {
+      var k = g.dataset.grp;
+      g.querySelectorAll(".opt").forEach(function (o) {
+        o.setAttribute("aria-pressed", String(o.dataset.val === state[k]));
+      });
+    });
+  }
+
+  function renderAll() {
+    NZ.paint(state.interest);
+    renderSummary(); renderCards(); renderCerts(); renderCV();
+    NZ.observeAll();
+    requestAnimationFrame(function () {
+      NZ.layoutTapes(cardHost); NZ.observeAll(); postHeight();
+    });
+  }
+
+  document.querySelectorAll("[data-grp]").forEach(function (g) {
+    var k = g.dataset.grp;
+    g.addEventListener("click", function (ev) {
+      var o = ev.target.closest(".opt");
+      if (!o) return;
+      state[k] = (state[k] === o.dataset.val && k === "who") ? null : o.dataset.val;
+      NZ.setView(state); syncOpts(); renderAll();
+    });
+  });
+
+  var rt;
+  window.addEventListener("resize", function () {
+    clearTimeout(rt); rt = setTimeout(function () { NZ.layoutTapes(cardHost); postHeight(); }, 120);
+  });
+
+  if (EMBED) {
+    window.addEventListener("load", postHeight);
+    if (typeof ResizeObserver !== "undefined") {
+      new ResizeObserver(postHeight).observe(document.body);
+    } else {
+      setInterval(postHeight, 800);
+    }
+  }
+
+  syncOpts();
+  NZ.boot({ current: "resume.html", accent: state.interest });
+  renderAll();
+})();
+</script>
+</body>
+</html>

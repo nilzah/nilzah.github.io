@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project — Niloofar Zahirisorouri</title>
+<meta name="description" content="Case study: problem, process, results, recommendations.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/core.css">
+<style>
+  .notice { border-left: calc(4 * var(--u)) solid var(--accent); padding: calc(24 * var(--u)) 0 calc(24 * var(--u)) calc(30 * var(--u));
+            margin-top: calc(70 * var(--u)); max-width: calc(1100 * var(--u)); }
+  .notice p { margin: 0; font-size: calc(26 * var(--u)); line-height: calc(30 * var(--u)); color: #cfcac4; }
+  .notice strong { color: var(--white); }
+  .hero-media { margin-top: calc(80 * var(--u)); aspect-ratio: 21/9; overflow: hidden; background: #1a1613; }
+  .hero-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .todo { color: var(--accent); }
+  .gallery { display: grid; gap: calc(40 * var(--u));
+             grid-template-columns: repeat(auto-fit, minmax(calc(300 * var(--u)), 1fr)); }
+  .gallery figure { margin: 0; }
+  .gallery .ph { aspect-ratio: 4/3; background: #1a1613; display: grid; place-items: center;
+                 margin-bottom: calc(16 * var(--u)); overflow: hidden;
+                 font-size: calc(24 * var(--u)); color: var(--grey); }
+  .gallery .ph img { width: 100%; height: 100%; object-fit: cover; }
+  .gallery figcaption { font-size: calc(24 * var(--u)); line-height: calc(28 * var(--u)); color: #b8b3ad; }
+  .gallery figcaption strong { display: block; color: var(--white); font-size: calc(26 * var(--u)); margin-bottom: calc(6 * var(--u)); }
+  @media (max-width: 900px) {
+    .notice { padding: 14px 0 14px 16px; margin-top: 30px; max-width: none; border-left-width: 3px; }
+    .notice p { font-size: 14px; line-height: 1.5; }
+    .hero-media { margin-top: 30px; }
+    .gallery { gap: 20px; }
+    .gallery figcaption, .gallery .ph { font-size: 13px; }
+    .gallery figcaption strong { font-size: 14px; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="board" id="main">
+  <div data-header></div>
+  <div data-project></div>
+  <div data-footer></div>
+</div>
+
+<script src="assets/js/content.js"></script>
+<script src="assets/js/core.js"></script>
+<script>
+(function () {
+  var host = document.querySelector("[data-project]");
+  var slug = new URLSearchParams(location.search).get("p");
+  var idx = SITE.projects.findIndex(function (x) { return x.slug === slug; });
+
+  if (idx === -1) {
+    host.innerHTML = '<section class="wrap"><h1 class="page-title sm">Not found</h1>' +
+      '<p class="lead">That link does not match a project. <a class="ilink" href="work.html">See all projects</a>.</p></section>';
+    NZ.boot({ current: "work.html" });
+    return;
+  }
+
+  var p = SITE.projects[idx];
+  var lens = NZ.lensOf(p);
+  document.title = p.title + " — " + SITE.name;
+  var d = document.querySelector('meta[name="description"]');
+  if (d) d.setAttribute("content", p.subtitle);
+
+  var esc = NZ.esc;
+  function para(t) {
+    if (!t) return "";
+    return String(t).split(/\n\n+/).map(function (chunk) {
+      return '<p class="rise">' + esc(chunk).replace(/\[([^\]]+)\]/g, '<span class="todo">[$1]</span>').replace(/\n/g, "<br>") + "</p>";
+    }).join("");
+  }
+  function sec(id, heading, body) {
+    return '<section class="wrap sec" aria-labelledby="' + id + '">' +
+      '<h2 class="sec-h rise" id="' + id + '">' + esc(heading) + "</h2>" +
+      '<div class="sec-col"><span class="sec-rule draw-r" aria-hidden="true"></span>' +
+      '<div class="sec-body">' + body + "</div></div></section>";
+  }
+
+  /* ---------- meta ---------- */
+  function cell(k, v) {
+    return v ? "<div><dt class='meta-k'>" + esc(k) + "</dt><dd class='meta-v'>" + esc(v) + "</dd></div>" : "";
+  }
+  var meta = '<dl class="meta-row rise">' +
+    cell("Role", p.role) + cell("Scope", p.scope) + cell("Context", p.context) + cell("Year", p.year) +
+    (p.tools && p.tools.length ? cell("Tools and methods", p.tools.join(" · ")) : "") + "</dl>";
+
+  /* ---------- process, as connected cards ---------- */
+  var total = String(p.process.length).padStart(2, "0");
+  var steps = p.process.map(function (s, i) {
+    var n = String(i + 1).padStart(2, "0");
+    var detail = s.detail && s.detail.length
+      ? '<ul class="c-bul" style="margin-top:calc(26 * var(--u))">' +
+        s.detail.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>"
+      : "";
+    var img = s.image
+      ? '<div style="margin-top:calc(26 * var(--u))"><img src="assets/img/' + esc(s.image) +
+        '" alt="" style="width:100%;display:block" onerror="this.parentNode.remove()"></div>'
+      : "";
+    return '<article class="card short ' + NZ.OFF[i % 3] + (lens === "design" ? " olive" : "") +
+        '" data-lens="' + lens + '">' +
+      '<p class="c-cat">Step ' + n + "</p>" +
+      '<p class="c-date">' + n + " / " + total + "</p>" +
+      '<div class="c-left"><h3 class="c-title">' + esc(s.step) + "</h3></div>" +
+      '<span class="c-tick" aria-hidden="true"></span>' +
+      '<div class="c-right"><p class="c-text">' + esc(s.body).replace(/\n\n+/g, "<br><br>") + "</p>" +
+        detail + img + "</div>" +
+    "</article>";
+  }).join("");
+
+  /* ---------- gallery ---------- */
+  var gallery = "";
+  if (p.gallery && p.gallery.length) {
+    gallery = sec("h-gal", "Selected identities",
+      '<div class="gallery rise">' + p.gallery.map(function (g) {
+        return "<figure><div class='ph'>" + (g.image
+          ? '<img src="assets/img/' + esc(g.image) + '" alt="' + esc(g.name) +
+            '" loading="lazy" onerror="this.parentNode.textContent=this.alt;this.remove()">'
+          : esc(g.name)) + "</div><figcaption><strong>" + esc(g.name) + "</strong>" + esc(g.note) + "</figcaption></figure>";
+      }).join("") + "</div>");
+  }
+
+  /* ---------- related projects ---------- */
+  var related = SITE.projects.filter(function (x) {
+    if (x.slug === p.slug) return false;
+    var sharesLens = (x.lens || []).some(function (l) { return (p.lens || []).indexOf(l) > -1; });
+    return sharesLens || x.discipline === p.discipline;
+  }).slice(0, 3);
+
+  host.innerHTML =
+    '<section class="wrap">' +
+      '<p class="eyebrow">' + (p.discipline === "ux" ? "UX" : "Branding") + " · " +
+        (p.lens || []).map(function (l) { return NZ.LENS_LABEL[l]; }).join(" + ") + "</p>" +
+      '<h1 class="page-title sm">' + esc(p.title) + "</h1>" +
+      '<p class="lead" style="text-align:left">' + esc(p.subtitle) + "</p>" +
+      meta +
+      (p.confidential
+        ? '<div class="notice rise"><p><strong>On confidentiality.</strong> ' + esc(p.confidentialNote) + "</p></div>"
+        : "") +
+      (p.hero
+        ? '<div class="hero-media rise"><img src="assets/img/' + esc(p.hero) + '" alt="' + esc(p.title) +
+          '" onerror="this.closest(\'.hero-media\').remove()"></div>'
+        : "") +
+    "</section>" +
+
+    sec("h-prob", p.problem.heading, para(p.problem.body)) +
+
+    '<section class="wrap sec" aria-labelledby="h-proc">' +
+      '<h2 class="sec-h rise" id="h-proc">The process</h2>' +
+      '<div class="sec-col"><span class="sec-rule draw-r" aria-hidden="true"></span>' +
+      '<div class="sec-body"><p class="rise" style="margin-bottom:0">' + total +
+      ' steps, in the order they actually happened.</p></div></div></section>' +
+    '<div class="cards" data-cards>' + steps + "</div>" +
+
+    sec("h-res", p.results.heading, para(p.results.body) +
+      (p.recommendations && p.recommendations.heading
+        ? '<h3 class="rise" style="font-size:calc(34 * var(--u));line-height:calc(36 * var(--u));margin:calc(60 * var(--u)) 0 calc(24 * var(--u))">' +
+          esc(p.recommendations.heading) + "</h3>" + para(p.recommendations.body)
+        : "")) +
+
+    (p.reflection ? sec("h-ref", "Reflection", para(p.reflection)) : "") +
+    gallery +
+
+    (related.length
+      ? '<section class="wrap sec" aria-labelledby="h-rel">' +
+          '<h2 class="sec-h rise" id="h-rel">Related projects</h2>' +
+          '<div class="sec-col"><span class="sec-rule draw-r" aria-hidden="true"></span>' +
+          '<div class="sec-body"><p class="rise" style="margin-bottom:0">Work that shares a discipline or a lens with this one.</p></div></div></section>' +
+        '<div class="cards" data-related>' +
+          related.map(function (x, i) { return NZ.projectCard(x, i); }).join("") +
+        "</div>"
+      : "");
+
+  NZ.boot({ current: "work.html", accent: lens });
+  requestAnimationFrame(function () {
+    NZ.layoutTapes(document.querySelector("[data-cards]"));
+    NZ.layoutTapes(document.querySelector("[data-related]"));
+    NZ.observeAll();
+  });
+})();
+</script>
+</body>
+</html>

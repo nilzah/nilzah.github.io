@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anti-Portfolio — Niloofar Zahirisorouri</title>
+<meta name="description" content="Not the polished work. The moments that were missed, the ideas that fell apart, and what changed because of them.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/core.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="board" id="main">
+  <div data-header></div>
+
+  <section class="wrap">
+    <h1 class="page-title sm">Anti-Portfolio</h1>
+    <div class="lead" data-intro></div>
+  </section>
+
+  <section class="wrap sec" aria-labelledby="h-anti">
+    <h2 class="sec-h rise" id="h-anti">In progress</h2>
+    <div class="sec-col">
+      <span class="sec-rule draw-r" aria-hidden="true"></span>
+      <div class="sec-body" data-entries></div>
+    </div>
+  </section>
+
+  <div data-footer></div>
+</div>
+
+<script src="assets/js/content.js"></script>
+<script src="assets/js/core.js"></script>
+<script>
+(function () {
+  document.querySelector("[data-intro]").innerHTML =
+    SITE.anti.intro.map(function (t) { return "<p>" + NZ.esc(t) + "</p>"; }).join("");
+
+  var host = document.querySelector("[data-entries]");
+  if (!SITE.anti.live || !SITE.anti.entries.length) {
+    host.innerHTML = '<p class="rise">This section is being written. The main ' +
+      '<a class="ilink" href="work.html">projects</a> are live now.</p>';
+  } else {
+    host.innerHTML = SITE.anti.entries.map(function (e) {
+      return '<h3 class="rise">' + NZ.esc(e.title) + "</h3><p class='rise'>" + NZ.esc(e.body) + "</p>";
+    }).join("");
+  }
+  NZ.boot({ current: "" });
+})();
+</script>
+</body>
+</html>
