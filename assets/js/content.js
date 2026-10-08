@@ -207,70 +207,85 @@ const SITE = {
     {
       slug: "oasis-market",
       title: "Oasis Market",
-      subtitle: "Where a four-step buyer journey quietly loses people",
+      /* the line on the Projects card */
+      subtitle: "A usability evaluation of the full buyer journey on an early-stage hot tub marketplace.",
       discipline: "ux",
       lens: ["research"],
       year: "2026",
-      role: "Researcher, mandate through client presentation",
-      scope: "Client mandate, Advanced UX Evaluation, HEC Montréal",
-      context: "HEC Montréal",
-      tools: ["Useberry", "Moderated and unmoderated testing", "Journey mapping"],
-      tags: ["Usability testing", "Buyer journey", "Conversion", "Live product"],
+      context: "Oasis Market, HEC Montréal",
+      tools: ["Useberry", "Qualtrics", "MS Teams"],
+      tags: ["Usability testing", "Buyer journey", "Triangulation", "Live product"],
       featured: true,
-      hero: "oasis-hero.jpg",
 
-      problem: {
-        heading: "The problem",
-        body:
-          "Oasis Market came with an acquisition mandate: they wanted new customers, and the journey from product discovery to purchase decision was not converting them.\n\nThe complication is that a live commercial site gives you analytics telling you where people leave, and almost nothing about why. Drop-off is a location, not a reason."
+      /* ---- this project uses the "sheet" page design ----
+         Dark photo hero, cream page, yellow Summary ticket,
+         numbered study steps, olive Results ticket.
+         Everything below is the text on that page. */
+      layout: "sheet",
+      hero: "oasis-hero.jpg",
+      eyebrow: "UX ·\nResearch & Evaluation",
+      heroSubtitle: "Buyer Journey Assessment:\nFrom Discovery to Purchase Decisions",
+
+      /* left column under the hero. Leave k empty for a line with no label. */
+      meta: [
+        { k: "Scope",  v: "Client project with an\nearly-stage start-up,\nteam of five" },
+        { k: "Client", v: "Oasis Market,\nHEC Montréal,\nCourse Project" },
+        { k: "",       v: "Winter\n2026" }
+      ],
+
+      summary: {
+        heading: "Summary",
+        body: "Oasis Market is an early-stage start-up building the first online marketplace dedicated to hot tubs in North America, bringing listings from many independent retailers into a single platform. The site was already live with its first users, and before scaling up traffic, the Oasis team chose to put it in front of real buyers and see where the journey held up. As a team of five from the MSc in User Experience at HEC Montréal, we planned and ran a usability evaluation of the complete buyer journey, from the first visit to the homepage through to contacting a seller."
       },
 
+      problem: {
+        heading: "The Problem",
+        body: "Oasis had a working platform and a clear ambition, but little evidence yet of how first-time visitors would experience it. What the team needed to know was whether a visitor would understand what Oasis is, find a product that fit their needs, and feel confident enough to take the next step. That confidence matters more than usual here, because a hot tub costs thousands of dollars and most people would normally want to see one in person, or at least speak to a dealer, before committing to it. Asking someone to make that decision online, from a seller they have never heard of, puts a lot of weight on what the site itself communicates."
+      },
+
+      processHeading: "How did the\nstudy go",
       process: [
         {
-          step: "Reading the mandate behind the mandate",
-          body: "The client asked about conversion. Conversion is an outcome, not a research question. Reframed the study around the adoption experience from onboarding through to the point of payment, which is where the behaviour that produces conversion actually happens.",
-          image: ""
+          step: "Framing\nthe questions",
+          body: "We translated the client's concerns into six research questions, each paired with a testable hypothesis, and grouped them under the three stages of the journey: value proposition, browsing and discovery, and trust and decision-making."
         },
         {
-          step: "Mapping the four-step journey",
-          body: "Broke the buyer journey into four defined steps so that friction could be located precisely rather than described generally. A finding attached to a step is actionable; a finding attached to \"the site\" is not.",
-          image: ""
+          step: "Designing\nthe tasks",
+          body: "We built a four-step buyer journey on the live site, made up of six tasks that ran from forming a first impression of the homepage to messaging a seller. Product search was tested twice with the same participants, once using keyword search only and once using filters only, so the two approaches could be compared directly."
         },
         {
-          step: "Testing on the live site",
-          body: "Ran remote moderated sessions on the live Oasis website using Useberry, plus unmoderated testing for volume. Testing on the real product rather than a prototype meant the frictions found were real frictions, not artifacts of a mockup.",
-          image: ""
+          step: "Running\nthe sessions",
+          body: "We recruited sixteen potential hot tub buyers through social media, targeting homeowners over 30, since they are the people most likely to have both the space and the budget for a purchase of this size. Participants' interests matched Oasis's intended market, including athletic training and recovery, home improvement and outdoor living, and hydrotherapy. Each person completed a remote moderated session of 30 to 60 minutes on their own computer, with tasks delivered through a Useberry overlay on the live website and sessions recorded in MS Teams."
         },
         {
-          step: "Behavioural measurement",
-          body: "Captured behavioural patterns across each of the four steps, identifying where users hesitated, backtracked, or abandoned.",
-          image: ""
+          step: "Measuring",
+          body: "We combined behavioural and self-report measures so that each finding could be checked through triangulation.\n\nBehavioural: first-click location, time to first click, hesitations (three seconds or more of cursor inactivity), backtracking, irrelevant clicks, query count, elements consulted, and task success, logged on an observation grid.\nSelf-report: SEQ after each task, WebQual, CSAT, confidence in task completion, and post-test SUS, NPS and purchase likelihood, collected in Qualtrics.\nQualitative: think-aloud on four tasks and a five-question semi-structured interview at the end."
         },
         {
-          step: "Prioritizing, not just listing",
-          body: "Sorted findings by impact and implementation cost rather than delivering a flat list of everything wrong. A client team with limited engineering capacity needs to know what to do first.",
-          image: ""
+          step: "Analysing",
+          body: "We used t-tests to compare conditions such as search against filters, checked scale reliability with Cronbach's alpha, and ran a thematic analysis of the think-aloud and interview data, counting how many participants raised each theme unprompted. Issues were then placed on a severity matrix that weighs how often a problem occurred against its likely impact on conversion."
         },
         {
-          step: "Client presentation",
-          body: "Presented strategic insights and prioritized recommendations directly to the client team, and proposed follow-up design and experiment ideas grounded in the research findings.",
-          image: ""
+          step: "Delivering",
+          body: "The findings went to the client as a prioritized set of recommendations across three time horizons (immediate, one to three months, and three to six months), each linked to the evidence behind it and to published usability research. We also included a technical blueprint for search and filtering and a set of SEO recommendations."
         }
       ],
 
       results: {
         heading: "Results",
-        body: "Findings directly influenced the client's design and development decisions.\n\n[ Niloofar: add the specifics. Which frictions did you find at which step, and what did they change? ]",
-        metrics: []
+        body: "The evaluation was presented to the Oasis team in April 2026. The findings and recommendations belong to the client and are not public, so they are not included here.\n\nIf you are interested in how the study was run or what kind of evidence it produced, I’ll be happy to connect on LinkedIn."
+      },
+      /* any phrase listed here becomes a link wherever it appears on the page */
+      links: { "LinkedIn": "https://linkedin.com/in/nilooz" },
+
+      setsUp: {
+        heading: "What The Work\nSets Up",
+        body: "The report was written to be acted on. Every recommendation carries a priority level, a type (strategic or technical), and the area of the site it affects. The recommendations are organized across three time horizons, so the team can hand technical fixes to developers right away while planning the larger strategic changes that shape how the platform grows."
       },
 
-      recommendations: {
-        heading: "Recommendations",
-        body: "[ What were the prioritized recommendations, and what experiments did you propose? ]"
-      },
-
+      reflectionHeading: "What I took from it",
       reflection:
-        "Testing on a live commercial site is harder to control and worth the trouble. Nothing a participant hit could be dismissed as a prototype problem."
+        "I was involved in every stage of the study, and my main focus was turning the results into recommendations the company could act on. That meant separating what could be fixed within weeks from what needed longer-term thinking, so the report would help Oasis now and still be useful as the platform grows.\n\nThe study was designed around specific tasks and pages, but some of what we observed went beyond any single screen. It touched on what the site communicated about the company's values and identity, and on the distance between how Oasis sees its brand and how participants actually perceived it. This is what I find most interesting about user experience. You can zoom in on one process and measure it carefully, but each person experiences the product as a whole, shaped by their previous experiences and their own values. Finding the common ground across those individual perceptions is where the most useful insights come from."
     },
 
     {

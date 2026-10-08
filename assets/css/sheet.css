@@ -1,0 +1,315 @@
+/* ==========================================================
+   SHEET: the case study design drawn for Oasis Market.
+   A project uses it by setting  layout: "sheet"  in content.js.
+
+   Dark photo hero, cream page, a yellow Summary ticket that
+   hangs off the hero, numbered study steps on black, an olive
+   Results ticket that hangs off the black, and a yellow footer.
+
+   Every number is an artboard pixel (1920 wide), written as
+   calc(n * var(--u)), the same unit core.css uses.
+
+   Type: the artboard sets Montserrat at 114% horizontal scale.
+   As on the rest of the site, each size here is the artboard
+   size x 1.14 or close to it, so text fills about the same
+   width, with slightly more line spacing to stay readable.
+   ========================================================== */
+
+.board.is-sheet {
+  --cream: #f2f2ed;
+  --ink:   #0c0706;
+  --night: #0e0d09;
+  --paper: #ecebe4;          /* body text on black */
+  background: var(--cream);
+}
+
+/* the header sits on top of the photo */
+.board.is-sheet [data-header] { position: absolute; inset: 0 0 auto 0; z-index: 5; }
+.board.is-sheet .nav { font-weight: 300; }
+.board.is-sheet .brand a:hover,
+.board.is-sheet .nav a:hover { color: var(--yellow); }
+
+.sh { font-weight: 300; color: var(--ink); }
+:where(.sh) p { margin: 0; }
+.sh :focus-visible { outline-color: currentColor; }
+
+/* film grain over the dark areas, as on the artboard */
+.sh-grain {
+  position: absolute; inset: 0; pointer-events: none; opacity: .5; mix-blend-mode: screen;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .17 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* text sizes shared across the page */
+.sh-text { font-size: calc(25 * var(--u)); line-height: calc(27.5 * var(--u)); }
+.sh-text p + p { margin-top: calc(27.5 * var(--u)); }
+.sh-h {
+  font-weight: 700; font-size: calc(52 * var(--u)); line-height: calc(48 * var(--u));
+  margin: 0; white-space: pre-line;
+}
+.sh-link { position: relative; display: inline-block; font-weight: 500; }
+.sh-link::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: calc(-1 * var(--u));
+  height: max(1px, calc(1.5 * var(--u))); background: currentColor;
+  transform-origin: left; transition: transform .35s var(--ease);
+}
+.sh-link:hover::after { transform: scaleX(0); transform-origin: right; }
+
+/* a pair of full-width rules with a heading between them */
+.sh-rule { display: block; height: max(1px, calc(2 * var(--u))); background: currentColor; }
+.sh-band { min-height: calc(88 * var(--u)); padding-top: calc(15 * var(--u)); }
+
+/* ==========================================================
+   HERO
+   ========================================================== */
+.sh-hero {
+  position: relative; overflow: hidden; isolation: isolate;
+  min-height: calc(1076 * var(--u));
+  padding: calc(294 * var(--u)) calc(52 * var(--u)) calc(120 * var(--u)) calc(338 * var(--u));
+  background: #060606; color: var(--white);
+}
+.sh-hero-img {
+  position: absolute; inset: -4% 0; z-index: -2;
+  width: 100%; height: 108%; object-fit: cover; object-position: 50% 100%;
+  max-width: none; transform: translate3d(0, var(--py, 0), 0) scale(1);
+  animation: sh-settle 2.4s var(--ease) both;
+  will-change: transform;
+}
+.sh-hero .sh-grain { z-index: -1; }
+@keyframes sh-settle { from { scale: 1.07; filter: brightness(.55); } to { scale: 1; filter: none; } }
+
+.sh-crumb {
+  display: flex; flex-wrap: wrap; align-items: center; gap: calc(34 * var(--u));
+  font-size: calc(33 * var(--u)); line-height: calc(34 * var(--u));
+}
+.sh-crumb a { position: relative; transition: color .25s var(--ease); }
+.sh-crumb a::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: calc(-6 * var(--u));
+  height: max(1px, calc(2 * var(--u))); background: currentColor;
+  transform: scaleX(0); transform-origin: left; transition: transform .35s var(--ease);
+}
+.sh-crumb a:hover { color: var(--yellow); }
+.sh-crumb a:hover::after { transform: scaleX(1); }
+.sh-crumb svg { width: calc(12 * var(--u)); height: calc(20 * var(--u)); flex: none; }
+.sh-crumb [aria-current] { color: var(--yellow); font-weight: 500; }
+
+.sh-eyebrow {
+  margin-top: calc(93 * var(--u)) !important;
+  font-weight: 500; font-size: calc(31 * var(--u)); line-height: calc(31 * var(--u)); white-space: pre-line;
+}
+.sh-title {
+  margin: calc(4 * var(--u)) 0 0 calc(-3 * var(--u)); font-weight: 700;
+  font-size: calc(115 * var(--u)); line-height: calc(110 * var(--u));
+  text-wrap: balance;
+}
+.sh-sub {
+  margin-top: calc(22 * var(--u)) !important;
+  font-weight: 500; font-size: calc(37 * var(--u)); line-height: calc(39 * var(--u)); white-space: pre-line;
+}
+/* the hero text arrives once, on load, so the page is complete at rest */
+.sh-in { animation: sh-in .9s var(--ease) both; animation-delay: var(--d, 0s); }
+@keyframes sh-in { from { opacity: 0; transform: translateY(calc(28 * var(--u))); } }
+
+/* ==========================================================
+   TICKETS: the Summary and Results cards.
+   The notches are real cut-outs, because each ticket hangs
+   across two different backgrounds.
+   ========================================================== */
+.tk {
+  --ny: calc(74 * var(--u));     /* notch top */
+  --nh: calc(31 * var(--u));     /* notch height */
+  --nw: calc(42 * var(--u));     /* notch depth */
+  --nr: calc(15.5 * var(--u));   /* notch rounding */
+  position: relative; z-index: 2;
+  filter: drop-shadow(calc(5 * var(--u)) calc(7 * var(--u)) calc(7 * var(--u)) rgba(0,0,0,.28));
+  transition: translate .5s var(--ease), filter .5s var(--ease),
+              opacity .7s var(--ease), transform .7s var(--ease);
+}
+.tk-face {
+  min-height: calc(580 * var(--u));
+  -webkit-mask:
+    linear-gradient(#000 0 0) 0 0 / 100% var(--ny) no-repeat,
+    linear-gradient(#000 0 0) 0 calc(var(--ny) + var(--nh)) / 100% 100% no-repeat,
+    linear-gradient(#000 0 0) calc(var(--nw) - .5px) 0 / calc(100% - 2 * var(--nw) + 1px) 100% no-repeat,
+    radial-gradient(circle var(--nr) at 0 50%, #0000 calc(100% - .6px), #000) calc(var(--nw) - var(--nr)) calc(var(--ny) - 1px) / var(--nr) calc(var(--nh) + 2px) no-repeat,
+    radial-gradient(circle var(--nr) at 100% 50%, #0000 calc(100% - .6px), #000) right calc(var(--nw) - var(--nr)) top calc(var(--ny) - 1px) / var(--nr) calc(var(--nh) + 2px) no-repeat;
+          mask:
+    linear-gradient(#000 0 0) 0 0 / 100% var(--ny) no-repeat,
+    linear-gradient(#000 0 0) 0 calc(var(--ny) + var(--nh)) / 100% 100% no-repeat,
+    linear-gradient(#000 0 0) calc(var(--nw) - .5px) 0 / calc(100% - 2 * var(--nw) + 1px) 100% no-repeat,
+    radial-gradient(circle var(--nr) at 0 50%, #0000 calc(100% - .6px), #000) calc(var(--nw) - var(--nr)) calc(var(--ny) - 1px) / var(--nr) calc(var(--nh) + 2px) no-repeat,
+    radial-gradient(circle var(--nr) at 100% 50%, #0000 calc(100% - .6px), #000) right calc(var(--nw) - var(--nr)) top calc(var(--ny) - 1px) / var(--nr) calc(var(--nh) + 2px) no-repeat;
+}
+.tk-yellow .tk-face { background: #fcef8e; color: var(--ink); }
+.tk-olive  .tk-face { background: var(--olive); color: var(--white); }
+.tk .sh-h + .sh-text { margin-top: calc(51 * var(--u)); }
+
+@media (hover: hover) {
+  .tk:hover {
+    translate: 0 calc(-10 * var(--u));
+    filter: drop-shadow(calc(8 * var(--u)) calc(22 * var(--u)) calc(22 * var(--u)) rgba(0,0,0,.34));
+  }
+}
+
+/* ==========================================================
+   INTRO: meta on the left, Summary ticket on the right
+   ========================================================== */
+.sh-intro {
+  position: relative; display: flex; justify-content: space-between; align-items: flex-start;
+  padding: 0 calc(51 * var(--u)) calc(124 * var(--u)) calc(89 * var(--u));
+}
+.sh-meta { margin: calc(21 * var(--u)) 0 0; display: grid; gap: calc(54 * var(--u)); }
+.sh-meta div { font-size: calc(31 * var(--u)); line-height: calc(32 * var(--u)); }
+.sh-meta dt { font-weight: 500; }
+.sh-meta dd { margin: 0; white-space: pre-line; }
+.sh-summary { width: calc(988 * var(--u)); margin-top: calc(-88 * var(--u)); flex: none; }
+.sh-summary .tk-face { padding: calc(117 * var(--u)) calc(68 * var(--u)) calc(70 * var(--u)) calc(45 * var(--u)); }
+
+/* ==========================================================
+   THE PROBLEM
+   ========================================================== */
+.sh-problem { padding: 0 calc(77 * var(--u)) calc(166 * var(--u)) calc(89 * var(--u)); }
+.sh-problem .sh-band { padding-left: calc(796 * var(--u)); }
+.sh-problem .sh-text { margin: calc(45 * var(--u)) 0 0 calc(797 * var(--u)); max-width: calc(918 * var(--u)); }
+
+/* ==========================================================
+   THE STUDY: numbered steps on black
+   ========================================================== */
+.sh-study {
+  position: relative; isolation: isolate; background: var(--night); color: var(--paper);
+  padding: calc(215 * var(--u)) calc(83 * var(--u)) calc(365 * var(--u));
+}
+.sh-study .sh-grain { z-index: -1; }
+.sh-study-h {
+  margin: 0 0 calc(129 * var(--u)) calc(804 * var(--u));
+  font-weight: 700; font-size: calc(94 * var(--u)); line-height: calc(86 * var(--u));
+  color: var(--yellow); white-space: pre-line;
+}
+.sh-rows { list-style: none; margin: 0; padding: 0; }
+.sh-row { position: relative; transition: opacity .4s var(--ease); }
+.sh-row .sh-rule { height: max(1px, calc(1.5 * var(--u))); background: var(--paper); }
+.sh-row-in {
+  display: grid; grid-template-columns: calc(257 * var(--u)) calc(547 * var(--u)) minmax(0, calc(748 * var(--u)));
+  align-items: start; padding: calc(30 * var(--u)) 0 calc(46 * var(--u));
+}
+.sh-num {
+  font-weight: 500; font-size: calc(172 * var(--u)); line-height: calc(172 * var(--u)); text-align: center;
+  font-variant-numeric: lining-nums; margin-top: calc(-30 * var(--u)); margin-bottom: calc(-24 * var(--u));
+  transition: color .45s var(--ease), translate .45s var(--ease);
+}
+.sh-step {
+  margin: 0; font-weight: 600; font-size: calc(69 * var(--u)); line-height: calc(64 * var(--u));
+  white-space: pre-line; transition: color .45s var(--ease);
+}
+/* the step at the reading line lights up as you scroll past it */
+.sh-row.is-on .sh-num { color: var(--yellow); }
+@media (hover: hover) {
+  .sh-rows:hover .sh-row { opacity: .42; }
+  .sh-rows:hover .sh-row:hover { opacity: 1; }
+  .sh-rows:hover .sh-row .sh-num { color: inherit; }
+  .sh-rows:hover .sh-row:hover .sh-num { color: var(--yellow); translate: calc(8 * var(--u)) 0; }
+  .sh-rows:hover .sh-row:hover .sh-step { color: var(--yellow); }
+}
+
+/* ==========================================================
+   AFTER THE STUDY: Results ticket, then two text sections
+   ========================================================== */
+.sh-after { padding: 0 calc(83 * var(--u)) calc(220 * var(--u)); }
+.sh-results { width: calc(691 * var(--u)); margin: calc(-190 * var(--u)) 0 0 calc(186 * var(--u)); }
+.sh-results .tk-face { padding: calc(122 * var(--u)) calc(80 * var(--u)) calc(80 * var(--u)) calc(86 * var(--u)); }
+.sh-results .sh-text { max-width: calc(496 * var(--u)); }
+
+.sh-sets {
+  display: grid; grid-template-columns: calc(544 * var(--u)) minmax(0, calc(742 * var(--u)));
+  margin: calc(259 * var(--u)) 0 0 calc(260 * var(--u));
+}
+.sh-sets .sh-text { margin-top: calc(7 * var(--u)); }
+
+.sh-took { margin-top: calc(230 * var(--u)); }
+.sh-took .sh-band { padding-left: calc(260 * var(--u)); }
+.sh-took .sh-text { margin: calc(44 * var(--u)) 0 0 calc(254 * var(--u)); max-width: calc(526 * var(--u)); }
+
+/* ==========================================================
+   FOOTER: yellow on this design
+   ========================================================== */
+.board.is-sheet .foot { background: #fcef8e; color: var(--ink); margin-top: 0; }
+.board.is-sheet .foot-rule { background: var(--ink); margin-inline: calc(-53 * var(--u)) calc(-52 * var(--u)); }
+.board.is-sheet .foot-k { font-weight: 500; font-size: calc(44 * var(--u)); line-height: calc(44 * var(--u)); }
+.board.is-sheet .foot-mail { font-weight: 300; }
+.board.is-sheet .foot-big { font-weight: 800; }
+.board.is-sheet .foot-soc { font-weight: 300; font-size: calc(34 * var(--u)); line-height: calc(34 * var(--u)); }
+.board.is-sheet .foot-mail:hover,
+.board.is-sheet .foot-big:hover,
+.board.is-sheet .foot-soc:hover { color: var(--olive); }
+.board.is-sheet .foot :focus-visible { outline-color: var(--ink); }
+.board.is-sheet .foot-big {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='46' height='46' viewBox='0 0 46 46'%3E%3Ccircle cx='23' cy='23' r='20' fill='%23ffffff' stroke='%230c0706' stroke-width='3'/%3E%3Ccircle cx='16' cy='19' r='2.7' fill='%230c0706'/%3E%3Ccircle cx='30' cy='19' r='2.7' fill='%230c0706'/%3E%3Cpath d='M14 27a10 10 0 0 0 18 0' fill='none' stroke='%230c0706' stroke-width='2.8' stroke-linecap='round'/%3E%3C/svg%3E") 23 23, pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sh-hero-img, .sh-in { animation: none !important; }
+  .tk, .sh-row, .sh-num, .sh-step { transition: none !important; opacity: 1 !important; transform: none !important; translate: none !important; }
+}
+
+/* ==========================================================
+   TABLET AND SMALL WINDOWS: one column, fluid sizes.
+   Below 1000 the artboard positions let go and the page is
+   set in ordinary type sizes instead.
+   ========================================================== */
+@media (max-width: 999px) {
+  .sh { --g: clamp(20px, 5vw, 48px); }
+  .sh-text { font-size: clamp(15px, 2.1vw, 18px); line-height: 1.5; }
+  .sh-text p + p { margin-top: 1em; }
+  .sh-h { font-size: clamp(26px, 4.4vw, 38px); line-height: 1.1; }
+  .sh-band { min-height: 0; padding: 14px 0 !important; }
+  .board.is-sheet .foot-k, .board.is-sheet .foot-soc { font-size: clamp(15px, 2.2vw, 20px); line-height: 1.2; }
+
+  .sh-hero { min-height: clamp(460px, 82vw, 760px); padding: clamp(120px, 20vw, 190px) var(--g) clamp(110px, 16vw, 150px); }
+  .sh-crumb { font-size: clamp(13px, 2vw, 17px); line-height: 1.3; gap: 12px; }
+  .sh-crumb svg { width: 7px; height: 12px; }
+  .sh-eyebrow { margin-top: clamp(34px, 6vw, 60px) !important; font-size: clamp(14px, 2.1vw, 18px); line-height: 1.25; }
+  .sh-title { margin-top: 8px; font-size: clamp(44px, 10vw, 84px); line-height: 1; }
+  .sh-sub { margin-top: 14px !important; font-size: clamp(16px, 2.6vw, 22px); line-height: 1.25; }
+
+  .tk { --ny: 34px; --nh: 20px; --nw: 26px; --nr: 10px; filter: drop-shadow(3px 5px 6px rgba(0,0,0,.26)); }
+  .tk-face { min-height: 0; }
+  .tk .sh-h + .sh-text { margin-top: 20px; }
+
+  .sh-intro { flex-direction: column-reverse; padding: 0 var(--g) clamp(56px, 9vw, 90px); }
+  .sh-summary { width: auto; align-self: stretch; margin-top: clamp(-90px, -11vw, -60px); }
+  .sh-summary .tk-face, .sh-results .tk-face { padding: 78px clamp(22px, 5vw, 44px) 40px; }
+  .sh-meta { margin-top: 36px; grid-template-columns: repeat(3, auto); justify-content: start; gap: 20px clamp(28px, 6vw, 60px); }
+  .sh-meta div { font-size: clamp(14px, 2vw, 17px); line-height: 1.35; }
+
+  .sh-problem { padding: 0 var(--g) clamp(64px, 10vw, 100px); }
+  .sh-problem .sh-text { margin: 26px 0 0; max-width: 62ch; }
+
+  .sh-study { padding: clamp(64px, 11vw, 120px) var(--g) clamp(150px, 22vw, 210px); }
+  .sh-study-h { margin: 0 0 clamp(34px, 6vw, 60px); font-size: clamp(34px, 6.6vw, 56px); line-height: 1.12; }
+  .sh-row-in { grid-template-columns: clamp(52px, 11vw, 96px) minmax(0, 1fr); column-gap: 8px; padding: 20px 0 28px; }
+  .sh-num { font-size: clamp(54px, 11vw, 92px); line-height: .95; text-align: left; margin: 0; font-weight: 400; grid-row: 1 / span 2; }
+  .sh-step { font-size: clamp(24px, 4.6vw, 38px); line-height: 1.08; }
+  .sh-row-in .sh-text { grid-column: 2; margin-top: 14px; max-width: 62ch; }
+
+  .sh-after { padding: 0 var(--g) clamp(70px, 11vw, 120px); }
+  .sh-results .sh-text { max-width: none; }
+  .sh-results { width: auto; max-width: 560px; margin: clamp(-130px, -17vw, -90px) 0 0; }
+  .sh-sets { display: block; margin: clamp(64px, 10vw, 110px) 0 0; }
+  .sh-sets .sh-text { margin-top: 20px; max-width: 62ch; }
+  .sh-took { margin-top: clamp(64px, 10vw, 110px); }
+  .sh-took .sh-text { margin: 26px 0 0; max-width: 62ch; }
+
+  .board.is-sheet .foot-rule { margin-inline: 0; }
+}
+
+/* ==========================================================
+   PHONES
+   ========================================================== */
+@media (max-width: 599px) {
+  /* core.css pads the board by 20px on phones; this design is full-bleed */
+  .board.is-sheet { padding-inline: 0; }
+  .board.is-sheet [data-header] { padding-inline: 20px; }
+  .board.is-sheet .foot { margin: 0; }
+  .sh-hero { padding-top: 138px; }
+  .sh-meta { grid-template-columns: 1fr 1fr; }
+  @media (hover: hover) { .tk:hover { translate: none; } }
+}

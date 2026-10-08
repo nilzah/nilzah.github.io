@@ -20,8 +20,10 @@ anti.html       Anti-Portfolio (route ready, content to come)
 
 assets/css/core.css     The design system. Every page uses it.
 assets/css/resume.css   Only the resume's artboard positioning.
+assets/css/sheet.css    The Oasis Market page design ("sheet" layout).
 assets/js/content.js    ← EVERYTHING YOU WOULD EVER CHANGE LIVES HERE
 assets/js/core.js       Header, footer, accent colour, reveals, cards, connectors
+assets/js/sheet.js      Renders a project that uses the "sheet" layout
 assets/img/             Drop images here
 assets/cv/              The four CV PDFs
 ```
@@ -71,6 +73,24 @@ re-skins the whole site.
 - **Reveals** replay every time an element passes through the viewport,
   so scrolling back up and down shows them again.
 - **"Let's Talk"** hands you a smiley cursor, inviting the click.
+
+### The Oasis Market page ("sheet" design)
+
+Oasis Market uses its own page design, drawn in Illustrator in October
+2026. Any project can use it by setting `layout: "sheet"` in `content.js`
+and filling the same fields Oasis has. The design lives in
+`assets/css/sheet.css` and `assets/js/sheet.js`.
+
+- **Hero** text arrives once on load, the photo settles from a slight
+  zoom, then drifts a little slower than the page as you scroll.
+- **Tickets** (Summary, Results) rise in, and lift with a deeper shadow
+  on hover. Their notches are real cut-outs.
+- **Rules** draw in from alternating edges.
+- **Study steps** rise in one after another. The step crossing the middle
+  of the screen lights its number yellow. Hovering a step turns it yellow
+  and dims the others.
+- **LinkedIn** in the Results ticket is a live link.
+- **Footer** is yellow here, with a white smiley cursor on "Let's Talk".
 
 All of it is off under `prefers-reduced-motion`, where content renders
 fully visible and static.
