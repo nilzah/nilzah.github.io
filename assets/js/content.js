@@ -58,150 +58,72 @@ const SITE = {
     /* ---------------- UX + RESEARCH ---------------- */
     {
       slug: "barstow",
-      title: "Delegation and Recovery in Enterprise AI",
+      title: "Barstow",
+      /* the line on the Projects card */
       subtitle: "What operators do when an AI assistant is available and the work goes wrong",
       discipline: "ux",
       lens: ["research"],
       year: "2025–2026",
       role: "Lead researcher, full study lifecycle",
-      scope: "Academic research with industry partners",
+      scope: "MSc thesis",
       context: "Tech3Lab, HEC Montréal",
       tools: ["Eye tracking", "EDA", "Facial expression analysis", "Qualtrics", "SAS", "SAP"],
       tags: ["Experimental design", "Triangulation", "Human-AI interaction", "Enterprise systems"],
       featured: true,
-      confidential: true,
-      confidentialNote:
-        "This work is under NDA with industry partners. What follows describes method and approach rather than proprietary findings. Happy to go deeper in conversation.",
-      hero: "barstow-hero.jpg",
 
-      problem: {
-        heading: "The problem",
-        body:
-          "Enterprise systems increasingly ship with AI assistants attached, on the assumption that help is always an improvement. But an assistant changes more than task speed. It changes whether a person checks the work at all.\n\nThe open question was not whether people use an AI assistant. It was what happens at the moment something breaks: an exception in the workflow, an ambiguous case, a decision the system cannot make alone. Does the operator handle it, hand it over, or quietly stop verifying?"
-      },
+      /* ---- this project uses the "dark" page design ----
+         Niloofar's Illustrator design of 16 Oct 2026: one dark page,
+         sections alternating between a left and a right column,
+         blue headings, and margin notes that explain a term.
+         Wrap words in **double stars** to set them in bold.
+         A note's `term` is highlighted where it first appears in the
+         section text, and the note sits in the opposite column. */
+      layout: "dark",
+      eyebrow: "UX ·\nResearch & Development",
+      heroSubtitle: "AI Support When the Workflow Breaks",
 
-      process: [
-        {
-          step: "Framing the question",
-          body: "Narrowed a broad interest in human-AI interaction into a testable comparison: how different forms of support shape performance and willingness to delegate. Settled on three conditions, comparing prior training, static reference documentation, and a GenAI assistant.",
-          image: ""
-        },
-        {
-          step: "Designing the protocol",
-          body: "Built the task environment around real ERP exception-handling work rather than an abstract lab task, so that the decisions participants faced had the texture of actual enterprise work. Designed the agent simulation, the task set, and the instrument battery.",
-          image: ""
-        },
-        {
-          step: "Pretesting",
-          body: "Ran pretests to check task difficulty, timing, and whether the exceptions read as genuinely ambiguous. Revised the protocol where participants were solving too easily or not engaging the assistant at all.",
-          image: ""
-        },
-        {
-          step: "Running sessions",
-          body: "Moderated participant sessions capturing eye tracking, electrodermal activity, and facial expression alongside task performance, followed by surveys and semi-structured interviews.",
-          image: ""
-        },
-        {
-          step: "Triangulating the data",
-          body: "The core analytical move: reading behavioural, physiological, and self-reported measures against each other. What people say about their trust in a system and what their gaze and arousal data show are frequently not the same story, and the gap between them is where the finding lives.",
-          image: ""
-        },
-        {
-          step: "Translating for partners",
-          body: "Converted experimental results into practical implications for the partner organizations, delivered as structured reports and presentations to senior stakeholders. Tech3Lab research serves real business partners, so a finding that cannot be acted on is not finished.",
-          image: ""
-        }
+      /* the row under the title. Leave k empty for a line with no label. */
+      meta: [
+        { k: "Scope", v: "MSc thesis" },
+        { k: "",      v: "Tech3Lab,\nHEC Montréal" },
+        { k: "",      v: "2025 –\npresent" }
       ],
 
-      results: {
-        heading: "Where it stands",
-        body: "Data collection is complete and the project is in analysis. Outputs include my MSc thesis and a conference paper submission.",
-        metrics: []
+      summary: {
+        heading: "Summary",
+        body: "As enterprise AI assistants, such as SAP Joule, become increasingly integrated into enterprise workflows, this study compares prior training, a static reference document, and a GenAI chatbot assistant during ERP exception handling, to examine whether the type of support influences operational performance and willingness to delegate to an autonomous AI agent.\n\nA collaboration between **Tech3Lab**, one of North America's leading UX labs, and **KIT** (Karlsruhe Institute of Technology), with **SAP** as industry partner."
       },
-
-      recommendations: {
-        heading: "What this changes",
-        body: "The design question this work informs is not \"should the assistant be there\" but \"what should it do when the user has stopped checking.\" That is a different brief, and it has direct implications for how AI assistants and autonomous agents should be built into enterprise workflows."
-      },
-
-      reflection:
-        "The hardest part was not the instrumentation. It was resisting the pull toward a cleaner, more abstract task that would have produced tidier data and told us much less about how the work actually happens."
-    },
-
-    {
-      slug: "tavendi",
-      title: "Tavendi",
-      subtitle: "Why a payment system nobody distrusted was still not being used",
-      discipline: "ux",
-      lens: ["research"],
-      year: "2026",
-      role: "Researcher, study design through client presentation",
-      scope: "Client mandate, Advanced UX Evaluation, HEC Montréal",
-      context: "Team of 5 · Client: Tavendi (mtl.ai)",
-      tools: ["Figma / Uizard prototype", "Qualtrics", "Think-aloud", "Observation grids"],
-      tags: ["Mixed methods", "Counterbalanced protocol", "Trust", "Payment UX"],
-      featured: true,
-      hero: "tavendi-hero.jpg",
 
       problem: {
-        heading: "The problem",
-        body:
-          "Tavendi is an AI-powered resale tool that streamlines second-hand selling with a \"snap and post\" flow onto platforms like Facebook Marketplace. The product worked. The integrated payment system was barely being used.\n\nThe client's own hypothesis was trust: that QR-based and anonymous payments felt unsafe. That is a plausible story, and it is also the kind of story a founder tells themselves when adoption is low. Our mandate was to find out whether the barrier was actually trust, or whether it was usability friction wearing a trust costume."
+        heading: "The Problem",
+        body: "In a company, ERP software connects the different parts of a business workflow across departments. The work inside it is highly procedural, with a defined sequence of steps for each process, and those processes are interdependent: if one step is delayed, it can delay or disrupt the processes and departments depending on it. A purchase order that stalls holds up production, and production holds up sales.\n\nNow, if that disruption is something the operators have not been trained on, or is simply outside the routine, which is what we call an exception, we wanted to see how effective an AI assistant actually is at helping them resolve it, and how that experience affects their willingness to hand the task over to an autonomous agent. Is it worth the investment, and what is it doing to how much people are willing to delegate?",
+        note: { term: "ERP", text: "enterprise resource planning software, a single system holding production, purchasing, inventory, sales and invoicing" }
       },
 
-      process: [
-        {
-          step: "Scoping the mandate",
-          body: "Bounded the evaluation to the mobile payment experience for first-time buyers: QR-based in-person payment and online \"buy now\" delivery. Explicitly excluded listing creation, post-sale interactions, professional resellers, and older users, so the study could go deep rather than wide.",
-          image: ""
-        },
-        {
-          step: "Turning suspicion into hypotheses",
-          body: "Wrote five research questions and five matched hypotheses separating effectiveness from satisfaction. This is the step that made the study useful: it forced the vague worry about \"trust\" into claims that could actually come out false.",
-          detail: [
-            "RQ1 — Can first-time buyers complete a QR payment at all? (effectiveness)",
-            "RQ2 — What frictions stop them? (effectiveness)",
-            "RQ3 — Does anonymous QR payment raise satisfaction over manual methods?",
-            "RQ4 — How well does the flow communicate trust, security, and anonymity?",
-            "RQ5 — Do usability issues change which option people adopt when given a choice?"
-          ],
-          image: ""
-        },
-        {
-          step: "Designing a counterbalanced protocol",
-          body: "Built a counterbalanced design comparing two verification methods, so that order effects could not masquerade as preference. Each participant met both, in varied sequence.",
-          image: ""
-        },
-        {
-          step: "Instrumenting for four kinds of evidence",
-          body: "Think-aloud sessions for reasoning in the moment. Observation grids for what people actually did. Qualtrics surveys for self-reported trust and satisfaction. Semi-structured interviews for the why behind abandonment. Four instruments because any one of them alone would have confirmed the client's existing theory.",
-          image: ""
-        },
-        {
-          step: "Running the sessions",
-          body: "Tested the mid-fidelity mobile prototype with first-time buyers, drawn from the target segments of students and young parents. Watched for the seam where users switched between Facebook Messenger and Tavendi, which the hypotheses flagged as a likely friction point.",
-          image: ""
-        },
-        {
-          step: "Synthesis and client read-out",
-          body: "Separated effectiveness failures from satisfaction failures in the analysis, because they require completely different fixes. Delivered findings and prioritized recommendations to the founder and development team in a formal presentation.",
-          image: ""
-        }
-      ],
+      /* the photo in the right column between The Problem and The Study */
+      photo: { src: "barstow-lab.jpg", alt: "A study session in the Tech3Lab research room, with the ERP simulation on screen" },
+
+      study: {
+        heading: "The Study",
+        body: "Sixty-three participants, most with no prior ERP experience, worked in ERPsim in its Cash-to-Cash scenario on SAP Fiori, in a mixed-method study.\n\nWillingness to delegate is easy to ask about and easy to answer dishonestly, so it was measured as a behaviour: before the final exception, each participant chose between doing the task themselves and handing it to a fully automated AI agent.\n\n**Measures:** task logs, eye tracking, electrodermal activity (small changes in skin conductance that track arousal), facial expression, post-block questionnaires, and interviews.",
+        note: { term: "ERPsim", text: "A simulation of a real SAP environment used for teaching and research." }
+      },
 
       results: {
         heading: "Results",
-        body: "[ Niloofar: this is the one section I could not write for you. Tell me what the study actually found and I will write it in. What surprised the client, what was confirmed, what was ruled out. ]",
-        metrics: []
+        body: "Data collection is complete for all 63 participants and the analysis is written up.\n\nThe findings belong to the partner organizations and are not public yet. If you are interested, you can connect with me on LinkedIn to see the results when they're out."
+      },
+      /* phrases in the text that become links */
+      links: { "LinkedIn": "https://linkedin.com/in/nilooz" },
+
+      setsUp: {
+        heading: "What The Work\nSets Up",
+        body: "The design brief this points at is not \"should there be an assistant.\" That is settled in practice, because the assistant is shipping either way.\n\nThe open questions are narrower: when does support need to reach someone to still be useful, how much of a task should a person keep hold of when an agent could take all of it, and what should a system do differently for an operator whose last attempt went badly."
       },
 
-      recommendations: {
-        heading: "Recommendations",
-        body: "[ Same here. What went into the final deck, and which recommendations did they act on? ]"
-      },
-
+      reflectionHeading: "What I took from it",
       reflection:
-        "The value of the counterbalanced design only became obvious in analysis. Without it we would have had a clean-looking preference finding that was partly an artifact of what people saw first."
+        "This was my first experience working with the lab's equipment, physiological data, and in a room full of brilliant people who were happy to teach me. The mentorship I got at Tech3Lab has shaped how I think about research since.\n\nIt also came with real responsibility, hard work and intense schedules. I learned how to compromise and keep a study within scope. The experimental design here was complicated and working on several levels at once, and knowing where to stop is its own skill.\n\nWhat made all of it worth it was the industry side. When the research has a partner, you are answering a problem someone actually has, and sometimes pointing at something that had been going unnoticed."
     },
 
     {
@@ -286,6 +208,82 @@ const SITE = {
       reflectionHeading: "What I took from it",
       reflection:
         "I was involved in every stage of the study, and my main focus was turning the results into recommendations the company could act on. That meant separating what could be fixed within weeks from what needed longer-term thinking, so the report would help Oasis now and still be useful as the platform grows.\n\nThe study was designed around specific tasks and pages, but some of what we observed went beyond any single screen. It touched on what the site communicated about the company's values and identity, and on the distance between how Oasis sees its brand and how participants actually perceived it. This is what I find most interesting about user experience. You can zoom in on one process and measure it carefully, but each person experiences the product as a whole, shaped by their previous experiences and their own values. Finding the common ground across those individual perceptions is where the most useful insights come from."
+    },
+
+    {
+      slug: "tavendi",
+      title: "Tavendi",
+      subtitle: "Why a payment system nobody distrusted was still not being used",
+      discipline: "ux",
+      lens: ["research"],
+      year: "2026",
+      role: "Researcher, study design through client presentation",
+      scope: "Client mandate, Advanced UX Evaluation, HEC Montréal",
+      context: "Team of 5 · Client: Tavendi (mtl.ai)",
+      tools: ["Figma / Uizard prototype", "Qualtrics", "Think-aloud", "Observation grids"],
+      tags: ["Mixed methods", "Counterbalanced protocol", "Trust", "Payment UX"],
+      featured: true,
+      hero: "tavendi-hero.jpg",
+
+      problem: {
+        heading: "The problem",
+        body:
+          "Tavendi is an AI-powered resale tool that streamlines second-hand selling with a \"snap and post\" flow onto platforms like Facebook Marketplace. The product worked. The integrated payment system was barely being used.\n\nThe client's own hypothesis was trust: that QR-based and anonymous payments felt unsafe. That is a plausible story, and it is also the kind of story a founder tells themselves when adoption is low. Our mandate was to find out whether the barrier was actually trust, or whether it was usability friction wearing a trust costume."
+      },
+
+      process: [
+        {
+          step: "Scoping the mandate",
+          body: "Bounded the evaluation to the mobile payment experience for first-time buyers: QR-based in-person payment and online \"buy now\" delivery. Explicitly excluded listing creation, post-sale interactions, professional resellers, and older users, so the study could go deep rather than wide.",
+          image: ""
+        },
+        {
+          step: "Turning suspicion into hypotheses",
+          body: "Wrote five research questions and five matched hypotheses separating effectiveness from satisfaction. This is the step that made the study useful: it forced the vague worry about \"trust\" into claims that could actually come out false.",
+          detail: [
+            "RQ1 — Can first-time buyers complete a QR payment at all? (effectiveness)",
+            "RQ2 — What frictions stop them? (effectiveness)",
+            "RQ3 — Does anonymous QR payment raise satisfaction over manual methods?",
+            "RQ4 — How well does the flow communicate trust, security, and anonymity?",
+            "RQ5 — Do usability issues change which option people adopt when given a choice?"
+          ],
+          image: ""
+        },
+        {
+          step: "Designing a counterbalanced protocol",
+          body: "Built a counterbalanced design comparing two verification methods, so that order effects could not masquerade as preference. Each participant met both, in varied sequence.",
+          image: ""
+        },
+        {
+          step: "Instrumenting for four kinds of evidence",
+          body: "Think-aloud sessions for reasoning in the moment. Observation grids for what people actually did. Qualtrics surveys for self-reported trust and satisfaction. Semi-structured interviews for the why behind abandonment. Four instruments because any one of them alone would have confirmed the client's existing theory.",
+          image: ""
+        },
+        {
+          step: "Running the sessions",
+          body: "Tested the mid-fidelity mobile prototype with first-time buyers, drawn from the target segments of students and young parents. Watched for the seam where users switched between Facebook Messenger and Tavendi, which the hypotheses flagged as a likely friction point.",
+          image: ""
+        },
+        {
+          step: "Synthesis and client read-out",
+          body: "Separated effectiveness failures from satisfaction failures in the analysis, because they require completely different fixes. Delivered findings and prioritized recommendations to the founder and development team in a formal presentation.",
+          image: ""
+        }
+      ],
+
+      results: {
+        heading: "Results",
+        body: "[ Niloofar: this is the one section I could not write for you. Tell me what the study actually found and I will write it in. What surprised the client, what was confirmed, what was ruled out. ]",
+        metrics: []
+      },
+
+      recommendations: {
+        heading: "Recommendations",
+        body: "[ Same here. What went into the final deck, and which recommendations did they act on? ]"
+      },
+
+      reflection:
+        "The value of the counterbalanced design only became obvious in analysis. Without it we would have had a clean-looking preference finding that was partly an artifact of what people saw first."
     },
 
     {

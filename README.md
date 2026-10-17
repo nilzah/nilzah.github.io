@@ -21,9 +21,11 @@ anti.html       Anti-Portfolio (route ready, content to come)
 assets/css/core.css     The design system. Every page uses it.
 assets/css/resume.css   Only the resume's artboard positioning.
 assets/css/sheet.css    The Oasis Market page design ("sheet" layout).
+assets/css/dark.css     The Barstow page design ("dark" layout).
 assets/js/content.js    ← EVERYTHING YOU WOULD EVER CHANGE LIVES HERE
 assets/js/core.js       Header, footer, accent colour, reveals, cards, connectors
 assets/js/sheet.js      Renders a project that uses the "sheet" layout
+assets/js/dark.js       Renders a project that uses the "dark" layout
 assets/img/             Drop images here
 assets/cv/              The four CV PDFs
 ```
@@ -73,6 +75,21 @@ re-skins the whole site.
 - **Reveals** replay every time an element passes through the viewport,
   so scrolling back up and down shows them again.
 - **"Let's Talk"** hands you a smiley cursor, inviting the click.
+
+### The Barstow page ("dark" design)
+
+Barstow uses a dark page drawn in Illustrator on 16 October 2026. Any
+project can use it by setting `layout: "dark"` in `content.js` and filling
+the same fields Barstow has. The design lives in `assets/css/dark.css` and
+`assets/js/dark.js`, and shares its hero type with the sheet design.
+
+- Sections alternate between a left and a right column.
+- A section's `note` is a margin note: its `term` is highlighted in blue
+  where it first appears, and the note sits in the opposite column.
+  Hovering either one lights up both. On phones the note follows the text.
+- Wrap words in `**double stars**` to set them in bold.
+- `photo` places one image in the right column, which settles from a
+  slight zoom as it scrolls in.
 
 ### The Oasis Market page ("sheet" design)
 
