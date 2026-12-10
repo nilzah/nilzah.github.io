@@ -100,6 +100,12 @@ NZ.dark = function (p, host) {
   }
   function mediaHtml(f) {
     if (f.slides) return carousel(f);
+    if (f.stack) {
+      return '<div class="dk-stack rise"' + (f.width ? ' style="width:' + esc(f.width) + ';margin-left:auto"' : "") + ">" +
+        f.stack.map(function (it) {
+          return '<img class="dk-zoom" src="assets/img/' + esc(it.src) + '" alt="' + esc(it.alt || "") + '" loading="lazy">';
+        }).join("") + "</div>";
+    }
     return '<div class="dk-figframe' + (f.clear ? " is-clear" : "") + ' rise"' +
       (f.width ? ' style="width:' + esc(f.width) + ';margin-left:auto"' : "") + ">" + (f.video
       ? '<video src="assets/img/' + esc(f.video) + '"' + (f.poster ? ' poster="assets/img/' + esc(f.poster) + '"' : "") +

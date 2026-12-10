@@ -415,80 +415,6 @@ const SITE = {
 
     /* ---------------- UX + DESIGN ---------------- */
     {
-      slug: "habitooth",
-      title: "Habitooth",
-      subtitle: "Designing for a daily habit nobody wants a reminder about",
-      discipline: "ux",
-      lens: ["research", "design"],
-      year: "2025",
-      role: "UX designer and researcher",
-      scope: "Client project, UX Design, HEC Montréal",
-      context: "Client: Docter & Gambit",
-      tools: ["User interviews", "Personas", "Design thinking workshop", "Figma"],
-      tags: ["Service design", "Preventive health", "Workshop facilitation", "Concept development"],
-      featured: true,
-      hero: "habitooth-hero.jpg",
-
-      problem: {
-        heading: "The problem",
-        body:
-          "Docter & Gambit is an established dental care brand that wanted to move beyond physical products into a technology-driven approach to oral health, aimed at customers under 40 and focused on preventive dentistry.\n\nThe brief: how might we support and improve daily dental habits. The difficulty is that everyone already knows what they are supposed to do. This is not an information problem, so an app that tells people to brush their teeth solves nothing."
-      },
-
-      process: [
-        {
-          step: "User interviews",
-          body: "Conducted interviews to understand actual daily dental behaviour rather than reported behaviour, and where the gap between intention and habit opens up.",
-          image: ""
-        },
-        {
-          step: "Personas from behaviour",
-          body: "Developed personas capturing user needs and behaviours, built from the interview data rather than from demographic assumptions about the under-40 segment.",
-          image: ""
-        },
-        {
-          step: "Design thinking workshop",
-          body: "Facilitated a workshop with participants running three structured activities: Value Proposition Canvas to locate the real job to be done, Alter Egos to break out of the team's own assumptions, and Power of Ten to force volume before judgment.",
-          detail: [
-            "Value Proposition Canvas — 60 minutes",
-            "Alter Egos — 40 minutes",
-            "Power of Ten — 20 minutes"
-          ],
-          image: ""
-        },
-        {
-          step: "Convergent session",
-          body: "Ran a convergent thinking session with the team to narrow the divergent output of the workshop into a defensible direction.",
-          image: ""
-        },
-        {
-          step: "Concept: Habitooth",
-          body: "Conceptualized Habitooth, a service app designed to improve daily dental habits by building on existing routine rather than asking users to adopt a new one.",
-          image: ""
-        },
-        {
-          step: "Final report and next steps",
-          body: "Delivered the design brief, personas, methodology, final concept, and a next-steps roadmap to the client.",
-          image: ""
-        }
-      ],
-
-      results: {
-        heading: "Results",
-        body: "Delivered as a full final report covering executive summary, design brief, personas, methodology, final concept, and next steps.\n\n[ Niloofar: add what the client's reaction was, and any visuals of the concept you want on this page. ]",
-        metrics: []
-      },
-
-      recommendations: {
-        heading: "The core design position",
-        body: "Preventive health products fail when they treat compliance as a knowledge gap. The concept is built on the opposite premise: attach to what the person already does, and make the feedback loop shorter than the consequence."
-      },
-
-      reflection:
-        "Facilitating the workshop in my second language with a group whose first language also was not English changed how I ran it. Shorter prompts, more checking, and it was a better-facilitated session for it."
-    },
-
-    {
       slug: "nux",
       title: "NUX",
       /* the line on the Projects card */
@@ -562,7 +488,7 @@ const SITE = {
           body: "A TreeJack test of that structure showed two breakdowns. On the personal landing page, 0% of participants completed the task of finding something new directly. They looped between Your Mix, Explore, Mood Worlds and Search, because the pathways I had offered for different mental models were not different enough from each other. In the follow-up task, most people started in the Mood Worlds but were quickly drawn into individual titles instead of the theme page.\n\nIn the final site map, Your Mix became the signed-in Home with two clear zones, Continue and Discover New. The Mood Worlds got short descriptions and format filters, and Explore was narrowed to community and new releases so it no longer overlapped with discovery.",
           note: { term: "TreeJack", text: "a tree testing tool by Optimal Workshop. Participants look for items in a bare text version of the site's structure, with no visual design to lean on." },
           figure: {
-            ratio: "1751/1066", fit: "contain", bg: "#f5f5f5",
+            ratio: "1809/1066", fit: "contain", bg: "#f5f5f5",
             slides: [
               { label: "First version", src: "nux-sitemap-first.jpg", alt: "The first NUX site map, built from the card sort" },
               { label: "Final version", src: "nux-sitemap-final.jpg", alt: "The final NUX site map after tree testing" }
@@ -573,7 +499,10 @@ const SITE = {
         {
           n: "04", title: "Three grids for three kinds of screens", side: "l",
           body: "Before drawing screens, I set up a grid for each kind of page. Task screens such as Your Mix and Search use an eight-column grid with 24 px margins and 16 px gutters, which keeps scanning quick and even. The Mood Worlds use a modular matrix of five columns and three rows, so no world looks more important than another. The world pages use a hierarchical grid with a 440 px hero column, which gives the artwork and the story the most weight on the page.",
-          figure: { src: "nux-grids.png", beside: true, clear: true, width: "82%", alt: "The three grids: an eight-column grid, a five by three modular matrix, and a hierarchical grid with a wide hero column" }
+          figure: { beside: true, width: "82%", stack: [
+            { src: "nux-grid-1.png", alt: "Grid 1, multicolumn: eight columns with 24 px margins and 16 px gutters" },
+            { src: "nux-grid-2.png", alt: "Grid 2, modular matrix: five columns and three rows of 72 px modules with 20 px gutters" },
+            { src: "nux-grid-3.png", alt: "Grid 3, hierarchical: three uneven columns with a wide hero column and 24 px gutters" } ] }
         },
         {
           n: "05", title: "From wireframe to prototype", side: "r",
@@ -610,6 +539,80 @@ const SITE = {
       reflectionHeading: "What I took from it",
       reflection:
         "The card sort was the most useful surprise of the project. I had asked participants to sort by theme and most of them sorted by format anyway, which said more about how strong the existing mental model is than any amount of desk research would have. It turned the project from designing a purely thematic platform into designing a bridge between the way people already browse and the way NUX wants them to.\n\nTree testing did something similar to my own assumptions, since the extra pathways I had added for flexibility turned out to be the source of the confusion."
+    },
+
+    {
+      slug: "habitooth",
+      title: "Habitooth",
+      subtitle: "Designing for a daily habit nobody wants a reminder about",
+      discipline: "ux",
+      lens: ["research", "design"],
+      year: "2025",
+      role: "UX designer and researcher",
+      scope: "Client project, UX Design, HEC Montréal",
+      context: "Client: Docter & Gambit",
+      tools: ["User interviews", "Personas", "Design thinking workshop", "Figma"],
+      tags: ["Service design", "Preventive health", "Workshop facilitation", "Concept development"],
+      featured: true,
+      hero: "habitooth-hero.jpg",
+
+      problem: {
+        heading: "The problem",
+        body:
+          "Docter & Gambit is an established dental care brand that wanted to move beyond physical products into a technology-driven approach to oral health, aimed at customers under 40 and focused on preventive dentistry.\n\nThe brief: how might we support and improve daily dental habits. The difficulty is that everyone already knows what they are supposed to do. This is not an information problem, so an app that tells people to brush their teeth solves nothing."
+      },
+
+      process: [
+        {
+          step: "User interviews",
+          body: "Conducted interviews to understand actual daily dental behaviour rather than reported behaviour, and where the gap between intention and habit opens up.",
+          image: ""
+        },
+        {
+          step: "Personas from behaviour",
+          body: "Developed personas capturing user needs and behaviours, built from the interview data rather than from demographic assumptions about the under-40 segment.",
+          image: ""
+        },
+        {
+          step: "Design thinking workshop",
+          body: "Facilitated a workshop with participants running three structured activities: Value Proposition Canvas to locate the real job to be done, Alter Egos to break out of the team's own assumptions, and Power of Ten to force volume before judgment.",
+          detail: [
+            "Value Proposition Canvas — 60 minutes",
+            "Alter Egos — 40 minutes",
+            "Power of Ten — 20 minutes"
+          ],
+          image: ""
+        },
+        {
+          step: "Convergent session",
+          body: "Ran a convergent thinking session with the team to narrow the divergent output of the workshop into a defensible direction.",
+          image: ""
+        },
+        {
+          step: "Concept: Habitooth",
+          body: "Conceptualized Habitooth, a service app designed to improve daily dental habits by building on existing routine rather than asking users to adopt a new one.",
+          image: ""
+        },
+        {
+          step: "Final report and next steps",
+          body: "Delivered the design brief, personas, methodology, final concept, and a next-steps roadmap to the client.",
+          image: ""
+        }
+      ],
+
+      results: {
+        heading: "Results",
+        body: "Delivered as a full final report covering executive summary, design brief, personas, methodology, final concept, and next steps.\n\n[ Niloofar: add what the client's reaction was, and any visuals of the concept you want on this page. ]",
+        metrics: []
+      },
+
+      recommendations: {
+        heading: "The core design position",
+        body: "Preventive health products fail when they treat compliance as a knowledge gap. The concept is built on the opposite premise: attach to what the person already does, and make the feedback loop shorter than the consequence."
+      },
+
+      reflection:
+        "Facilitating the workshop in my second language with a group whose first language also was not English changed how I ran it. Shorter prompts, more checking, and it was a better-facilitated session for it."
     },
 
     {
