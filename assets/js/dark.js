@@ -93,7 +93,7 @@ NZ.dark = function (p, host) {
     var dots = f.dots ? '<div class="dk-car-dots" role="tablist">' + f.slides.map(function (sl, i) {
       return '<button type="button" role="tab" class="dk-car-tab dk-car-dot' + (i === on ? " is-on" : "") + '" aria-selected="' + (i === on) + '" aria-label="' + esc(sl.label || "Slide " + (i + 1)) + '"></button>';
     }).join("") + "</div>" : "";
-    return '<div class="dk-car' + (f.dots ? " has-dots" : "") + '" data-car>' +
+    return '<div class="dk-car' + (f.dots ? " has-dots" : "") + (f.zoom ? " can-zoom" : "") + '" data-car' + (f.zoom ? " data-zoom" : "") + '>' +
         (f.dots ? "" : '<div class="dk-car-tabs" role="tablist">' + tabs + "</div>") +
         '<div class="dk-car-stage" style="aspect-ratio:' + esc(f.ratio || "16/10") + (f.bg ? ";background:" + esc(f.bg) : "") + '"' +
           (f.fit ? ' data-fit="' + esc(f.fit) + '"' : "") + ">" + imgs +
@@ -227,6 +227,58 @@ NZ.dark = function (p, host) {
     host.querySelectorAll(".dk-tipterm.is-open").forEach(function (t) { t.classList.remove("is-open"); });
   });
 
+  /* a full-screen view of a carousel: arrows, keys, swipes; Esc or the backdrop closes it */
+  var box = null;
+  function openBox(imgs, start, sync) {
+    if (!box) {
+      box = document.createElement("div");
+      box.className = "dk-box";
+      box.setAttribute("role", "dialog");
+      box.setAttribute("aria-modal", "true");
+      box.setAttribute("aria-label", "Slide viewer");
+      box.innerHTML = '<img class="dk-box-img" alt="">' +
+        '<button type="button" class="dk-box-btn dk-box-prev" aria-label="Previous slide">&#8249;</button>' +
+        '<button type="button" class="dk-box-btn dk-box-next" aria-label="Next slide">&#8250;</button>' +
+        '<button type="button" class="dk-box-close" aria-label="Close">&times;</button>' +
+        '<p class="dk-box-count"></p>';
+      document.body.appendChild(box);
+    }
+    var list = Array.prototype.slice.call(imgs), at = start;
+    var im = box.querySelector(".dk-box-img"), count = box.querySelector(".dk-box-count");
+    function show(i) {
+      at = (i + list.length) % list.length;
+      im.src = list[at].src; im.alt = list[at].alt;
+      count.textContent = (at + 1) + " / " + list.length;
+      sync(at);
+    }
+    function close() {
+      box.classList.remove("is-open");
+      document.removeEventListener("keydown", key);
+      document.documentElement.style.overflow = "";
+    }
+    function key(e) {
+      if (e.key === "Escape") close();
+      if (e.key === "ArrowRight") show(at + 1);
+      if (e.key === "ArrowLeft") show(at - 1);
+    }
+    box.onclick = function (e) { if (e.target === box) close(); };
+    box.querySelector(".dk-box-prev").onclick = function () { show(at - 1); };
+    box.querySelector(".dk-box-next").onclick = function () { show(at + 1); };
+    box.querySelector(".dk-box-close").onclick = close;
+    var x0 = null;
+    box.ontouchstart = function (e) { x0 = e.touches[0].clientX; };
+    box.ontouchend = function (e) {
+      if (x0 === null) return;
+      var dx = e.changedTouches[0].clientX - x0; x0 = null;
+      if (Math.abs(dx) > 40) show(at + (dx < 0 ? 1 : -1));
+    };
+    show(start);
+    document.addEventListener("keydown", key);
+    document.documentElement.style.overflow = "hidden";
+    box.classList.add("is-open");
+    box.querySelector(".dk-box-close").focus();
+  }
+
   /* carousels: tabs, arrows, a click on the image, arrow keys and swipes */
   host.querySelectorAll("[data-car]").forEach(function (car) {
     var tabs = car.querySelectorAll(".dk-car-tab"), imgs = car.querySelectorAll(".dk-car-img"), at = 0;
@@ -240,7 +292,9 @@ NZ.dark = function (p, host) {
     car.querySelector(".dk-car-prev").addEventListener("click", function (e) { e.stopPropagation(); go(at - 1); });
     car.querySelector(".dk-car-next").addEventListener("click", function (e) { e.stopPropagation(); go(at + 1); });
     var stage = car.querySelector(".dk-car-stage"), x0 = null;
-    stage.addEventListener("click", function () { go(at + 1); });
+    stage.addEventListener("click", function () {
+      if (car.hasAttribute("data-zoom")) openBox(imgs, at, go); else go(at + 1);
+    });
     stage.addEventListener("touchstart", function (e) { x0 = e.touches[0].clientX; }, { passive: true });
     stage.addEventListener("touchend", function (e) {
       if (x0 === null) return;

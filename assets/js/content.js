@@ -478,7 +478,7 @@ const SITE = {
           body: "Before designing anything, I ran a heuristic evaluation of Coursera against Nielsen's ten usability heuristics, using Capian. Coursera is not a streaming service, but its courses are delivered in a streaming format, and people browse, preview, choose and resume them much as they would a film or a series. That made it a useful stand-in for the behaviours NUX would have to support.\n\nI found more than five usability issues and documented the five that best represented broader patterns, each with a severity rating and a recommendation. The two critical ones were unclear pricing at checkout and a repeated \u201cUp next\u201d section that left people unsure of their progress. Two others, no way to save a course for later and no way back out of checkout, became things I wanted NUX to handle from its first wireframes.",
           note: { term: "Capian", text: "a UX audit tool that captures screens as you browse, so each issue can be tagged with the heuristic it breaks and its severity." },
           figure: {
-            beside: true, dots: true, ratio: "1600/900", fit: "contain", bg: "#1d2122",
+            beside: true, dots: true, zoom: true, ratio: "1600/900", fit: "contain", bg: "#1d2122",
             slides: [
               { label: "Cover", src: "nux-heuristic-1.jpg", alt: "Coursera heuristic evaluation, cover" },
               { label: "Introduction", src: "nux-heuristic-2.jpg", alt: "Coursera heuristic evaluation, introduction" },

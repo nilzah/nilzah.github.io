@@ -284,3 +284,18 @@
   border: 0; border-radius: 50%; background: rgba(255,255,255,.3); cursor: pointer; transition: background .3s ease, transform .3s ease; }
 .dk-car-dot:hover { background: rgba(255,255,255,.7); }
 .dk-car-dot.is-on { background: var(--blue); transform: scale(1.25); }
+
+/* slide viewer */
+.dk-car.can-zoom .dk-car-stage { cursor: zoom-in; }
+.dk-box { position: fixed; inset: 0; z-index: 200; display: flex; align-items: center; justify-content: center;
+  background: rgba(8, 5, 4, .94); opacity: 0; visibility: hidden; transition: opacity .3s ease, visibility 0s linear .3s; }
+.dk-box.is-open { opacity: 1; visibility: visible; transition: opacity .3s ease; }
+.dk-box-img { max-width: 88vw; max-height: 84vh; object-fit: contain; box-shadow: 0 20px 60px rgba(0,0,0,.6); }
+.dk-box-btn, .dk-box-close { position: absolute; border: 0; cursor: pointer; color: #fff; background: rgba(255,255,255,.12);
+  border-radius: 50%; display: grid; place-items: center; transition: background .25s ease, color .25s ease; }
+.dk-box-btn { top: 50%; translate: 0 -50%; width: 52px; height: 52px; font-size: 34px; line-height: 1; }
+.dk-box-prev { left: 2vw; } .dk-box-next { right: 2vw; }
+.dk-box-close { top: 20px; right: 20px; width: 44px; height: 44px; font-size: 28px; line-height: 1; }
+.dk-box-btn:hover, .dk-box-close:hover { background: var(--blue); color: var(--bg); }
+.dk-box-count { position: absolute; bottom: 18px; left: 0; right: 0; margin: 0; text-align: center; color: rgba(255,255,255,.7); font-size: 15px; }
+@media (max-width: 999px) { .dk-box-img { max-width: 96vw; } .dk-box-btn { width: 40px; height: 40px; font-size: 26px; top: auto; bottom: 8px; translate: none; } }
