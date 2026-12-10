@@ -477,7 +477,20 @@ const SITE = {
           n: "01", title: "Heuristic evaluation of Coursera", side: "l",
           body: "Before designing anything, I ran a heuristic evaluation of Coursera against Nielsen's ten usability heuristics, using Capian. Coursera is not a streaming service, but its courses are delivered in a streaming format, and people browse, preview, choose and resume them much as they would a film or a series. That made it a useful stand-in for the behaviours NUX would have to support.\n\nI found more than five usability issues and documented the five that best represented broader patterns, each with a severity rating and a recommendation. The two critical ones were unclear pricing at checkout and a repeated \u201cUp next\u201d section that left people unsure of their progress. Two others, no way to save a course for later and no way back out of checkout, became things I wanted NUX to handle from its first wireframes.",
           note: { term: "Capian", text: "a UX audit tool that captures screens as you browse, so each issue can be tagged with the heuristic it breaks and its severity." },
-          figure: { src: "nux-heuristic.jpg", beside: true, alt: "Issue 3 of the Coursera heuristic evaluation: no visible option to like or save a course for later", caption: "One of the five issues from the evaluation, with the heuristics it breaks, its severity and a recommendation." }
+          figure: {
+            beside: true, dots: true, ratio: "1600/900", fit: "contain", bg: "#1d2122",
+            slides: [
+              { label: "Cover", src: "nux-heuristic-1.jpg", alt: "Coursera heuristic evaluation, cover" },
+              { label: "Introduction", src: "nux-heuristic-2.jpg", alt: "Coursera heuristic evaluation, introduction" },
+              { label: "Issue 1: unclear pricing and subscription model", src: "nux-heuristic-3.jpg", alt: "Coursera heuristic evaluation, Issue 1: unclear pricing and subscription model" },
+              { label: "Issue 2: duplicate Up next sections", src: "nux-heuristic-4.jpg", alt: "Coursera heuristic evaluation, Issue 2: duplicate Up next sections" },
+              { label: "Issue 3: no visible option to like or save a course", src: "nux-heuristic-5.jpg", alt: "Coursera heuristic evaluation, Issue 3: no visible option to like or save a course" },
+              { label: "Issue 4: no clear way back from checkout", src: "nux-heuristic-6.jpg", alt: "Coursera heuristic evaluation, Issue 4: no clear way back from checkout" },
+              { label: "Issue 5: institution name missing from preview cards", src: "nux-heuristic-7.jpg", alt: "Coursera heuristic evaluation, Issue 5: institution name missing from preview cards" },
+              { label: "Executive summary", src: "nux-heuristic-8.jpg", alt: "Coursera heuristic evaluation, executive summary" }
+            ],
+            caption: "The full evaluation: the five issues, each with the heuristics it breaks, its severity and a recommendation, and a summary at the end."
+          }
         },
         {
           n: "02", title: "Card sorting and the first site map", side: "l",

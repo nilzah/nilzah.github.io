@@ -277,3 +277,10 @@
 }
 @media (max-width: 999px) { .dk-beside .dk-stack[style] { width: 100% !important; } }
 @media (prefers-reduced-motion: reduce) { .dk-zoom { transition: none; } }
+
+/* a carousel with many slides uses dots under the image instead of tabs */
+.dk-car-dots { display: flex; gap: calc(10 * var(--u)); margin-top: calc(16 * var(--u)); }
+.dk-car-dot { width: calc(10 * var(--u)); height: calc(10 * var(--u)); min-width: 8px; min-height: 8px; padding: 0;
+  border: 0; border-radius: 50%; background: rgba(255,255,255,.3); cursor: pointer; transition: background .3s ease, transform .3s ease; }
+.dk-car-dot:hover { background: rgba(255,255,255,.7); }
+.dk-car-dot.is-on { background: var(--blue); transform: scale(1.25); }

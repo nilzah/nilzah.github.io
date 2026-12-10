@@ -90,13 +90,16 @@ NZ.dark = function (p, host) {
     var imgs = f.slides.map(function (sl, i) {
       return '<img class="dk-car-img' + (i === on ? " is-on" : "") + '" src="assets/img/' + esc(sl.src) + '" alt="' + esc(sl.alt || sl.label) + '" loading="lazy" draggable="false">';
     }).join("");
-    return '<div class="dk-car" data-car>' +
-        '<div class="dk-car-tabs" role="tablist">' + tabs + "</div>" +
+    var dots = f.dots ? '<div class="dk-car-dots" role="tablist">' + f.slides.map(function (sl, i) {
+      return '<button type="button" role="tab" class="dk-car-tab dk-car-dot' + (i === on ? " is-on" : "") + '" aria-selected="' + (i === on) + '" aria-label="' + esc(sl.label || "Slide " + (i + 1)) + '"></button>';
+    }).join("") + "</div>" : "";
+    return '<div class="dk-car' + (f.dots ? " has-dots" : "") + '" data-car>' +
+        (f.dots ? "" : '<div class="dk-car-tabs" role="tablist">' + tabs + "</div>") +
         '<div class="dk-car-stage" style="aspect-ratio:' + esc(f.ratio || "16/10") + (f.bg ? ";background:" + esc(f.bg) : "") + '"' +
           (f.fit ? ' data-fit="' + esc(f.fit) + '"' : "") + ">" + imgs +
           '<button type="button" class="dk-car-arrow dk-car-prev" aria-label="Previous">&#8249;</button>' +
           '<button type="button" class="dk-car-arrow dk-car-next" aria-label="Next">&#8250;</button>' +
-        "</div></div>";
+        "</div>" + dots + "</div>";
   }
   function mediaHtml(f) {
     if (f.slides) return carousel(f);
