@@ -363,6 +363,57 @@
 .dg-cell:hover, .dg-cell:focus-visible { background: var(--blue); transform: scale(1.06); }
 .dg-cell:hover .dg-cell-t, .dg-cell:focus-visible .dg-cell-t { opacity: 1; }
 
+
+/* persona: profile on the left, needs keyed to features on the right (Habitooth) */
+.dg-persona { display: grid; grid-template-columns: calc(330 * var(--u)) 1fr; gap: calc(56 * var(--u)); }
+.dg-pname { margin: 0; font-weight: 700; font-size: calc(48 * var(--u)); line-height: 1; }
+.dg-pfacts { margin: calc(10 * var(--u)) 0 calc(18 * var(--u)); color: var(--blue); font-weight: 500; }
+.dg-quote { margin: calc(22 * var(--u)) 0 0; padding-left: calc(16 * var(--u)); border-left: max(2px, calc(3 * var(--u))) solid var(--blue); font-weight: 500; font-style: italic; }
+.dg-pgroups { display: grid; grid-template-columns: repeat(3, 1fr); gap: calc(30 * var(--u)) calc(26 * var(--u)); }
+.dg-persona .dg-tag { cursor: pointer !important; }
+.dg-item.is-plain { border-style: dashed; color: rgba(255,255,255,.75); }
+.dg.is-hl .dg-item.is-plain { opacity: var(--dim); }
+
+/* journey: tabs, five steps, a cognitive-load line and the chosen step's detail (Habitooth) */
+.dg-jtabs { display: flex; gap: calc(10 * var(--u)); margin-bottom: calc(24 * var(--u)); }
+.dg-jtab { font: inherit; color: #fff; background: none; padding: calc(6 * var(--u)) calc(18 * var(--u)); border: 1px solid var(--line); border-radius: 999px; cursor: pointer; transition: background .3s var(--ease), color .3s var(--ease), border-color .3s var(--ease); }
+.dg-jtab.is-on { background: var(--blue); border-color: var(--blue); color: var(--bg); font-weight: 600; }
+.dg-jintro { margin: 0 0 calc(24 * var(--u)); font-weight: 300; color: rgba(255,255,255,.8); max-width: 70ch; }
+.dg-jsteps { display: grid; grid-template-columns: repeat(var(--n), 1fr); gap: calc(10 * var(--u)); }
+.dg-jstep { font: inherit; color: #fff; text-align: left; background: none; cursor: pointer; padding: calc(14 * var(--u)) calc(14 * var(--u)) calc(16 * var(--u));
+  border: 1px solid var(--line); border-radius: calc(10 * var(--u)); display: flex; flex-direction: column; gap: calc(4 * var(--u));
+  transition: border-color .3s var(--ease), transform .3s var(--ease), opacity .3s var(--ease); opacity: .62; }
+.dg-jstep.is-on { border-color: var(--blue); opacity: 1; transform: translateY(calc(-4 * var(--u))); }
+.dg-jphase { font-size: calc(13 * var(--u)); letter-spacing: .08em; text-transform: uppercase; color: rgba(255,255,255,.6); min-height: 1.2em; }
+.dg-jn { font-size: calc(15 * var(--u)); color: var(--blue); font-weight: 500; }
+.dg-jtitle { font-weight: 600; font-size: calc(18 * var(--u)); line-height: calc(23 * var(--u)); }
+.dg-jstep.is-on .dg-jtitle { color: var(--blue); }
+.dg-jchart { position: relative; height: calc(110 * var(--u)); margin: calc(22 * var(--u)) 0 calc(28 * var(--u)); }
+.dg-jchart svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.dg-jk { position: absolute; left: 0; top: calc(-6 * var(--u)); font-size: calc(13 * var(--u)); letter-spacing: .08em; text-transform: uppercase; color: rgba(255,255,255,.6); }
+.dg-jgrid { stroke: rgba(255,255,255,.12); stroke-width: 1; stroke-dasharray: 4 6; vector-effect: non-scaling-stroke; }
+.dg-jline { fill: none; stroke: var(--line); stroke-width: 1.5; }
+.dg-jdot { position: absolute; width: calc(14 * var(--u)); height: calc(14 * var(--u)); margin: calc(-7 * var(--u)) 0 0 calc(-7 * var(--u)); border-radius: 50%;
+  background: var(--bg); border: 1px solid #fff; cursor: pointer; transition: transform .3s var(--ease), background .3s var(--ease), border-color .3s var(--ease); }
+.dg-jdot span { position: absolute; left: 50%; bottom: calc(100% + 6 * var(--u)); transform: translateX(-50%); font-size: calc(14 * var(--u)); white-space: nowrap; color: rgba(255,255,255,.7); }
+.dg-jdot.is-on { background: var(--blue); border-color: var(--blue); transform: scale(1.4); }
+.dg-jdot.is-on span { color: var(--blue); font-weight: 600; }
+.dg-jdetail { display: grid; grid-template-columns: 1.1fr 1fr 1.2fr; gap: calc(36 * var(--u)); padding-top: calc(22 * var(--u)); border-top: 1px solid rgba(255,255,255,.25); }
+.dg-jdetail.is-on { animation: dgfade .4s var(--ease); }
+.dg-jdetail .dg-text:first-of-type { margin-top: 0; }
+.dg-opps { margin: 0; padding-left: 1.1em; font-weight: 300; color: rgba(255,255,255,.75); }
+.dg-opps li + li { margin-top: calc(6 * var(--u)); }
+@keyframes dgfade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@media (max-width: 999px) {
+  .dg-persona { grid-template-columns: 1fr; gap: 24px; }
+  .dg-pname { font-size: 32px; }
+  .dg-pgroups { grid-template-columns: 1fr 1fr; gap: 18px; }
+  .dg-jsteps { grid-template-columns: 1fr 1fr; }
+  .dg-jphase, .dg-jk, .dg-jdot span { font-size: 11px; }
+  .dg-jtitle { font-size: 14px; line-height: 1.3; }
+  .dg-jdetail { grid-template-columns: 1fr; gap: 16px; }
+}
+
 @media (prefers-reduced-motion: reduce) { .dg [data-k], .dg-cell, .dg-cell-t { transition: none !important; transform: none !important; } }
 
 @media (max-width: 999px) {

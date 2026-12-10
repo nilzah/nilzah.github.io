@@ -367,70 +367,6 @@ const SITE = {
     },
 
     {
-      slug: "citypulse",
-      title: "CityPulse",
-      subtitle: "Taking over someone else's dataset and finding the thing that looked like an error",
-      discipline: "ux",
-      lens: ["research"],
-      year: "2026",
-      role: "Analyst",
-      scope: "Advanced UX Evaluation, HEC Montréal",
-      context: "HEC Montréal",
-      tools: ["SPSS", "Descriptive and inferential statistics", "WebQual"],
-      tags: ["Quantitative analysis", "Secondary data", "Comparative evaluation", "Affect measures"],
-      featured: false,
-      hero: "citypulse-hero.jpg",
-
-      problem: {
-        heading: "The problem",
-        body:
-          "I inherited a comparative evaluation dataset: two interface versions, 24 participants, a battery of affect and quality measures including valence, arousal, and WebQual dimensions.\n\nInheriting data is its own skill. You did not design the study, you cannot ask the participants anything, and every oddity in the file is either a mistake or a decision you do not yet understand."
-      },
-
-      process: [
-        {
-          step: "Reading the data dictionary first",
-          body: "Before touching a single number, read the data dictionary carefully to understand what each variable actually represented. This is unglamorous and it is the step that prevents a confident analysis of the wrong thing.",
-          image: ""
-        },
-        {
-          step: "Descriptives across everything",
-          body: "Ran means, medians, standard deviations, and score distributions for both versions side by side. This gave a first read on where the two versions genuinely differed and where they were comparable.",
-          image: ""
-        },
-        {
-          step: "The thing that looked like an error",
-          body: "The UI feature reaction data contained comments from participants about features they had not used themselves. My first read was data entry error or study design flaw.\n\nRe-reading the dictionary and the dataset structure showed it was intentional: participants had been asked to react to features from the version they did not evaluate. What looked like contamination was a deliberate cross-condition comparison.",
-          image: ""
-        },
-        {
-          step: "Comparative analysis",
-          body: "Analysed the two versions against each other across affect and quality dimensions, keeping the cross-condition reactions in their own analytical lane rather than pooling them with direct experience.",
-          image: ""
-        },
-        {
-          step: "Analytic memo",
-          body: "Documented the reasoning, including the false start, rather than presenting a tidy narrative that hid it.",
-          image: ""
-        }
-      ],
-
-      results: {
-        heading: "Results",
-        body: "[ Niloofar: what did the comparison actually show between the two versions? ]",
-        metrics: []
-      },
-
-      recommendations: {
-        heading: "What I took from it",
-        body: "The instinct to flag anomalies is good. The discipline to re-read the documentation before declaring something broken is better. I now treat \"this dataset has an error in it\" as a hypothesis rather than an observation."
-      },
-
-      reflection:
-        "I kept the wrong first interpretation in my analytic memo on purpose. Showing where the reasoning turned is more useful to a reader than a clean account that was never true."
-    },
-
-    {
       slug: "asterx",
       title: "AsterX Expert Evaluation",
       subtitle: "Diagnosing a start-up's interface without the budget for a study",
@@ -637,75 +573,180 @@ const SITE = {
     {
       slug: "habitooth",
       title: "Habitooth",
-      subtitle: "Designing for a daily habit nobody wants a reminder about",
+      /* the line on the Projects card */
+      subtitle: "A service concept that turns brushing into a game a ten-year-old wants to play",
       discipline: "ux",
       lens: ["research", "design"],
       year: "2025",
-      role: "UX designer and researcher",
-      scope: "Client project, UX Design, HEC Montréal",
-      context: "Client: Docter & Gambit",
-      tools: ["User interviews", "Personas", "Design thinking workshop", "Figma"],
+      role: "UX researcher and designer, team of two",
+      scope: "Course project, UX Design, HEC Montréal",
+      context: "Team of 2 · Brief: Docter & Gambit",
+      tools: ["User interviews", "Personas", "Design thinking workshop", "Customer journey maps"],
       tags: ["Service design", "Preventive health", "Workshop facilitation", "Concept development"],
       featured: true,
-      hero: "habitooth-hero.jpg",
 
-      problem: {
-        heading: "The problem",
-        body:
-          "Docter & Gambit is an established dental care brand that wanted to move beyond physical products into a technology-driven approach to oral health, aimed at customers under 40 and focused on preventive dentistry.\n\nThe brief: how might we support and improve daily dental habits. The difficulty is that everyone already knows what they are supposed to do. This is not an information problem, so an app that tells people to brush their teeth solves nothing."
+      /* ---- this project uses the "dark" page design, like NUX and Tavendi ----
+         Images come from the final report, the persona and journey map PDFs,
+         and the workshop photos in the recorded final presentation. */
+      layout: "dark",
+      notes: "tooltip",
+      eyebrow: "UX ·\nResearch & Design",
+      heroSubtitle: "A Family Service for Better Dental Habits",
+
+      meta: [
+        { k: "Scope", v: "Course project, team of two" },
+        { k: "",      v: "HEC Montréal" },
+        { k: "",      v: "Winter 2025" }
+      ],
+
+      summary: {
+        heading: "Summary",
+        body: "Habitooth is a service concept for Docter & Gambit, a dental care brand that wanted to move beyond physical products toward a technology-driven approach to oral health for customers under 40, built around preventive dentistry.\n\nWith one teammate, I went from user interviews and personas to a design thinking workshop with eight participants, a convergent session, and customer journey maps for a child and his parent. The result is Habitooth, an app, potentially paired with physical products, that turns daily brushing into a game for kids and takes the nagging out of it for their parents."
       },
 
-      process: [
+      problem: {
+        heading: "The Problem",
+        body: "The brief asked: **how might we support and delight Docter & Gambit's customers through an improved dental hygiene routine?**\n\nNobody needs to be told that they should brush their teeth. The interviews pointed to a different problem: brushing is a chore people rush through on autopilot, and for children it is a chore someone else makes them do. An app that only reminds people to brush would just add one more voice telling them what to do.",
+        note: { term: "how might we", text: "a design thinking format for turning a problem into an open question, broad enough to allow many answers and narrow enough to act on." }
+      },
+
+      study: {
+        heading: "The Process",
+        body: "The project moved from research to ideation to concept in five steps, each one narrowing what the last one opened up."
+      },
+
+      steps: [
         {
-          step: "User interviews",
-          body: "Conducted interviews to understand actual daily dental behaviour rather than reported behaviour, and where the gap between intention and habit opens up.",
-          image: ""
+          n: "01", title: "User interviews", side: "l",
+          body: "My teammate and I wrote the interview guide together, thirteen questions about routines, motivation, products, dentist visits and the gap between the routine people have and the one they would like. We interviewed two participants who fit the target audience, and added the interview videos provided in the course.\n\nWe recorded and analysed the answers to find the moments where intention and habit come apart: when people are tired, rushed or bored, and how they decide they are done.",
+          note: { term: "interview guide", text: "questions included “How do you know when you are done?”, “What is preventing you from achieving your ideal routine?” and “If you're lazy or busy, describe your dental routine.”" }
         },
         {
-          step: "Personas from behaviour",
-          body: "Developed personas capturing user needs and behaviours, built from the interview data rather than from demographic assumptions about the under-40 segment.",
-          image: ""
+          n: "02", title: "Joe, a persona who would rather not", side: "r",
+          body: "From the interviews we developed two personas. My primary persona was Joe, a ten-year-old who sees brushing as homework. He brushes because his parents make him and because he is afraid of the dentist, zones out halfway, forgets which teeth he has already done, and hides a toothache because telling anyone could mean a dentist visit.\n\nJoe made the problem sharper. A solution that works for him has to be engaging enough that he wants to do it, without anyone standing over him.",
+          figure: {
+            diagram: {
+              alt: "Joe's persona: his objectives, motivations, behaviours, pain points and needs, linked to the Habitooth features that answer them",
+              persona: {
+                profile: {
+                  name: "Joe", facts: ["Age 10", "Montreal, QC", "Student"],
+                  bio: "A lazy, introverted kid who would rather play video games or watch cartoons. He follows routines because he has to, not because he wants to, and secretly enjoys anything that feels fun or cool.",
+                  quote: "Brushing my teeth is just another thing I have to do, like homework. I don't really think about it. I just want to finish fast."
+                },
+                featuresLabel: "Habitooth answers with",
+                features: [
+                  { k: "buddy", label: "Virtual companion" },
+                  { k: "streak", label: "Streaks and points" },
+                  { k: "guild", label: "Guilds and leaderboards" },
+                  { k: "parent", label: "Parent milestones and rewards" },
+                  { k: "games", label: "Educational mini-games" },
+                  { k: "products", label: "Personalized products" }
+                ],
+                groups: [
+                  { label: "Objectives", items: [
+                    { label: "Avoid losing teeth", k: ["games"] },
+                    { label: "A fresh taste after brushing", k: ["products"] },
+                    { label: "No food stuck between his teeth", k: ["buddy"] },
+                    { label: "Not be reminded by his parents", k: ["streak", "parent"] } ] },
+                  { label: "Motivations", items: [
+                    { label: "Fear of cavities or the dentist", k: ["games"] },
+                    { label: "Toothpaste that tastes good", k: ["products"] },
+                    { label: "Parental pressure", k: ["parent"] } ] },
+                  { label: "Behaviours", items: [
+                    { label: "Gets distracted by his thoughts", k: ["buddy"] },
+                    { label: "Brushes on autopilot", k: ["buddy", "games"] },
+                    { label: "Wants to finish fast", k: ["streak"] },
+                    { label: "Forgets which areas he brushed", k: ["buddy"] } ] },
+                  { label: "Pain points", items: [
+                    { label: "Too sleepy to brush properly", k: ["buddy"] },
+                    { label: "Being told what he can't eat", k: ["games"] },
+                    { label: "Hates flossing" },
+                    { label: "Hates brushing at school", k: ["guild"] },
+                    { label: "Worries his toothbrush isn't cool", k: ["products", "guild"] },
+                    { label: "Pain even after brushing" } ] },
+                  { label: "Needs", items: [
+                    { label: "A fun, cool-looking toothbrush", k: ["products"] },
+                    { label: "Toothpaste that tastes like cola or candy", k: ["products"] } ] }
+                ]
+              }
+            },
+            caption: "Joe's persona. Hover a Habitooth feature to see which of his needs it answers, or hover a need to find its feature."
+          }
         },
         {
-          step: "Design thinking workshop",
-          body: "Facilitated a workshop with participants running three structured activities: Value Proposition Canvas to locate the real job to be done, Alter Egos to break out of the team's own assumptions, and Power of Ten to force volume before judgment.",
-          detail: [
-            "Value Proposition Canvas — 60 minutes",
-            "Alter Egos — 40 minutes",
-            "Power of Ten — 20 minutes"
-          ],
-          image: ""
+          n: "03", title: "Design thinking workshop", side: "l",
+          body: "We ran a workshop with eight participants: the two of us and three people each of us recruited. The first ideation round used the Value Proposition Canvas to map Joe's jobs, pains and gains against what a product could offer. The second used the Alter Ego method, asking how Steve Jobs or Snoop Dogg would solve the problem, to push the group past the obvious answers. A Power of Ten round was planned but dropped for time.",
+          note: { term: "Alter Ego method", text: "participants take on the mindset of a well-known person and generate ideas as that person would. It loosens up a group that keeps returning to safe answers." },
+          figure: { beside: true, src: "habitooth-workshop-room.jpg", alt: "Participants around the table during the design thinking workshop, faces hidden", caption: "The workshop. Faces are hidden to protect the participants." }
         },
         {
-          step: "Convergent session",
-          body: "Ran a convergent thinking session with the team to narrow the divergent output of the workshop into a defensible direction.",
-          image: ""
+          n: "04", title: "Convergent thinking", side: "r",
+          body: "After the workshop, my teammate and I sorted through everything it produced. We prioritized the ideas with a mix of frameworks, including a 2×2 matrix, and our own judgment of what would actually change Joe's routine, which narrowed a wall of sticky notes down to one direction: make brushing social and rewarding, and give parents a role that is not nagging."
         },
         {
-          step: "Concept: Habitooth",
-          body: "Conceptualized Habitooth, a service app designed to improve daily dental habits by building on existing routine rather than asking users to adopt a new one.",
-          image: ""
-        },
-        {
-          step: "Final report and next steps",
-          body: "Delivered the design brief, personas, methodology, final concept, and a next-steps roadmap to the client.",
-          image: ""
+          n: "05", title: "Two journeys, one routine", side: "l",
+          body: "Joe is the user, but his parents decide whether the app is downloaded at all, help with onboarding and keep encouraging him. So I mapped two customer journeys side by side: one for Joe and one for his mother, Emilia, a busy working parent tired of bedtime battles.\n\nEach map follows five steps, from the struggle before the app to the habit after it, with the actions, the cognitive and emotional load, and the opportunities at each one. Joe's journey runs from resistance through a playful “Cool Kids Questionnaire” and a digital oath to streaks and guild challenges. Emilia's runs from frustration to passive monitoring, and ends with her recommending the app to other parents.",
+          note: { term: "guild", text: "a gaming term for a group of players who team up for shared goals. In Habitooth, a group of friends who keep their streaks together." },
+          figure: {
+            diagram: {
+              alt: "Customer journey maps for Joe and his mother Emilia, five steps each, with cognitive load, emotions and opportunities",
+              journey: { people: [
+                { label: "Joe, 10", intro: "Joe sees brushing as a chore he skips whenever he can. His main motivations are parental pressure and fear of the dentist.",
+                  steps: [
+                    { phase: "Before", title: "Initial struggle and resistance", load: "Low", loadText: "He isn't making decisions or thinking about the problem.", emotions: "frustration, annoyance and mild anxiety about the dentist.",
+                      action: "Joe is annoyed when his parents remind him to brush, especially when he's sleepy, and when they limit his cola and sweets. He has a toothache but is too scared to tell them, because he fears the dentist.",
+                      opps: ["Let Joe take responsibility for his oral health instead of feeling forced", "Build awareness in a fun, non-intimidating way", "Position the app as a cool tool kids discover through school or their parents"] },
+                    { phase: "During", title: "Discovery and onboarding", load: "High", loadText: "He is answering questions and making choices.", emotions: "excitement and curiosity about the games and rewards to come.",
+                      action: "His parents download the app and help him fill out the \u201cCool Kids Questionnaire\u201d, a playful introduction designed to get kids excited.",
+                      opps: ["Make the questionnaire a strong, playful first impression", "Personalize the experience from his answers: colours, characters, interests", "Make the questions subtly educational, without a lecture"] },
+                    { phase: "", title: "Commitment and motivation", load: "Moderate", loadText: "He makes a commitment, but doesn't have to think too hard.", emotions: "excitement, motivation and a sense of purpose.",
+                      action: "Joe takes a fun digital oath to keep up his brushing streak. He learns that by keeping it, he can build a guild with his friends, level up and prove he is responsible.",
+                      opps: ["Frame the commitment as a hero's journey", "Use leaderboards, friendly competition and group challenges", "Let parents recognize his progress"] },
+                    { phase: "", title: "Engagement and gamification", load: "Low", loadText: "The process is intuitive and enjoyable.", emotions: "high engagement, excitement and motivation to keep his streak.",
+                      action: "Joe brushes daily to keep his streak and earn points, competes on the leaderboard, learns through mini-games, and has a virtual buddy keeping him on track while he brushes.",
+                      opps: ["Make the buddy keep brushing time from feeling lonely", "Daily challenges and unlockable items", "Quests with friends", "Learning built into the mini-games"] },
+                    { phase: "After", title: "Achievement and habit formation", load: "Low", loadText: "Brushing has become automatic and stress-free.", emotions: "satisfaction, pride and a boost from seeing his progress.",
+                      action: "Joe is satisfied to have kept his streak and moved closer to his rewards. His parents are proud and stop nagging, which feeds his sense of independence.",
+                      opps: ["Celebrate with badges, streak notifications and animations", "Let him invite friends into his guild", "Bigger rewards and milestones for consistency"] }
+                  ] },
+                { label: "Emilia, his mother", intro: "Emilia, 38, is a busy working mother and Joe's primary caregiver. She wants him to take care of his teeth without bedtime battles.",
+                  steps: [
+                    { phase: "Before", title: "Frustration and concern", load: "Low", loadText: "She knows what needs to be done, but is stuck on how to make Joe do it.", emotions: "frustration, concern and helplessness over Joe's resistance.",
+                      action: "Emilia constantly has to remind Joe to brush. She worries about his oral health, since he resists brushing and avoids talking about the dentist, and he's eating too many sweets.",
+                      opps: ["Position the app as a stress-free way to shift responsibility to Joe", "Show that it removes the need for nagging", "Educational resources for parents"] },
+                    { phase: "During", title: "Discovery and app download", load: "Moderate", loadText: "She is guiding Joe through the setup.", emotions: "cautiously optimistic, but unsure Joe will stay interested.",
+                      action: "After a search or a recommendation, Emilia downloads the app, chooses the Kids and Family plan and sits with Joe to fill out the Cool Kids Questionnaire.",
+                      opps: ["A seamless onboarding for parents", "A questionnaire engaging enough that she doesn't have to push him", "Parental controls and progress tracking", "Make the app easy to find for parents like her"] },
+                    { phase: "", title: "Joe's commitment, Emilia's encouragement", load: "Low", loadText: "She simply observes and supports his enthusiasm.", emotions: "relief and mild excitement: Joe is engaged without being forced.",
+                      action: "Joe takes his digital oath. Emilia sees him excited about the challenge, already asking about rewards and setting his own goals.",
+                      opps: ["Let her celebrate milestones with Joe", "Reminders for her to give positive reinforcement, not nagging", "Real-world rewards she can give for milestones"] },
+                    { phase: "", title: "Reduced stress and passive monitoring", load: "Low", loadText: "She no longer needs to micromanage his brushing.", emotions: "satisfaction and relief, in a more peaceful home.",
+                      action: "Joe keeps his streak on his own and reminds himself to brush. He also tells her he has sensitive teeth, not a cavity, which he had been too afraid to mention.",
+                      opps: ["Check streaks and achievements at a glance", "Tools to support him without stepping in", "Tips to keep him motivated in the long run"] },
+                    { phase: "After", title: "Satisfaction and advocacy", load: "Low", loadText: "The problem is solved without extra effort.", emotions: "satisfaction, pride and relief.",
+                      action: "Joe brushes without being reminded and the arguments stop. Emilia recommends the app to other parents with the same struggle.",
+                      opps: ["Make it easy to share in parent groups and school networks", "Long-term rewards, such as a small prize after 30 days", "Show how the game is building lifelong habits"] }
+                  ] }
+              ] }
+            },
+            caption: "The two customer journeys. Switch between Joe and his mother, then hover or tap a step to see what happens, how it feels and the opportunities it opens."
+          }
         }
       ],
 
       results: {
-        heading: "Results",
-        body: "Delivered as a full final report covering executive summary, design brief, personas, methodology, final concept, and next steps.\n\n[ Niloofar: add what the client's reaction was, and any visuals of the concept you want on this page. ]",
-        metrics: []
+        heading: "The Concept",
+        body: "Habitooth is a service built for a long-term relationship rather than a one-time purchase, promoting awareness, education and prevention. The app, potentially paired with physical products, tailors its recommendations to a short questionnaire and offers three approaches:\n\n**1. Kids and Family.** Brushing becomes a game, with group tracking, leaderboards, a virtual companion that guides the routine, goals set by parents and rewards such as a custom 3D model of the child's teeth.\n\n**2. Lifestyle and Habit Change.** For people who struggle with consistency or with habits such as smoking.\n\n**3. Subscription Plan.** Customizable product packages, automatic toothbrush replacement and other incentives.\n\nFor Joe, the Kids and Family approach does the work. He forms a guild with his friends, keeps a streak, and has a companion character, not an AI chatbot, with him while he brushes. His parents set the milestones instead of the reminders. Schools could use the same service to reach more children."
       },
 
-      recommendations: {
-        heading: "The core design position",
-        body: "Preventive health products fail when they treat compliance as a knowledge gap. The concept is built on the opposite premise: attach to what the person already does, and make the feedback loop shorter than the consequence."
+      setsUp: {
+        heading: "What Comes Next",
+        body: "The concept has not been tested yet, so the next step is user testing: whether it engages children, whether it eases parents' worries, and whether that engagement lasts long enough to change habits.\n\nThe social side needs its own research, especially guilds and group tracking among children, and what the service would do to peer dynamics if schools adopted it. The concept could also grow into physical products, such as customizable or interactive toothbrushes and health monitoring devices."
       },
 
+      reflectionHeading: "What I took from it",
       reflection:
-        "Facilitating the workshop in my second language with a group whose first language also was not English changed how I ran it. Shorter prompts, more checking, and it was a better-facilitated session for it."
+        "Designing for a ten-year-old meant designing for two people at once. Joe is the one who brushes, but his mother is the one who downloads the app, so a concept that only delighted him would never reach him. Mapping both journeys is what turned a game for kids into a service for families.\n\nI also wrote in the report that we hoped it works, but would not know until we tested it. That is still true, and it is the part of the project I would most like to go back to."
     },
 
     {
@@ -996,7 +1037,6 @@ const SITE = {
         dates: "2026",
         cat: "Research & Development",
         lens: "research",
-        project: "citypulse",
         interests: ["research"],
         bullets: [
           "Took over an inherited comparative evaluation dataset of two interface versions across affect and WebQual quality measures",

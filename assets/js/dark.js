@@ -69,6 +69,10 @@ NZ.dark = function (p, host) {
         '<h2 class="sh-h dk-h rise" id="' + hid + '">' + esc(s.heading) + "</h2>" +
         '<div class="sh-text dk-body rise">' + paras(s.body, s.note, id) + "</div>" +
       "</div>" +
+      (s.figure && s.figure.beside
+        ? '<div class="dk-col dk-' + other + ' dk-beside">' + mediaHtml(s.figure) +
+            (s.figure.caption ? '<p class="dk-cap rise">' + esc(s.figure.caption) + "</p>" : "") + "</div>"
+        : "") +
       ((opts.rule || (s.note && !TIPS))
         ? '<div class="dk-col dk-' + other + ' dk-side">' +
             (opts.rule ? '<span class="sh-rule dk-rule ' + (other === "r" ? "draw-r" : "draw") + '" aria-hidden="true"></span>' : "") +
@@ -76,7 +80,7 @@ NZ.dark = function (p, host) {
           "</div>"
         : "") +
     "</section>" +
-    figure(s.figure);
+    (s.figure && s.figure.beside ? "" : figure(s.figure));
   }
 
   /* an image or a looping video after a section.
@@ -155,11 +159,74 @@ NZ.dark = function (p, host) {
       out += '<div class="dg-matrix"><span class="dg-yk">' + esc(m.yLabel) + '</span><div class="dg-grid" style="--rows:' + rows + ";--cols:" + cols + '">' + cells + "</div>" +
         '<span class="dg-xk">' + esc(m.xLabel) + "</span></div>";
     }
-    return '<div class="dg rise' + (d.compact ? " dg-compact" : "") + '" role="img" aria-label="' + esc(d.alt || "") + '">' + out + "</div>";
+    if (d.persona) out += personaHtml(d.persona);
+    if (d.journey) out += journeyHtml(d.journey);
+    return '<div class="dg rise' + (d.compact ? " dg-compact" : "") + '"' + (d.journey ? "" : ' role="img"') + ' aria-label="' + esc(d.alt || "") + '">' + out + "</div>";
+  }
+
+  /* persona: a profile beside the persona's needs, keyed to the features that answer them */
+  function personaHtml(pe) {
+    var pr = pe.profile || {};
+    return '<div class="dg-persona">' +
+      '<div class="dg-prof">' +
+        '<p class="dg-pname">' + esc(pr.name) + "</p>" +
+        '<p class="dg-pfacts">' + (pr.facts || []).map(esc).join('<span aria-hidden="true"> · </span>') + "</p>" +
+        (pr.bio ? '<p class="dg-text">' + esc(pr.bio) + "</p>" : "") +
+        (pr.quote ? '<blockquote class="dg-quote">\u201c' + esc(pr.quote) + "\u201d</blockquote>" : "") +
+      "</div>" +
+      '<div class="dg-pmain">' +
+        '<div class="dg-legend">' + (pe.featuresLabel ? '<span class="dg-legend-k">' + esc(pe.featuresLabel) + "</span>" : "") +
+          pe.features.map(function (t) { return '<span class="dg-tag"' + kAttr([t.k]) + ">" + esc(t.label) + "</span>"; }).join("") + "</div>" +
+        '<div class="dg-pgroups">' + pe.groups.map(function (gr) {
+          return '<div class="dg-group"><p class="dg-colk">' + esc(gr.label) + "</p>" +
+            gr.items.map(function (it) { return '<span class="dg-item' + (it.k ? "" : " is-plain") + '"' + kAttr(it.k) + ">" + esc(it.label) + "</span>"; }).join("") + "</div>";
+        }).join("") + "</div>" +
+      "</div></div>";
+  }
+
+  /* journey: tabs for each person, five steps, a cognitive-load line, and the chosen step's detail */
+  function journeyHtml(j) {
+    var LV = { Low: 78, Moderate: 48, High: 18 };
+    return '<div class="dg-journey" data-journey>' +
+      '<div class="dg-jtabs" role="tablist">' + j.people.map(function (pp, i) {
+        return '<button type="button" role="tab" class="dg-jtab' + (i ? "" : " is-on") + '" aria-selected="' + (i ? "false" : "true") + '" data-jtab="' + i + '">' + esc(pp.label) + "</button>";
+      }).join("") + "</div>" +
+      j.people.map(function (pp, i) {
+        var n = pp.steps.length, xs = pp.steps.map(function (s, k) { return (k + 0.5) * (1000 / n); });
+        var ys = pp.steps.map(function (s) { return LV[s.load] || 50; });
+        var path = "M" + xs[0] + "," + ys[0];
+        for (var k = 1; k < n; k++) { var mx = (xs[k - 1] + xs[k]) / 2; path += " C" + mx + "," + ys[k - 1] + " " + mx + "," + ys[k] + " " + xs[k] + "," + ys[k]; }
+        return '<div class="dg-jpanel' + (i ? "" : " is-on") + '" data-jpanel="' + i + '"' + (i ? " hidden" : "") + ">" +
+          (pp.intro ? '<p class="dg-jintro">' + esc(pp.intro) + "</p>" : "") +
+          '<div class="dg-jsteps" style="--n:' + n + '">' + pp.steps.map(function (s, k) {
+            return '<button type="button" class="dg-jstep' + (k ? "" : " is-on") + '" data-jstep="' + k + '">' +
+              '<span class="dg-jphase">' + esc(s.phase || "") + "</span>" +
+              '<span class="dg-jn">Step ' + (k + 1) + "</span>" +
+              '<span class="dg-jtitle">' + esc(s.title) + "</span></button>";
+          }).join("") + "</div>" +
+          '<div class="dg-jchart"><span class="dg-jk">Cognitive load</span>' +
+            '<svg viewBox="0 0 1000 96" preserveAspectRatio="none" aria-hidden="true">' +
+              '<line x1="0" x2="1000" y1="18" y2="18" class="dg-jgrid"/><line x1="0" x2="1000" y1="48" y2="48" class="dg-jgrid"/><line x1="0" x2="1000" y1="78" y2="78" class="dg-jgrid"/>' +
+              '<path d="' + path + '" class="dg-jline" vector-effect="non-scaling-stroke"/></svg>' +
+            pp.steps.map(function (s, k) {
+              return '<span class="dg-jdot' + (k ? "" : " is-on") + '" data-jdot="' + k + '" style="left:' + (xs[k] / 10) + "%;top:" + (ys[k] / 96 * 100) + '%"><span>' + esc(s.load) + "</span></span>";
+            }).join("") +
+          "</div>" +
+          pp.steps.map(function (s, k) {
+            return '<div class="dg-jdetail' + (k ? "" : " is-on") + '" data-jdetail="' + k + '"' + (k ? " hidden" : "") + ">" +
+              '<div><p class="dg-colk">What happens</p><p class="dg-text">' + esc(s.action) + "</p></div>" +
+              '<div><p class="dg-colk">Load and emotions</p><p class="dg-text"><strong>' + esc(s.load) + " load.</strong> " + esc(s.loadText || "") + "</p>" +
+                '<p class="dg-text"><strong>Feels:</strong> ' + esc(s.emotions) + "</p></div>" +
+              '<div><p class="dg-colk">Opportunities</p><ul class="dg-opps">' + (s.opps || []).map(function (o) { return "<li>" + esc(o) + "</li>"; }).join("") + "</ul></div>" +
+            "</div>";
+          }).join("") +
+        "</div>";
+      }).join("") + "</div>";
   }
   function mediaHtml(f) {
     if (f.diagram) return diagramHtml(f.diagram);
-    if (f.slides) return carousel(f);
+    if (f.slides) return f.width
+      ? '<div style="width:' + esc(f.width) + ';margin-left:auto">' + carousel(f) + "</div>" : carousel(f);
     if (f.stack) {
       return '<div class="dk-stack rise"' + (f.width ? ' style="width:' + esc(f.width) + ';margin-left:auto"' : "") + ">" +
         f.stack.map(function (it) {
@@ -396,6 +463,33 @@ NZ.dark = function (p, host) {
       el.addEventListener("mouseleave", function () { light(el, false); });
       el.addEventListener("focus", function () { light(el, true); });
       el.addEventListener("blur", function () { light(el, false); });
+    });
+  });
+
+  /* journey diagrams: tabs switch the person, hovering or choosing a step shows its detail */
+  host.querySelectorAll("[data-journey]").forEach(function (jr) {
+    jr.querySelectorAll("[data-jtab]").forEach(function (tb) {
+      tb.addEventListener("click", function () {
+        var i = tb.getAttribute("data-jtab");
+        jr.querySelectorAll("[data-jtab]").forEach(function (x) { var on = x === tb; x.classList.toggle("is-on", on); x.setAttribute("aria-selected", on ? "true" : "false"); });
+        jr.querySelectorAll("[data-jpanel]").forEach(function (p) { var on = p.getAttribute("data-jpanel") === i; p.classList.toggle("is-on", on); p.hidden = !on; });
+      });
+    });
+    jr.querySelectorAll("[data-jpanel]").forEach(function (panel) {
+      function pick(k) {
+        ["jstep", "jdot", "jdetail"].forEach(function (a) {
+          panel.querySelectorAll("[data-" + a + "]").forEach(function (x) {
+            var on = x.getAttribute("data-" + a) === k; x.classList.toggle("is-on", on);
+            if (a === "jdetail") x.hidden = !on;
+          });
+        });
+      }
+      panel.querySelectorAll("[data-jstep], [data-jdot]").forEach(function (el) {
+        var k = el.getAttribute("data-jstep") || el.getAttribute("data-jdot");
+        el.addEventListener("mouseenter", function () { pick(k); });
+        el.addEventListener("focus", function () { pick(k); });
+        el.addEventListener("click", function () { pick(k); });
+      });
     });
   });
 
