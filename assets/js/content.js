@@ -213,77 +213,157 @@ const SITE = {
     {
       slug: "tavendi",
       title: "Tavendi",
-      subtitle: "Why a payment system nobody distrusted was still not being used",
+      /* the line on the Projects card */
+      subtitle: "A mixed-method evaluation of online and in-person payments for a resale startup",
       discipline: "ux",
       lens: ["research"],
       year: "2026",
-      role: "Researcher, study design through client presentation",
+      role: "UX researcher, team of five",
       scope: "Client mandate, Advanced UX Evaluation, HEC Montréal",
-      context: "Team of 5 · Client: Tavendi (mtl.ai)",
-      tools: ["Figma / Uizard prototype", "Qualtrics", "Think-aloud", "Observation grids"],
+      context: "Team of 5 · Client: Tavendi",
+      tools: ["Uizard prototype", "Qualtrics", "Think-aloud", "Observation grids"],
       tags: ["Mixed methods", "Counterbalanced protocol", "Trust", "Payment UX"],
       featured: true,
-      hero: "tavendi-hero.jpg",
 
-      problem: {
-        heading: "The problem",
-        body:
-          "Tavendi is an AI-powered resale tool that streamlines second-hand selling with a \"snap and post\" flow onto platforms like Facebook Marketplace. The product worked. The integrated payment system was barely being used.\n\nThe client's own hypothesis was trust: that QR-based and anonymous payments felt unsafe. That is a plausible story, and it is also the kind of story a founder tells themselves when adoption is low. Our mandate was to find out whether the barrier was actually trust, or whether it was usability friction wearing a trust costume."
+      /* ---- this project uses the "dark" page design, like NUX ----
+         Tavendi asked that its data and results stay confidential, so this
+         page shows the process, the methods and the kinds of insight only:
+         no numbers, findings, quotes, participant data or product screens.
+         The three diagrams are drawn in code (figure: { diagram }). */
+      layout: "dark",
+      notes: "tooltip",
+      eyebrow: "UX ·\nResearch",
+      heroSubtitle: "Evaluating a Peer-to-Peer Payment Experience",
+
+      meta: [
+        { k: "Scope", v: "Client mandate, team of five" },
+        { k: "",      v: "HEC Montréal" },
+        { k: "",      v: "Winter 2026" }
+      ],
+
+      summary: {
+        heading: "Summary",
+        body: "Tavendi is a Montreal-based startup that helps people sell second-hand items on marketplaces such as Facebook Marketplace, with its own payment system for the moment the buyer pays. Tavendi asked our team to evaluate that payment experience, both online and in person, and to find out what stands between a first-time buyer and using it.\n\nWe designed and ran the full study ourselves, from the research questions and the protocol to recruiting participants, moderating the sessions, the analysis and the final report presentation to the company.\n\n**A note on confidentiality:** Tavendi asked that the data and results stay private, so this page walks through how the study was built and run, and the kinds of insight it produced, without the findings themselves."
       },
 
-      process: [
+      problem: {
+        heading: "The Problem",
+        body: "When two strangers meet to hand over a used jacket, most of them pay the way they always have, in cash or with a bank transfer. A payment system built into the selling platform asks both of them to change a habit, and to trust a newer company with their money in the middle of a deal.\n\nSo the question was not only whether people could get through the payment flow, but whether they would choose to. Our mandate was to evaluate the effectiveness and satisfaction of Tavendi's online and in-person payment flows in a mid-fidelity mobile prototype, including two ways of confirming an in-person handover: scanning a QR code or entering a six-digit code.",
+        note: { term: "effectiveness and satisfaction", text: "two of the three parts of usability in the ISO 9241-11 standard. Effectiveness asks whether people can complete the task; satisfaction asks how they feel about doing it." }
+      },
+
+      study: {
+        heading: "The Study",
+        body: "The study ran in six steps, from narrowing the mandate down to a set of research questions, to presenting prioritized recommendations to the founder and the development team."
+      },
+
+      steps: [
         {
-          step: "Scoping the mandate",
-          body: "Bounded the evaluation to the mobile payment experience for first-time buyers: QR-based in-person payment and online \"buy now\" delivery. Explicitly excluded listing creation, post-sale interactions, professional resellers, and older users, so the study could go deep rather than wide.",
-          image: ""
+          n: "01", title: "Scoping the mandate", side: "l",
+          body: "We bounded the evaluation to what a first-time buyer meets at the moment of paying: the mobile prototype, and only its payment flows. Creating a listing and everything after the sale were left out, and so were professional resellers, so that the study could go deep on one moment rather than skim the whole product.\n\nFrom the client's brief we set five objectives, each tied to effectiveness, satisfaction or the choice to adopt: whether people complete a payment, where they meet friction, how confident and safe they feel, why they would abandon, and whether any of that explains how people choose to pay."
         },
         {
-          step: "Turning suspicion into hypotheses",
-          body: "Wrote five research questions and five matched hypotheses separating effectiveness from satisfaction. This is the step that made the study useful: it forced the vague worry about \"trust\" into claims that could actually come out false.",
-          detail: [
-            "RQ1 — Can first-time buyers complete a QR payment at all? (effectiveness)",
-            "RQ2 — What frictions stop them? (effectiveness)",
-            "RQ3 — Does anonymous QR payment raise satisfaction over manual methods?",
-            "RQ4 — How well does the flow communicate trust, security, and anonymity?",
-            "RQ5 — Do usability issues change which option people adopt when given a choice?"
-          ],
-          image: ""
+          n: "02", title: "Five research questions", side: "r",
+          body: "The objectives became five research questions: whether first-time buyers can complete an in-person payment, what friction gets in their way, whether one verification method is more satisfying than the other, how well the flow conveys trust, security and anonymity, and how all of this affects which payment option people pick when they have a choice.\n\nFor the comparison between the two verification methods we also wrote a formal hypothesis, so that a preference could be tested statistically instead of only described."
         },
         {
-          step: "Designing a counterbalanced protocol",
-          body: "Built a counterbalanced design comparing two verification methods, so that order effects could not masquerade as preference. Each participant met both, in varied sequence.",
-          image: ""
+          n: "03", title: "A protocol that compares fairly", side: "l",
+          body: "Every participant tried both verification methods, in a counterbalanced order, and the order of the online and in-person tasks was randomized, so that whatever someone saw first could not pass for a preference. Each moderated session took about an hour.",
+          note: { term: "counterbalanced", text: "half the participants meet method A first and half meet method B first, so learning and fatigue spread evenly across both methods." },
+          figure: {
+            diagram: {
+              alt: "The session protocol: welcome and consent, product selection, then online and in-person payment tasks in random order, a questionnaire, an interview and a debrief",
+              legendLabel: "Instruments",
+              legend: [
+                { k: "ta", label: "Think-aloud" },
+                { k: "og", label: "Observation grid" },
+                { k: "sv", label: "Surveys" },
+                { k: "iv", label: "Interview" }
+              ],
+              flow: [
+                { title: "Welcome and consent", time: "~10 min", text: "Pre-test briefing" },
+                { title: "Choose an item", time: "Task 1", text: "Find a product and reach the payment options", k: ["ta", "og", "sv"] },
+                { label: "Order randomized", branch: [
+                  { title: "Pay online", time: "Task 2", text: "Complete a delivery payment", k: ["ta", "og", "sv"] },
+                  { title: "Pay in person", time: "Task 3", pair: ["QR code", "6-digit code"], pairNote: "Both methods, counterbalanced", k: ["ta", "og", "sv"] }
+                ] },
+                { title: "Questionnaire", time: "Post-test", text: "Likelihood to use and to switch", k: ["sv"] },
+                { title: "Interview", time: "10–15 min", text: "Trust, privacy, effort and real-world preference", k: ["iv"] },
+                { title: "Debrief", time: "1–2 min", text: "Thank-you and close" }
+              ]
+            },
+            caption: "One session, from welcome to debrief. Hover an instrument to see where it was used."
+          }
         },
         {
-          step: "Instrumenting for four kinds of evidence",
-          body: "Think-aloud sessions for reasoning in the moment. Observation grids for what people actually did. Qualtrics surveys for self-reported trust and satisfaction. Semi-structured interviews for the why behind abandonment. Four instruments because any one of them alone would have confirmed the client's existing theory.",
-          image: ""
+          n: "04", title: "Four kinds of evidence", side: "r",
+          body: "Each goal of the study was measured with more than one kind of evidence, so that what people did, what they rated and what they said could be checked against each other. Think-aloud captured reasoning in the moment, an observation grid recorded hesitations, errors and backtracking, surveys after each task measured perceived security, ease of use and social comfort, and a semi-structured interview at the end got at the reasons behind them.",
+          note: { term: "observation grid", text: "a coding sheet the observer fills in live, marking each hesitation, error or step back against the task it happened in." },
+          figure: {
+            diagram: {
+              alt: "How each goal of the study maps to behavioural, perceptual and qualitative measures",
+              map: {
+                goalsLabel: "What we wanted to know",
+                goals: [
+                  { k: "eff", label: "Effectiveness", text: "Can people pay?" },
+                  { k: "sat", label: "Satisfaction and trust", text: "How does paying feel?" },
+                  { k: "use", label: "Overall usability" },
+                  { k: "adopt", label: "Adoption intent", text: "Would they choose it?" },
+                  { k: "why", label: "The reasons why" }
+                ],
+                groups: [
+                  { label: "Behavioural", items: [
+                    { label: "Task success", k: ["eff"] },
+                    { label: "Observed friction", k: ["eff"] },
+                    { label: "Completion time", k: ["eff"] } ] },
+                  { label: "Perceptual", items: [
+                    { label: "WebQual baseline", k: ["sat"] },
+                    { label: "Perceived security", k: ["sat"] },
+                    { label: "Ease of use", k: ["sat"] },
+                    { label: "Social comfort", k: ["sat"] },
+                    { label: "SUS", k: ["use"] },
+                    { label: "Intention to use", k: ["adopt"] } ] },
+                  { label: "Qualitative", items: [
+                    { label: "Think-aloud", k: ["why"] },
+                    { label: "Interview", k: ["why", "adopt"] },
+                    { label: "Moderator notes", k: ["why"] } ] }
+                ]
+              }
+            },
+            caption: "What each goal was measured with. Hover a goal, or a measure, to see how they connect."
+          }
         },
         {
-          step: "Running the sessions",
-          body: "Tested the mid-fidelity mobile prototype with first-time buyers, drawn from the target segments of students and young parents. Watched for the seam where users switched between Facebook Messenger and Tavendi, which the hypotheses flagged as a likely friction point.",
-          image: ""
+          n: "05", title: "Recruiting and running the sessions", side: "l",
+          body: "We recruited the participants ourselves, against criteria that matched the people Tavendi is built for: adults in Montreal who use a smartphone daily, already pay digitally, sell second-hand casually rather than professionally, and had never used Tavendi's payment system.\n\nThe sessions were moderated and recorded, with screen and audio, while the participant worked through the tasks in the prototype, built in Uizard, and thought aloud."
         },
         {
-          step: "Synthesis and client read-out",
-          body: "Separated effectiveness failures from satisfaction failures in the analysis, because they require completely different fixes. Delivered findings and prioritized recommendations to the founder and development team in a formal presentation.",
-          image: ""
+          n: "06", title: "Analysis and recommendations", side: "r",
+          body: "We analysed the think-aloud and interview recordings with an inductive thematic analysis, letting the themes come from what participants said, and compared the survey scores of the two verification methods with independent-samples t-tests.\n\nEach issue was then rated for severity and weighed against how much it could affect adoption, which decided its priority. The recommendations were grouped into immediate actions, short-term design changes and a longer-term adoption strategy.",
+          note: { term: "inductive thematic analysis", text: "coding the transcripts without a fixed list of categories, and grouping the codes into themes as patterns appear." },
+          figure: {
+            below: true,
+            diagram: {
+              alt: "A severity by impact-on-adoption matrix used to prioritize the issues",
+              matrix: {
+                yLabel: "Severity", xLabel: "Impact on adoption",
+                y: ["Critical", "Major", "Moderate"], x: ["Low", "Medium", "High"],
+                levels: ["Monitor", "Monitor", "Plan", "Next", "Act first"]
+              }
+            },
+            caption: "The prioritization matrix. Every issue was placed on it before it became a recommendation. Hover a cell to see its priority."
+          }
         }
       ],
 
       results: {
         heading: "Results",
-        body: "[ Niloofar: this is the one section I could not write for you. Tell me what the study actually found and I will write it in. What surprised the client, what was confirmed, what was ruled out. ]",
-        metrics: []
+        body: "The findings and the data behind them belong to Tavendi and stay confidential at the company's request.\n\nWhat I can share is their shape. They were organized around the five research questions and covered whether people could complete each flow, where they hesitated, how the two verification methods compared, how well the flow communicated trust and security, and how it held up against the ways people already pay. We presented them to the founder and the development team as a report and a presentation, with every recommendation tied to the evidence behind it."
       },
 
-      recommendations: {
-        heading: "Recommendations",
-        body: "[ Same here. What went into the final deck, and which recommendations did they act on? ]"
-      },
-
+      reflectionHeading: "What I took from it",
       reflection:
-        "The value of the counterbalanced design only became obvious in analysis. Without it we would have had a clean-looking preference finding that was partly an artifact of what people saw first."
+        "This was a group project, and most of the work was shared across the five of us, from the protocol to the sessions and the report.\n\nThe biggest lesson was how different two questions can be: can people complete a task, and would they choose to. A clean completion rate says nothing about whether someone will trust a new company with their money, so the study had to hear people think and talk, not only watch what they did. Designing the measures so that each goal had more than one kind of evidence is what made the two questions answerable side by side."
     },
 
     {

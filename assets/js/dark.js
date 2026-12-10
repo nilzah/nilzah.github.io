@@ -101,7 +101,64 @@ NZ.dark = function (p, host) {
           '<button type="button" class="dk-car-arrow dk-car-next" aria-label="Next">&#8250;</button>' +
         "</div>" + dots + "</div>";
   }
+
+  /* ---------- diagrams drawn in code (dark, transparent, with hover links) ----------
+     figure: { diagram: { flow | map | matrix ... } }. Any element carrying data-k
+     lights up, with every other element that shares one of its keys, on hover or focus. */
+  function kAttr(keys) { return keys && keys.length ? ' data-k="' + esc(keys.join(" ")) + '" tabindex="0"' : ""; }
+  function flowCard(c) {
+    return '<div class="dg-card"' + kAttr(c.k) + ">" +
+      (c.time ? '<span class="dg-time">' + esc(c.time) + "</span>" : "") +
+      '<p class="dg-title">' + esc(c.title) + "</p>" +
+      (c.text ? '<p class="dg-text">' + esc(c.text) + "</p>" : "") +
+      (c.pair ? '<div class="dg-pair">' + c.pair.map(function (x) { return '<span class="dg-pill">' + esc(x) + "</span>"; })
+        .join('<span class="dg-swap" aria-hidden="true">&#8644;</span>') + "</div>" +
+        (c.pairNote ? '<p class="dg-pairnote">' + esc(c.pairNote) + "</p>" : "") : "") +
+      "</div>";
+  }
+  function diagramHtml(d) {
+    var out = "";
+    if (d.legend) {
+      out += '<div class="dg-legend">' + (d.legendLabel ? '<span class="dg-legend-k">' + esc(d.legendLabel) + "</span>" : "") +
+        d.legend.map(function (t) { return '<span class="dg-tag"' + kAttr([t.k]) + ">" + esc(t.label) + "</span>"; }).join("") + "</div>";
+    }
+    if (d.flow) {
+      out += '<div class="dg-flow">' + d.flow.map(function (st) {
+        if (st.branch) {
+          return '<div class="dg-branch"><span class="dg-branch-k">' + esc(st.label || "") + "</span>" +
+            st.branch.map(flowCard).join("") + "</div>";
+        }
+        return flowCard(st);
+      }).join('<span class="dg-arrow" aria-hidden="true"></span>') + "</div>";
+    }
+    if (d.map) {
+      out += '<div class="dg-map"><div class="dg-goals">' + (d.map.goalsLabel ? '<p class="dg-colk">' + esc(d.map.goalsLabel) + "</p>" : "") +
+        d.map.goals.map(function (g) { return '<div class="dg-goal"' + kAttr([g.k]) + "><p class=\"dg-title\">" + esc(g.label) + "</p>" +
+          (g.text ? '<p class="dg-text">' + esc(g.text) + "</p>" : "") + "</div>"; }).join("") + "</div>" +
+        '<div class="dg-groups">' + d.map.groups.map(function (gr) {
+          return '<div class="dg-group"><p class="dg-colk">' + esc(gr.label) + "</p>" +
+            gr.items.map(function (it) { return '<span class="dg-item"' + kAttr(it.k) + ">" + esc(it.label) + "</span>"; }).join("") + "</div>";
+        }).join("") + "</div></div>";
+    }
+    if (d.matrix) {
+      var m = d.matrix, rows = m.y.length, cols = m.x.length;
+      var cells = "";
+      for (var r = 0; r < rows; r++) {
+        cells += '<span class="dg-ylab" style="grid-row:' + (r + 1) + '">' + esc(m.y[r]) + "</span>";
+        for (var c = 0; c < cols; c++) {
+          var level = (rows - 1 - r) + c, lab = m.levels[level] || "";
+          cells += '<span class="dg-cell" tabindex="0" style="grid-row:' + (r + 1) + ";grid-column:" + (c + 2) +
+            ";--a:" + (0.06 + level * 0.13).toFixed(2) + '"><span class="dg-cell-t">' + esc(lab) + "</span></span>";
+        }
+      }
+      cells += m.x.map(function (x, c) { return '<span class="dg-xlab" style="grid-row:' + (rows + 1) + ";grid-column:" + (c + 2) + '">' + esc(x) + "</span>"; }).join("");
+      out += '<div class="dg-matrix"><span class="dg-yk">' + esc(m.yLabel) + '</span><div class="dg-grid" style="--rows:' + rows + ";--cols:" + cols + '">' + cells + "</div>" +
+        '<span class="dg-xk">' + esc(m.xLabel) + "</span></div>";
+    }
+    return '<div class="dg rise' + (d.compact ? " dg-compact" : "") + '" role="img" aria-label="' + esc(d.alt || "") + '">' + out + "</div>";
+  }
   function mediaHtml(f) {
+    if (f.diagram) return diagramHtml(f.diagram);
     if (f.slides) return carousel(f);
     if (f.stack) {
       return '<div class="dk-stack rise"' + (f.width ? ' style="width:' + esc(f.width) + ';margin-left:auto"' : "") + ">" +
@@ -129,6 +186,11 @@ NZ.dark = function (p, host) {
           (f.caption ? '<figcaption class="dk-cap">' + esc(f.caption) + "</figcaption>" : "") +
         "</div></figure>";
     }
+    if (f.diagram) {
+      return '<figure class="dk-row dk-fig"><div class="dk-col dk-wide">' + diagramHtml(f.diagram) +
+          (f.caption ? '<figcaption class="dk-cap rise">' + esc(f.caption) + "</figcaption>" : "") +
+        "</div></figure>";
+    }
     var side = f.side || "wide";
     var col = side === "wide" ? "dk-wide" : "dk-" + side;
     var media = f.video
@@ -143,7 +205,8 @@ NZ.dark = function (p, host) {
   }
 
   /* one numbered step of the process. A figure with  beside: true  sits in
-     the other column; any other figure follows the step at full width. */
+     the other column, one with  below: true  sits under the step's text in
+     its own column, and any other figure follows the step at full width. */
   function step(st, i) {
     var side = st.side || (i % 2 ? "r" : "l");
     var other = side === "l" ? "r" : "l";
@@ -158,8 +221,10 @@ NZ.dark = function (p, host) {
           '<p class="dk-step-n rise">' + esc(st.n) + "</p>" +
           '<h3 class="dk-step-h rise" id="dk-s-' + i + '">' + esc(st.title) + "</h3>" +
           '<div class="sh-text dk-body rise">' + paras(st.body, st.note, id) + "</div>" +
+          (f && f.below ? '<div class="dk-below">' + mediaHtml(f) +
+            (f.caption ? '<p class="dk-cap rise">' + esc(f.caption) + "</p>" : "") + "</div>" : "") +
         "</div>" + beside +
-      "</section>" + (f && !f.beside ? figure(f) : "");
+      "</section>" + (f && !f.beside && !f.below ? figure(f) : "");
   }
 
   /* ---------- hero ---------- */
@@ -314,6 +379,25 @@ NZ.dark = function (p, host) {
 
   NZ.boot({ current: "work.html", accent: "research" });
   NZ.observeAll();
+
+  /* diagrams: hovering or focusing an element lights everything that shares a key with it */
+  host.querySelectorAll(".dg").forEach(function (dg) {
+    var els = dg.querySelectorAll("[data-k]");
+    function light(el, on) {
+      var keys = on ? el.getAttribute("data-k").split(" ") : [];
+      dg.classList.toggle("is-hl", on);
+      els.forEach(function (x) {
+        var hit = on && x.getAttribute("data-k").split(" ").some(function (k) { return keys.indexOf(k) > -1; });
+        x.classList.toggle("is-on", hit);
+      });
+    }
+    els.forEach(function (el) {
+      el.addEventListener("mouseenter", function () { light(el, true); });
+      el.addEventListener("mouseleave", function () { light(el, false); });
+      el.addEventListener("focus", function () { light(el, true); });
+      el.addEventListener("blur", function () { light(el, false); });
+    });
+  });
 
   /* a term and its note light up together, from either side */
   host.querySelectorAll("[data-note]").forEach(function (el) {
