@@ -490,71 +490,126 @@ const SITE = {
 
     {
       slug: "nux",
-      title: "NUX Streaming Platform",
-      subtitle: "An information architecture that survived tree testing",
+      title: "NUX",
+      /* the line on the Projects card */
+      subtitle: "A mobile streaming concept where content is grouped by theme instead of format",
       discipline: "ux",
       lens: ["research", "design"],
       year: "2025",
-      role: "Product designer",
-      scope: "Concept project",
+      role: "UX researcher and designer",
+      scope: "Course project",
       context: "HEC Montréal",
-      tools: ["Card sorting", "TreeJack tree testing", "Optimal Workshop", "Figma"],
-      tags: ["Information architecture", "Card sorting", "Tree testing", "Heuristic evaluation"],
+      tools: ["Card sorting", "TreeJack tree testing", "First-click testing", "Figma"],
+      tags: ["Information architecture", "Card sorting", "Tree testing", "Prototyping"],
       featured: true,
-      hero: "nux-hero.jpg",
 
-      problem: {
-        heading: "The problem",
-        body:
-          "Streaming platforms fail at navigation in a specific way: the catalogue is enormous, the categories are invented by the business rather than by viewers, and people end up scrolling instead of finding.\n\nI wanted to design one where the structure came from evidence rather than from what other streaming services happen to do."
+      /* ---- this project uses the "dark" page design, like Barstow ----
+         A section can carry a  figure: { src, alt, caption, side }
+         (side is "l", "r" or "wide"), or a looping video with
+         figure: { video, poster, alt, caption }. */
+      layout: "dark",
+      notes: "tooltip",
+      eyebrow: "UX ·\nResearch & Design",
+      heroSubtitle: "A Streaming Platform Organized by Theme",
+
+      meta: [
+        { k: "Scope", v: "Individual course project" },
+        { k: "",      v: "HEC Montréal" },
+        { k: "",      v: "Fall 2025" }
+      ],
+
+      summary: {
+        heading: "Summary",
+        body: "NUX is a concept for a mobile streaming platform that groups movies, series, games and learning content into thematic worlds, so that someone who finishes an indie game can move on to a documentary or a series set in the same kind of world. I took it from the information architecture through to a high-fidelity prototype, and tested the structure at each stage with card sorting, tree testing and a first-click test.",
+        figure: {
+          video: "nux-arc.mp4", poster: "nux-arc-poster.jpg", side: "wide",
+          alt: "The NUX landing page, with poster cards drifting along an arc around the headline",
+          caption: "The landing page of the prototype. Titles from different formats drift along one arc, which is the idea of the platform in a single moving image."
+        }
       },
 
-      process: [
+      problem: {
+        heading: "The Problem",
+        body: "Most streaming services organize their catalogue by format and genre, which keeps a game, a film and a design talk about the same idea in three separate places. NUX starts from the opposite premise, that discovery should follow the feel of a world rather than the type of media.\n\nThe design was built around Sam Frances, a photographer in her mid-twenties whose real passion is video games. She holds stories to a high standard of world-building and craft, and a typical session starts on her phone when she wants something meaningful but compact. The risk in the premise was clear from the start: if people do not actually think in themes, a theme-first structure would only add friction.",
+        note: { term: "Sam Frances", text: "the persona selected for this project, a gamer who follows a story across formats once it has her attention." }
+      },
+
+      /* the photo in the right column between The Problem and The Process */
+      photo: { src: "nux-cinema.jpg", alt: "A person sitting alone in a cinema of blue seats",
+               credit: "Photo by Marius Gire on Unsplash", creditUrl: "https://unsplash.com/photos/f5Ft_POZelA" },
+
+      study: {
+        heading: "The Process",
+        body: "The project started with a heuristic evaluation of an existing platform, then moved through five rounds of design and testing. Each round tested an assumption from the one before it, and changed the structure or the screens before I moved on."
+      },
+
+      /* the numbered steps under The Process. side is the column the text sits in.
+         figure: { src, beside: true } sits in the other column;
+         figure: { slides: [...] } is a carousel; figure: { duo: [...] } is two side by side. */
+      steps: [
         {
-          step: "Research-led IA",
-          body: "Built the information architecture on research rather than convention. The starting question was how viewers actually group content in their own heads, not how a content licensing department groups it.",
-          image: ""
+          n: "01", title: "Heuristic evaluation of Coursera", side: "l",
+          body: "Before designing anything, I ran a heuristic evaluation of Coursera against Nielsen's ten usability heuristics, using Capian. Coursera is not a streaming service, but its courses are delivered in a streaming format, and people browse, preview, choose and resume them much as they would a film or a series. That made it a useful stand-in for the behaviours NUX would have to support.\n\nI found more than five usability issues and documented the five that best represented broader patterns, each with a severity rating and a recommendation. The two critical ones were unclear pricing at checkout and a repeated \u201cUp next\u201d section that left people unsure of their progress. Two others, no way to save a course for later and no way back out of checkout, became things I wanted NUX to handle from its first wireframes.",
+          note: { term: "Capian", text: "a UX audit tool that captures screens as you browse, so each issue can be tagged with the heuristic it breaks and its severity." },
+          figure: { src: "nux-heuristic.jpg", beside: true, alt: "Issue 3 of the Coursera heuristic evaluation: no visible option to like or save a course for later", caption: "One of the five issues from the evaluation, with the heuristics it breaks, its severity and a recommendation." }
         },
         {
-          step: "Card sorting",
-          body: "Ran card sorting to surface users' own mental models of the content categories, rather than imposing a taxonomy and testing whether people could tolerate it.",
-          image: ""
+          n: "02", title: "Card sorting and the first site map", side: "l",
+          body: "In an open card sort with 10 participants, 9 grouped the content by format even when asked to group it by theme. Cross-media titles, such as a story that exists as both a game and a series, were placed inconsistently, and the few theme labels people did create were personal and hard to compare.\n\nSo the first site map became a hybrid. The Mood Worlds stayed at the core of discovery, format-based browsing moved into Search for people who think in formats, and each world got a fixed, recognizable name with light format filters inside it."
         },
         {
-          step: "TreeJack tree testing",
-          body: "Validated the resulting structure with tree testing, which tests findability independently of visual design. If people cannot find it in a bare hierarchy, no amount of interface polish will save it.",
-          image: ""
+          n: "03", title: "Tree testing and the final site map", side: "r",
+          body: "A TreeJack test of that structure showed two breakdowns. On the personal landing page, 0% of participants completed the task of finding something new directly. They looped between Your Mix, Explore, Mood Worlds and Search, because the pathways I had offered for different mental models were not different enough from each other. In the follow-up task, most people started in the Mood Worlds but were quickly drawn into individual titles instead of the theme page.\n\nIn the final site map, Your Mix became the signed-in Home with two clear zones, Continue and Discover New. The Mood Worlds got short descriptions and format filters, and Explore was narrowed to community and new releases so it no longer overlapped with discovery.",
+          note: { term: "TreeJack", text: "a tree testing tool by Optimal Workshop. Participants look for items in a bare text version of the site's structure, with no visual design to lean on." },
+          figure: {
+            ratio: "1751/1066", fit: "contain", bg: "#f5f5f5",
+            slides: [
+              { label: "First version", src: "nux-sitemap-first.jpg", alt: "The first NUX site map, built from the card sort" },
+              { label: "Final version", src: "nux-sitemap-final.jpg", alt: "The final NUX site map after tree testing" }
+            ],
+            caption: "The site map before and after tree testing. In the final version, Your Mix is the signed-in Home and the five Mood Worlds form the core content hierarchy."
+          }
         },
         {
-          step: "High-fidelity UI and prototype",
-          body: "Designed the interface end to end, from the validated IA through to high-fidelity screens and a complete working mobile prototype.",
-          image: ""
+          n: "04", title: "Three grids for three kinds of screens", side: "l",
+          body: "Before drawing screens, I set up a grid for each kind of page. Task screens such as Your Mix and Search use an eight-column grid with 24 px margins and 16 px gutters, which keeps scanning quick and even. The Mood Worlds use a modular matrix of five columns and three rows, so no world looks more important than another. The world pages use a hierarchical grid with a 440 px hero column, which gives the artwork and the story the most weight on the page.",
+          figure: { src: "nux-grids.png", beside: true, clear: true, width: "82%", alt: "The three grids: an eight-column grid, a five by three modular matrix, and a hierarchical grid with a wide hero column" }
         },
         {
-          step: "Heuristic evaluation on my own design",
-          body: "Ran a heuristic evaluation on the design and iterated on both structure and interface based on what it found. Evaluating your own work is uncomfortable and it is the cheapest evaluation available.",
-          image: ""
+          n: "05", title: "From wireframe to prototype", side: "r",
+          body: "The wireframes focused on the two personal landing pages and the catalogue page, since that is where the personalization happens. Each recommendation carries a \"Why you may like it\" section and removable \"considered criteria\" tags, so people can see the logic and change it. An optional mood survey offers lighter suggestions on days when someone's mood does not match their usual interests, without overwriting those interests.\n\nOn the catalogue page, the community section sits right after the content ends, because that is when people most want to see how others reacted, and only then does the page suggest what to watch next. In the prototype these structures stayed the same, while the screens took on a dark theme suited to evening viewing and a single typeface, Montserrat, with hierarchy set through weight and size.",
+          figure: {
+            duo: [
+              { ratio: "1000/1200", start: 1, slides: [
+                { label: "Wireframe", src: "nux-wf-home.jpg", alt: "Wireframe of the personal Home" },
+                { label: "Prototype", src: "nux-proto-home.jpg", alt: "The personal Home in the high-fidelity prototype" } ] },
+              { ratio: "1000/1200", start: 1, slides: [
+                { label: "Wireframe", src: "nux-wf-catalogue.jpg", alt: "Wireframe of a catalogue page" },
+                { label: "Prototype", src: "nux-proto-catalogue.jpg", alt: "A catalogue page in the high-fidelity prototype" } ] }
+            ],
+            caption: "The personal Home and a catalogue page. Switch between the wireframe and the high-fidelity prototype."
+          }
         },
         {
-          step: "Documenting rationale",
-          body: "Documented the design rationale connecting each structural and interface decision back to the research evidence that produced it. The documentation is the deliverable as much as the screens are.",
-          image: ""
+          n: "06", title: "First-click test", side: "l",
+          body: "I tested the onboarding and personal landing screens with a first-click test of eleven tasks. Ten people were recruited and six completed every task. The click maps and heat maps showed where people clicked first, and which actions they had to search for before finding them.",
+          figure: { src: "nux-heatmap.jpg", beside: true, alt: "Click map and heat map for one task of the first-click test", caption: "Click map and heat map for the task of finding out why something was recommended." }
         }
       ],
 
       results: {
         heading: "Results",
-        body: "A complete mobile prototype with an information architecture validated through card sorting and tree testing, and a rationale document tracing every structural decision to evidence.\n\n[ Niloofar: add your tree testing success rates if you have them. Those numbers are the strongest thing on this page. ]",
-        metrics: []
+        body: "Every one of the eleven tasks reached a 100% completion rate. Primary actions such as signing in or exploring by world took 3.2 to 5.1 seconds on average. Secondary actions such as skipping onboarding, returning to something recently started or saving something for later took 22 to 26 seconds, and the heat maps showed people scanning the screen before they found them.\n\nWhen asked why something had been recommended to them, participants went straight to \"Why you may like it\", which suggested the explainable recommendations read the way they were meant to."
       },
 
-      recommendations: {
-        heading: "Why this project is here",
-        body: "This is the clearest example of the thing I actually do: research and design are not two phases handed between two people. The card sort produced the structure, the tree test killed the parts that did not work, and the heuristic evaluation caught what I was too close to see."
+      setsUp: {
+        heading: "What I Would\nChange Next",
+        body: "The next iteration would give secondary actions like Skip and Save a clearer place in the visual hierarchy, make the save icon less ambiguous, and separate optional paths more clearly from primary ones.\n\nI would also change the test itself. Some of the early hesitation came from the concept rather than the layout, because thematic worlds and explainable recommendations were new to participants, so future tests would open with a short, neutral introduction to the platform."
       },
 
+      reflectionHeading: "What I took from it",
       reflection:
-        "Tree testing a structure I had designed myself was the most useful hour of the project and the least pleasant."
+        "The card sort was the most useful surprise of the project. I had asked participants to sort by theme and most of them sorted by format anyway, which said more about how strong the existing mental model is than any amount of desk research would have. It turned the project from designing a purely thematic platform into designing a bridge between the way people already browse and the way NUX wants them to.\n\nTree testing did something similar to my own assumptions, since the extra pathways I had added for flexibility turned out to be the source of the confusion."
     },
 
     {
