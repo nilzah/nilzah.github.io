@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About — Niloofar Zahirisorouri</title>
+<meta name="description" content="Two sides that took a while to stop seeing as a contradiction: the designer trained in architecture and visual systems, and the strategist.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/core.css?v=20261211">
+<style>
+  .story { width: calc(829 * var(--u)); margin-top: calc(80 * var(--u)); }
+  .story p { font-size: calc(29 * var(--u)); line-height: calc(32 * var(--u));
+             text-align: justify; hyphens: auto; margin: 0 0 calc(30 * var(--u)); }
+  .portrait { width: calc(560 * var(--u)); aspect-ratio: 4/5; background: #1a1613;
+              overflow: hidden; margin-top: calc(90 * var(--u)); }
+  .portrait img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .think { margin-left: auto; width: calc(880 * var(--u)); }
+  @media (max-width: 599px) {
+    .story { width: auto; margin-top: 36px; }
+    .story p { font-size: 15px; line-height: 1.55; margin-bottom: 16px; }
+    .portrait { width: 100%; margin-top: 36px; }
+    .think { width: auto; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="board" id="main">
+  <div data-header></div>
+
+  <section class="wrap">
+    <h1 class="page-title">About me</h1>
+    <dl class="meta-row rise" data-meta></dl>
+    <div class="story" data-story></div>
+    <div class="portrait rise" data-portrait></div>
+  </section>
+
+  <section class="wrap sec" aria-labelledby="h-think">
+    <h2 class="sec-h rise" id="h-think" data-think-title></h2>
+    <div class="sec-col">
+      <span class="sec-rule draw-r" aria-hidden="true"></span>
+      <ol class="numbered think rise" data-think></ol>
+    </div>
+  </section>
+
+  <section class="wrap sec" aria-labelledby="h-next">
+    <h2 class="sec-h rise" id="h-next">The rest</h2>
+    <div class="sec-col">
+      <span class="sec-rule draw-r" aria-hidden="true"></span>
+      <div class="sec-body">
+        <p class="rise">The <a class="ilink" href="work.html">projects</a> show the process in detail. The <a class="ilink" href="resume.html">resume</a> adapts to what you came for. The <a class="ilink" href="anti.html">Anti-Portfolio</a> is where the things that did not work go.</p>
+      </div>
+    </div>
+  </section>
+
+  <div data-footer></div>
+</div>
+
+<script src="assets/js/content.js?v=20261211"></script>
+<script src="assets/js/core.js?v=20261211"></script>
+<script>
+(function () {
+  var A = SITE.about;
+
+  document.querySelector("[data-meta]").innerHTML =
+    [["Based in", SITE.location], ["Currently", SITE.currently], ["Languages", SITE.languages]]
+    .map(function (r) {
+      return "<div><dt class='meta-k'>" + r[0] + "</dt><dd class='meta-v'>" + NZ.esc(r[1]) + "</dd></div>";
+    }).join("");
+
+  document.querySelector("[data-story]").innerHTML =
+    A.story.map(function (t) { return '<p class="rise">' + NZ.esc(t) + "</p>"; }).join("");
+
+  var pt = document.querySelector("[data-portrait]");
+  if (A.portrait) {
+    pt.innerHTML = '<img src="assets/img/' + NZ.esc(A.portrait) +
+      '" alt="Niloofar Zahirisorouri" onerror="this.closest(\'.portrait\').remove()">';
+  } else { pt.remove(); }
+
+  document.querySelector("[data-think-title]").textContent = A.thinkAboutTitle;
+  document.querySelector("[data-think]").innerHTML =
+    A.thinkAbout.map(function (t) { return "<li>" + NZ.esc(t) + "</li>"; }).join("");
+
+  NZ.boot({ current: "about.html" });
+})();
+</script>
+</body>
+</html>

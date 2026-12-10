@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projects — Niloofar Zahirisorouri</title>
+<meta name="description" content="UX and branding projects, each opened at the problem and walked through the process step by step.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/core.css?v=20261211">
+<style>
+  /* the filter, in the same stacked language as the resume control */
+  .filter { display: flex; align-items: baseline; gap: calc(44 * var(--u)); flex-wrap: wrap;
+            margin-top: calc(90 * var(--u)); padding-top: calc(30 * var(--u));
+            border-top: calc(1 * var(--u)) solid rgba(255,255,255,.22); }
+  .filter-k { font-size: calc(26 * var(--u)); line-height: calc(26 * var(--u)); margin: 0; color: var(--white); }
+  .filter-opts { display: flex; gap: calc(44 * var(--u)); flex-wrap: wrap; }
+  .fopt { background: none; border: 0; padding: 0; margin: 0; font: inherit; cursor: pointer;
+          font-weight: 700; font-size: calc(27 * var(--u)); line-height: calc(27 * var(--u));
+          color: var(--white); position: relative; transition: color .25s var(--ease); }
+  .fopt::before { content: ""; position: absolute; left: calc(-19 * var(--u)); top: calc(8 * var(--u));
+                  width: calc(11 * var(--u)); height: calc(11 * var(--u)); background: var(--accent);
+                  transform: scale(0); transition: transform .3s var(--ease); }
+  .fopt:hover { color: var(--accent); }
+  .fopt[aria-pressed="true"] { color: var(--accent); }
+  .fopt[aria-pressed="true"]::before { transform: scale(1); }
+  .count { font-size: calc(24 * var(--u)); color: var(--grey); margin: calc(26 * var(--u)) 0 0; }
+  /* work-in-progress note above the project list */
+  .wip { margin-top: calc(70 * var(--u)); }
+  .wip > * { width: calc(829 * var(--u)); border-left: calc(4 * var(--u)) solid var(--accent);
+             padding-left: calc(26 * var(--u)); transition: border-color .45s var(--ease); }
+  .wip-k { font-weight: 700; font-size: calc(22 * var(--u)); line-height: calc(22 * var(--u));
+           color: var(--accent); margin: 0; padding-bottom: calc(14 * var(--u));
+           text-transform: uppercase; letter-spacing: calc(2 * var(--u)); transition: color .45s var(--ease); }
+  .wip-t { font-size: calc(24 * var(--u)); line-height: calc(31 * var(--u)); color: var(--white);
+           opacity: .85; margin: 0; }
+  @media (max-width: 599px) {
+    .wip { margin-top: 30px; }
+    .wip > * { width: auto; border-left-width: 3px; padding-left: 14px; }
+    .wip-k { font-size: 11px; line-height: 1; padding-bottom: 8px; letter-spacing: 1px; }
+    .wip-t { font-size: 14px; line-height: 1.5; }
+    .filter { margin-top: 36px; padding-top: 18px; gap: 14px; flex-direction: column; }
+    .filter-k { font-size: 13px; opacity: .7; }
+    .filter-opts { gap: 18px; }
+    .fopt { font-size: 16px; }
+    .fopt::before { display: none; }
+    .count { font-size: 12px; margin-top: 14px; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="board" id="main">
+  <div data-header></div>
+
+  <section class="wrap">
+    <h1 class="page-title">Projects</h1>
+    <p class="lead">Ten projects across UX and branding, each approached through research and through design. Click any card to open the full case study.</p>
+
+    <div class="filter">
+      <p class="filter-k">Showing</p>
+      <div class="filter-opts" data-filter role="group" aria-label="Filter projects">
+        <button class="fopt" type="button" data-val="all" aria-pressed="true">Everything</button>
+        <button class="fopt" type="button" data-val="research" aria-pressed="false">Research &amp; Development</button>
+        <button class="fopt" type="button" data-val="design" aria-pressed="false">Design</button>
+      </div>
+    </div>
+    <p class="count" data-count role="status" aria-live="polite"></p>
+  </section>
+
+  <aside class="wrap wip" aria-label="A note about this site">
+    <p class="wip-k">A quick, honest note</p>
+    <p class="wip-t">I'm building this site slowly, one case study at a time, and actively fighting my perfectionism so I publish as I go instead of waiting for every page to be flawless. Some projects are fully written up, others are still catching up with the work behind them. If something looks unfinished, it's on its way, and I'm always happy to walk you through the full story in conversation.</p>
+  </aside>
+
+  <div class="cards" data-cards></div>
+  <p class="wrap count" data-empty hidden>Nothing matches that filter yet.</p>
+
+  <div data-footer></div>
+</div>
+
+<script src="assets/js/content.js?v=20261211"></script>
+<script src="assets/js/core.js?v=20261211"></script>
+<script>
+(function () {
+  var state = NZ.getView();
+  var host = document.querySelector("[data-cards]");
+  var empty = document.querySelector("[data-empty]");
+  var count = document.querySelector("[data-count]");
+
+  function matches(p) {
+    return state.interest === "all" || (p.lens || []).indexOf(state.interest) > -1;
+  }
+
+  function render() {
+    // matching projects lead, the rest stay on the page but step back
+    var items = SITE.projects.slice();
+    if (state.interest !== "all") {
+      items.sort(function (a, b) { return (matches(a) ? 0 : 1) - (matches(b) ? 0 : 1); });
+    }
+    host.innerHTML = items.map(function (p, i) {
+      return NZ.projectCard(p, i, { off: !matches(p) });
+    }).join("");
+
+    var n = items.filter(matches).length;
+    empty.hidden = n > 0;
+    count.textContent = state.interest === "all"
+      ? SITE.projects.length + " projects"
+      : n + " of " + SITE.projects.length + " match, the rest are dimmed";
+
+    NZ.paint(state.interest);
+    NZ.observeAll();
+    requestAnimationFrame(function () { NZ.layoutTapes(host); NZ.observeAll(); });
+  }
+
+  document.querySelectorAll("[data-filter] .fopt").forEach(function (o) {
+    o.setAttribute("aria-pressed", String(o.dataset.val === state.interest));
+  });
+  document.querySelector("[data-filter]").addEventListener("click", function (e) {
+    var o = e.target.closest(".fopt");
+    if (!o) return;
+    state.interest = o.dataset.val;
+    NZ.setView(state);
+    document.querySelectorAll("[data-filter] .fopt").forEach(function (x) {
+      x.setAttribute("aria-pressed", String(x === o));
+    });
+    render();
+  });
+
+  render();
+  NZ.boot({ current: "work.html", accent: state.interest });
+})();
+</script>
+</body>
+</html>

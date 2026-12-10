@@ -1,0 +1,1059 @@
+/* ============================================================
+   CONTENT.JS  —  THE ONLY FILE YOU EVER NEED TO CHANGE
+   ============================================================
+   Everything on the site lives here: your bio, every project,
+   every process step, every resume entry, every image path.
+
+   To change the site, tell Claude what you want. Examples:
+     "add a 'What I'd do differently' section to every project"
+     "change the Tavendi hero image"
+     "add a new project called X"
+
+   IMAGES: drop a file into assets/img/ and reference it by name.
+   If an image is missing, the page still looks intentional.
+
+   TAGS drive the filters and the adaptive resume:
+     discipline: "ux" | "brand"
+     lens:       ["research"] | ["design"] | ["research","design"]
+   ============================================================ */
+
+const SITE = {
+
+  /* ---------- IDENTITY ---------- */
+  name: "Niloofar Zahirisorouri",
+  shortName: "Niloofar",
+  role: "UX Researcher",
+  roleLong: "UX Researcher | Human-AI Interaction",
+  location: "Montreal, QC",
+  currently: "Student Researcher at Tech3Lab",
+  languages: "EN · FR · FA",
+
+  email: "niloofarzahiriii@gmail.com",
+  linkedin: "https://linkedin.com/in/nilooz",
+  instagram: "https://www.instagram.com/niloooxd/",
+
+  /* Headline and belief are drawn from Niloofar's own About copy. */
+  tagline: "Research that drives decisions, not decorates them.",
+
+  introShort:
+    "UX researcher and MSc candidate at HEC Montréal, conducting research at Tech3Lab. " +
+    "Two sides that took a while to stop seeing as a contradiction: the designer trained " +
+    "in architecture and visual systems, and the strategist who spent four years turning " +
+    "messy business realities into recommendations that got used.",
+
+  /* ---------- HOMEPAGE BELIEF ---------- */
+  belief: {
+    text: "Not the interface everyone compliments, but the decision architecture that quietly makes things work better.",
+    note: "I am drawn to the kind of work where the impact is invisible but significant. The insight that reframes the whole problem. Every case study here opens at the problem and walks the whole process, because that is the part that transfers."
+  },
+
+  /* ============================================================
+     PROJECTS
+     Each project page renders: problem → process timeline →
+     results → recommendations.
+     Add a project by copying one block and editing it.
+     ============================================================ */
+  projects: [
+
+    /* ---------------- UX + RESEARCH ---------------- */
+    {
+      slug: "barstow",
+      title: "Barstow",
+      /* the line on the Projects card */
+      subtitle: "What operators do when an AI assistant is available and the work goes wrong",
+      discipline: "ux",
+      lens: ["research"],
+      year: "2025–2026",
+      role: "Lead researcher, full study lifecycle",
+      scope: "MSc thesis",
+      context: "Tech3Lab, HEC Montréal",
+      tools: ["Eye tracking", "EDA", "Facial expression analysis", "Qualtrics", "SAS", "SAP"],
+      tags: ["Experimental design", "Triangulation", "Human-AI interaction", "Enterprise systems"],
+      featured: true,
+
+      /* ---- this project uses the "dark" page design ----
+         Niloofar's Illustrator design of 16 Oct 2026: one dark page,
+         sections alternating between a left and a right column,
+         blue headings, and margin notes that explain a term.
+         Wrap words in **double stars** to set them in bold.
+         A note's `term` is highlighted where it first appears in the
+         section text, and the note sits in the opposite column. */
+      layout: "dark",
+      eyebrow: "UX ·\nResearch & Development",
+      heroSubtitle: "AI Support When the Workflow Breaks",
+
+      /* the row under the title. Leave k empty for a line with no label. */
+      meta: [
+        { k: "Scope", v: "MSc thesis" },
+        { k: "",      v: "Tech3Lab,\nHEC Montréal" },
+        { k: "",      v: "2025 –\npresent" }
+      ],
+
+      summary: {
+        heading: "Summary",
+        body: "As enterprise AI assistants, such as SAP Joule, become increasingly integrated into enterprise workflows, this study compares prior training, a static reference document, and a GenAI chatbot assistant during ERP exception handling, to examine whether the type of support influences operational performance and willingness to delegate to an autonomous AI agent.\n\nA collaboration between **Tech3Lab**, one of North America's leading UX labs, and **KIT** (Karlsruhe Institute of Technology), with **SAP** as industry partner."
+      },
+
+      problem: {
+        heading: "The Problem",
+        body: "In a company, ERP software connects the different parts of a business workflow across departments. The work inside it is highly procedural, with a defined sequence of steps for each process, and those processes are interdependent: if one step is delayed, it can delay or disrupt the processes and departments depending on it. A purchase order that stalls holds up production, and production holds up sales.\n\nNow, if that disruption is something the operators have not been trained on, or is simply outside the routine, which is what we call an exception, we wanted to see how effective an AI assistant actually is at helping them resolve it, and how that experience affects their willingness to hand the task over to an autonomous agent. Is it worth the investment, and what is it doing to how much people are willing to delegate?",
+        note: { term: "ERP", text: "enterprise resource planning software, a single system holding production, purchasing, inventory, sales and invoicing" }
+      },
+
+      /* the photo in the right column between The Problem and The Study */
+      photo: { src: "barstow-lab.jpg", alt: "A study session in the Tech3Lab research room, with the ERP simulation on screen" },
+
+      study: {
+        heading: "The Study",
+        body: "Sixty-three participants, most with no prior ERP experience, worked in ERPsim in its Cash-to-Cash scenario on SAP Fiori, in a mixed-method study.\n\nWillingness to delegate is easy to ask about and easy to answer dishonestly, so it was measured as a behaviour: before the final exception, each participant chose between doing the task themselves and handing it to a fully automated AI agent.\n\n**Measures:** task logs, eye tracking, electrodermal activity (small changes in skin conductance that track arousal), facial expression, post-block questionnaires, and interviews.",
+        note: { term: "ERPsim", text: "A simulation of a real SAP environment used for teaching and research." }
+      },
+
+      results: {
+        heading: "Results",
+        body: "Data collection is complete for all 63 participants and the analysis is written up.\n\nThe findings belong to the partner organizations and are not public yet. If you are interested, you can connect with me on LinkedIn to see the results when they're out."
+      },
+      /* phrases in the text that become links */
+      links: { "LinkedIn": "https://linkedin.com/in/nilooz" },
+
+      setsUp: {
+        heading: "What The Work\nSets Up",
+        body: "The design brief this points at is not \"should there be an assistant.\" That is settled in practice, because the assistant is shipping either way.\n\nThe open questions are narrower: when does support need to reach someone to still be useful, how much of a task should a person keep hold of when an agent could take all of it, and what should a system do differently for an operator whose last attempt went badly."
+      },
+
+      reflectionHeading: "What I took from it",
+      reflection:
+        "This was my first experience working with the lab's equipment, physiological data, and in a room full of brilliant people who were happy to teach me. The mentorship I got at Tech3Lab has shaped how I think about research since.\n\nIt also came with real responsibility, hard work and intense schedules. I learned how to compromise and keep a study within scope. The experimental design here was complicated and working on several levels at once, and knowing where to stop is its own skill.\n\nWhat made all of it worth it was the industry side. When the research has a partner, you are answering a problem someone actually has, and sometimes pointing at something that had been going unnoticed."
+    },
+
+    {
+      slug: "oasis-market",
+      title: "Oasis Market",
+      /* the line on the Projects card */
+      subtitle: "A usability evaluation of the full buyer journey on an early-stage hot tub marketplace.",
+      discipline: "ux",
+      lens: ["research"],
+      year: "2026",
+      context: "Oasis Market, HEC Montréal",
+      tools: ["Useberry", "Qualtrics", "MS Teams"],
+      tags: ["Usability testing", "Buyer journey", "Triangulation", "Live product"],
+      featured: true,
+
+      /* ---- this project uses the "sheet" page design ----
+         Dark photo hero, cream page, yellow Summary ticket,
+         numbered study steps, olive Results ticket.
+         Everything below is the text on that page. */
+      layout: "sheet",
+      hero: "oasis-hero.jpg",
+      eyebrow: "UX ·\nResearch & Evaluation",
+      heroSubtitle: "Buyer Journey Assessment:\nFrom Discovery to Purchase Decisions",
+
+      /* left column under the hero. Leave k empty for a line with no label. */
+      meta: [
+        { k: "Scope",  v: "Client project with an\nearly-stage start-up,\nteam of five" },
+        { k: "Client", v: "Oasis Market,\nHEC Montréal,\nCourse Project" },
+        { k: "",       v: "Winter\n2026" }
+      ],
+
+      summary: {
+        heading: "Summary",
+        body: "Oasis Market is an early-stage start-up building the first online marketplace dedicated to hot tubs in North America, bringing listings from many independent retailers into a single platform. The site was already live with its first users, and before scaling up traffic, the Oasis team chose to put it in front of real buyers and see where the journey held up. As a team of five from the MSc in User Experience at HEC Montréal, we planned and ran a usability evaluation of the complete buyer journey, from the first visit to the homepage through to contacting a seller."
+      },
+
+      problem: {
+        heading: "The Problem",
+        body: "Oasis had a working platform and a clear ambition, but little evidence yet of how first-time visitors would experience it. What the team needed to know was whether a visitor would understand what Oasis is, find a product that fit their needs, and feel confident enough to take the next step. That confidence matters more than usual here, because a hot tub costs thousands of dollars and most people would normally want to see one in person, or at least speak to a dealer, before committing to it. Asking someone to make that decision online, from a seller they have never heard of, puts a lot of weight on what the site itself communicates."
+      },
+
+      processHeading: "How did the\nstudy go",
+      process: [
+        {
+          step: "Framing\nthe questions",
+          body: "We translated the client's concerns into six research questions, each paired with a testable hypothesis, and grouped them under the three stages of the journey: value proposition, browsing and discovery, and trust and decision-making."
+        },
+        {
+          step: "Designing\nthe tasks",
+          body: "We built a four-step buyer journey on the live site, made up of six tasks that ran from forming a first impression of the homepage to messaging a seller. Product search was tested twice with the same participants, once using keyword search only and once using filters only, so the two approaches could be compared directly."
+        },
+        {
+          step: "Running\nthe sessions",
+          body: "We recruited sixteen potential hot tub buyers through social media, targeting homeowners over 30, since they are the people most likely to have both the space and the budget for a purchase of this size. Participants' interests matched Oasis's intended market, including athletic training and recovery, home improvement and outdoor living, and hydrotherapy. Each person completed a remote moderated session of 30 to 60 minutes on their own computer, with tasks delivered through a Useberry overlay on the live website and sessions recorded in MS Teams."
+        },
+        {
+          step: "Measuring",
+          body: "We combined behavioural and self-report measures so that each finding could be checked through triangulation.\n\nBehavioural: first-click location, time to first click, hesitations (three seconds or more of cursor inactivity), backtracking, irrelevant clicks, query count, elements consulted, and task success, logged on an observation grid.\nSelf-report: SEQ after each task, WebQual, CSAT, confidence in task completion, and post-test SUS, NPS and purchase likelihood, collected in Qualtrics.\nQualitative: think-aloud on four tasks and a five-question semi-structured interview at the end."
+        },
+        {
+          step: "Analysing",
+          body: "We used t-tests to compare conditions such as search against filters, checked scale reliability with Cronbach's alpha, and ran a thematic analysis of the think-aloud and interview data, counting how many participants raised each theme unprompted. Issues were then placed on a severity matrix that weighs how often a problem occurred against its likely impact on conversion."
+        },
+        {
+          step: "Delivering",
+          body: "The findings went to the client as a prioritized set of recommendations across three time horizons (immediate, one to three months, and three to six months), each linked to the evidence behind it and to published usability research. We also included a technical blueprint for search and filtering and a set of SEO recommendations."
+        }
+      ],
+
+      results: {
+        heading: "Results",
+        body: "The evaluation was presented to the Oasis team in April 2026. The findings and recommendations belong to the client and are not public, so they are not included here.\n\nIf you are interested in how the study was run or what kind of evidence it produced, I’ll be happy to connect on LinkedIn."
+      },
+      /* any phrase listed here becomes a link wherever it appears on the page */
+      links: { "LinkedIn": "https://linkedin.com/in/nilooz" },
+
+      setsUp: {
+        heading: "What The Work\nSets Up",
+        body: "The report was written to be acted on. Every recommendation carries a priority level, a type (strategic or technical), and the area of the site it affects. The recommendations are organized across three time horizons, so the team can hand technical fixes to developers right away while planning the larger strategic changes that shape how the platform grows."
+      },
+
+      reflectionHeading: "What I took from it",
+      reflection:
+        "I was involved in every stage of the study, and my main focus was turning the results into recommendations the company could act on. That meant separating what could be fixed within weeks from what needed longer-term thinking, so the report would help Oasis now and still be useful as the platform grows.\n\nThe study was designed around specific tasks and pages, but some of what we observed went beyond any single screen. It touched on what the site communicated about the company's values and identity, and on the distance between how Oasis sees its brand and how participants actually perceived it. This is what I find most interesting about user experience. You can zoom in on one process and measure it carefully, but each person experiences the product as a whole, shaped by their previous experiences and their own values. Finding the common ground across those individual perceptions is where the most useful insights come from."
+    },
+
+    {
+      slug: "tavendi",
+      title: "Tavendi",
+      subtitle: "Why a payment system nobody distrusted was still not being used",
+      discipline: "ux",
+      lens: ["research"],
+      year: "2026",
+      role: "Researcher, study design through client presentation",
+      scope: "Client mandate, Advanced UX Evaluation, HEC Montréal",
+      context: "Team of 5 · Client: Tavendi (mtl.ai)",
+      tools: ["Figma / Uizard prototype", "Qualtrics", "Think-aloud", "Observation grids"],
+      tags: ["Mixed methods", "Counterbalanced protocol", "Trust", "Payment UX"],
+      featured: true,
+      hero: "tavendi-hero.jpg",
+
+      problem: {
+        heading: "The problem",
+        body:
+          "Tavendi is an AI-powered resale tool that streamlines second-hand selling with a \"snap and post\" flow onto platforms like Facebook Marketplace. The product worked. The integrated payment system was barely being used.\n\nThe client's own hypothesis was trust: that QR-based and anonymous payments felt unsafe. That is a plausible story, and it is also the kind of story a founder tells themselves when adoption is low. Our mandate was to find out whether the barrier was actually trust, or whether it was usability friction wearing a trust costume."
+      },
+
+      process: [
+        {
+          step: "Scoping the mandate",
+          body: "Bounded the evaluation to the mobile payment experience for first-time buyers: QR-based in-person payment and online \"buy now\" delivery. Explicitly excluded listing creation, post-sale interactions, professional resellers, and older users, so the study could go deep rather than wide.",
+          image: ""
+        },
+        {
+          step: "Turning suspicion into hypotheses",
+          body: "Wrote five research questions and five matched hypotheses separating effectiveness from satisfaction. This is the step that made the study useful: it forced the vague worry about \"trust\" into claims that could actually come out false.",
+          detail: [
+            "RQ1 — Can first-time buyers complete a QR payment at all? (effectiveness)",
+            "RQ2 — What frictions stop them? (effectiveness)",
+            "RQ3 — Does anonymous QR payment raise satisfaction over manual methods?",
+            "RQ4 — How well does the flow communicate trust, security, and anonymity?",
+            "RQ5 — Do usability issues change which option people adopt when given a choice?"
+          ],
+          image: ""
+        },
+        {
+          step: "Designing a counterbalanced protocol",
+          body: "Built a counterbalanced design comparing two verification methods, so that order effects could not masquerade as preference. Each participant met both, in varied sequence.",
+          image: ""
+        },
+        {
+          step: "Instrumenting for four kinds of evidence",
+          body: "Think-aloud sessions for reasoning in the moment. Observation grids for what people actually did. Qualtrics surveys for self-reported trust and satisfaction. Semi-structured interviews for the why behind abandonment. Four instruments because any one of them alone would have confirmed the client's existing theory.",
+          image: ""
+        },
+        {
+          step: "Running the sessions",
+          body: "Tested the mid-fidelity mobile prototype with first-time buyers, drawn from the target segments of students and young parents. Watched for the seam where users switched between Facebook Messenger and Tavendi, which the hypotheses flagged as a likely friction point.",
+          image: ""
+        },
+        {
+          step: "Synthesis and client read-out",
+          body: "Separated effectiveness failures from satisfaction failures in the analysis, because they require completely different fixes. Delivered findings and prioritized recommendations to the founder and development team in a formal presentation.",
+          image: ""
+        }
+      ],
+
+      results: {
+        heading: "Results",
+        body: "[ Niloofar: this is the one section I could not write for you. Tell me what the study actually found and I will write it in. What surprised the client, what was confirmed, what was ruled out. ]",
+        metrics: []
+      },
+
+      recommendations: {
+        heading: "Recommendations",
+        body: "[ Same here. What went into the final deck, and which recommendations did they act on? ]"
+      },
+
+      reflection:
+        "The value of the counterbalanced design only became obvious in analysis. Without it we would have had a clean-looking preference finding that was partly an artifact of what people saw first."
+    },
+
+    {
+      slug: "citypulse",
+      title: "CityPulse",
+      subtitle: "Taking over someone else's dataset and finding the thing that looked like an error",
+      discipline: "ux",
+      lens: ["research"],
+      year: "2026",
+      role: "Analyst",
+      scope: "Advanced UX Evaluation, HEC Montréal",
+      context: "HEC Montréal",
+      tools: ["SPSS", "Descriptive and inferential statistics", "WebQual"],
+      tags: ["Quantitative analysis", "Secondary data", "Comparative evaluation", "Affect measures"],
+      featured: false,
+      hero: "citypulse-hero.jpg",
+
+      problem: {
+        heading: "The problem",
+        body:
+          "I inherited a comparative evaluation dataset: two interface versions, 24 participants, a battery of affect and quality measures including valence, arousal, and WebQual dimensions.\n\nInheriting data is its own skill. You did not design the study, you cannot ask the participants anything, and every oddity in the file is either a mistake or a decision you do not yet understand."
+      },
+
+      process: [
+        {
+          step: "Reading the data dictionary first",
+          body: "Before touching a single number, read the data dictionary carefully to understand what each variable actually represented. This is unglamorous and it is the step that prevents a confident analysis of the wrong thing.",
+          image: ""
+        },
+        {
+          step: "Descriptives across everything",
+          body: "Ran means, medians, standard deviations, and score distributions for both versions side by side. This gave a first read on where the two versions genuinely differed and where they were comparable.",
+          image: ""
+        },
+        {
+          step: "The thing that looked like an error",
+          body: "The UI feature reaction data contained comments from participants about features they had not used themselves. My first read was data entry error or study design flaw.\n\nRe-reading the dictionary and the dataset structure showed it was intentional: participants had been asked to react to features from the version they did not evaluate. What looked like contamination was a deliberate cross-condition comparison.",
+          image: ""
+        },
+        {
+          step: "Comparative analysis",
+          body: "Analysed the two versions against each other across affect and quality dimensions, keeping the cross-condition reactions in their own analytical lane rather than pooling them with direct experience.",
+          image: ""
+        },
+        {
+          step: "Analytic memo",
+          body: "Documented the reasoning, including the false start, rather than presenting a tidy narrative that hid it.",
+          image: ""
+        }
+      ],
+
+      results: {
+        heading: "Results",
+        body: "[ Niloofar: what did the comparison actually show between the two versions? ]",
+        metrics: []
+      },
+
+      recommendations: {
+        heading: "What I took from it",
+        body: "The instinct to flag anomalies is good. The discipline to re-read the documentation before declaring something broken is better. I now treat \"this dataset has an error in it\" as a hypothesis rather than an observation."
+      },
+
+      reflection:
+        "I kept the wrong first interpretation in my analytic memo on purpose. Showing where the reasoning turned is more useful to a reader than a clean account that was never true."
+    },
+
+    {
+      slug: "asterx",
+      title: "AsterX Expert Evaluation",
+      subtitle: "Diagnosing a start-up's interface without the budget for a study",
+      discipline: "ux",
+      lens: ["research"],
+      year: "2025–present",
+      role: "Junior UX Consultant",
+      scope: "AsterX × Québecor program, Tech3Lab",
+      context: "5th cohort, 10 junior consultants",
+      tools: ["Heuristic evaluation", "Expert review", "Accessibility evaluation"],
+      tags: ["Expert evaluation", "Consulting", "Prioritization", "Start-up"],
+      featured: false,
+      hero: "asterx-hero.jpg",
+
+      problem: {
+        heading: "The problem",
+        body:
+          "A Québec start-up needs to know what is wrong with its product. It does not have the time or money for a full user study. This is the most common real-world research constraint and the one least represented in coursework.\n\nExpert evaluation is what you do when you cannot run the study you would prefer. The risk is that it becomes opinion with a methodology sticker on it."
+      },
+
+      process: [
+        {
+          step: "Selection and pairing",
+          body: "Selected for the 5th cohort of the AsterX UX program, which places ten junior consultants with Québec start-ups for expert interface evaluation.",
+          image: ""
+        },
+        {
+          step: "Global diagnostic",
+          body: "Started at the level of the whole product rather than the individual screen: what is this interface asking users to do, and where does its structure work against that.",
+          image: ""
+        },
+        {
+          step: "Detailed findings against heuristics",
+          body: "Worked through the interface systematically against established heuristics, so that each finding is traceable to a principle rather than a preference. This is what separates expert evaluation from a design opinion.",
+          image: ""
+        },
+        {
+          step: "Prioritized recommendations",
+          body: "Ranked findings for a founding team with finite engineering time, weighting severity against effort.",
+          image: ""
+        },
+        {
+          step: "Presenting to the founders",
+          body: "Delivered the structured report and presented findings directly to the founding team.",
+          image: ""
+        }
+      ],
+
+      results: {
+        heading: "Status",
+        body: "Engagement in progress. [ Niloofar: update this once the report is delivered, and say what you can about the client. ]",
+        metrics: []
+      },
+
+      recommendations: {
+        heading: "What expert evaluation is good for",
+        body: "It is not a substitute for testing with users, and presenting it as one damages the credibility of both. It is good at finding structural problems fast, and at telling a team what to test when they do have budget."
+      },
+
+      reflection: ""
+    },
+
+    /* ---------------- UX + DESIGN ---------------- */
+    {
+      slug: "habitooth",
+      title: "Habitooth",
+      subtitle: "Designing for a daily habit nobody wants a reminder about",
+      discipline: "ux",
+      lens: ["research", "design"],
+      year: "2025",
+      role: "UX designer and researcher",
+      scope: "Client project, UX Design, HEC Montréal",
+      context: "Client: Docter & Gambit",
+      tools: ["User interviews", "Personas", "Design thinking workshop", "Figma"],
+      tags: ["Service design", "Preventive health", "Workshop facilitation", "Concept development"],
+      featured: true,
+      hero: "habitooth-hero.jpg",
+
+      problem: {
+        heading: "The problem",
+        body:
+          "Docter & Gambit is an established dental care brand that wanted to move beyond physical products into a technology-driven approach to oral health, aimed at customers under 40 and focused on preventive dentistry.\n\nThe brief: how might we support and improve daily dental habits. The difficulty is that everyone already knows what they are supposed to do. This is not an information problem, so an app that tells people to brush their teeth solves nothing."
+      },
+
+      process: [
+        {
+          step: "User interviews",
+          body: "Conducted interviews to understand actual daily dental behaviour rather than reported behaviour, and where the gap between intention and habit opens up.",
+          image: ""
+        },
+        {
+          step: "Personas from behaviour",
+          body: "Developed personas capturing user needs and behaviours, built from the interview data rather than from demographic assumptions about the under-40 segment.",
+          image: ""
+        },
+        {
+          step: "Design thinking workshop",
+          body: "Facilitated a workshop with participants running three structured activities: Value Proposition Canvas to locate the real job to be done, Alter Egos to break out of the team's own assumptions, and Power of Ten to force volume before judgment.",
+          detail: [
+            "Value Proposition Canvas — 60 minutes",
+            "Alter Egos — 40 minutes",
+            "Power of Ten — 20 minutes"
+          ],
+          image: ""
+        },
+        {
+          step: "Convergent session",
+          body: "Ran a convergent thinking session with the team to narrow the divergent output of the workshop into a defensible direction.",
+          image: ""
+        },
+        {
+          step: "Concept: Habitooth",
+          body: "Conceptualized Habitooth, a service app designed to improve daily dental habits by building on existing routine rather than asking users to adopt a new one.",
+          image: ""
+        },
+        {
+          step: "Final report and next steps",
+          body: "Delivered the design brief, personas, methodology, final concept, and a next-steps roadmap to the client.",
+          image: ""
+        }
+      ],
+
+      results: {
+        heading: "Results",
+        body: "Delivered as a full final report covering executive summary, design brief, personas, methodology, final concept, and next steps.\n\n[ Niloofar: add what the client's reaction was, and any visuals of the concept you want on this page. ]",
+        metrics: []
+      },
+
+      recommendations: {
+        heading: "The core design position",
+        body: "Preventive health products fail when they treat compliance as a knowledge gap. The concept is built on the opposite premise: attach to what the person already does, and make the feedback loop shorter than the consequence."
+      },
+
+      reflection:
+        "Facilitating the workshop in my second language with a group whose first language also was not English changed how I ran it. Shorter prompts, more checking, and it was a better-facilitated session for it."
+    },
+
+    {
+      slug: "nux",
+      title: "NUX",
+      /* the line on the Projects card */
+      subtitle: "A mobile streaming concept where content is grouped by theme instead of format",
+      discipline: "ux",
+      lens: ["research", "design"],
+      year: "2025",
+      role: "UX researcher and designer",
+      scope: "Course project",
+      context: "HEC Montréal",
+      tools: ["Card sorting", "TreeJack tree testing", "First-click testing", "Figma"],
+      tags: ["Information architecture", "Card sorting", "Tree testing", "Prototyping"],
+      featured: true,
+
+      /* ---- this project uses the "dark" page design, like Barstow ----
+         A section can carry a  figure: { src, alt, caption, side }
+         (side is "l", "r" or "wide"), or a looping video with
+         figure: { video, poster, alt, caption }. */
+      layout: "dark",
+      notes: "tooltip",
+      eyebrow: "UX ·\nResearch & Design",
+      heroSubtitle: "A Streaming Platform Organized by Theme",
+
+      meta: [
+        { k: "Scope", v: "Individual course project" },
+        { k: "",      v: "HEC Montréal" },
+        { k: "",      v: "Fall 2025" }
+      ],
+
+      summary: {
+        heading: "Summary",
+        body: "NUX is a concept for a mobile streaming platform that groups movies, series, games and learning content into thematic worlds, so that someone who finishes an indie game can move on to a documentary or a series set in the same kind of world. I took it from the information architecture through to a high-fidelity prototype, and tested the structure at each stage with card sorting, tree testing and a first-click test.",
+        figure: {
+          video: "nux-arc.mp4", poster: "nux-arc-poster.jpg", side: "wide",
+          alt: "The NUX landing page, with poster cards drifting along an arc around the headline",
+          caption: "The landing page of the prototype. Titles from different formats drift along one arc, which is the idea of the platform in a single moving image."
+        }
+      },
+
+      problem: {
+        heading: "The Problem",
+        body: "Most streaming services organize their catalogue by format and genre, which keeps a game, a film and a design talk about the same idea in three separate places. NUX starts from the opposite premise, that discovery should follow the feel of a world rather than the type of media.\n\nThe design was built around Sam Frances, a photographer in her mid-twenties whose real passion is video games. She holds stories to a high standard of world-building and craft, and a typical session starts on her phone when she wants something meaningful but compact. The risk in the premise was clear from the start: if people do not actually think in themes, a theme-first structure would only add friction.",
+        note: { term: "Sam Frances", text: "the persona selected for this project, a gamer who follows a story across formats once it has her attention." }
+      },
+
+      /* the photo in the right column between The Problem and The Process */
+      photo: { src: "nux-cinema.jpg", alt: "A person sitting alone in a cinema of blue seats",
+               credit: "Photo by Marius Gire on Unsplash", creditUrl: "https://unsplash.com/photos/f5Ft_POZelA" },
+
+      study: {
+        heading: "The Process",
+        body: "The project started with a heuristic evaluation of an existing platform, then moved through five rounds of design and testing. Each round tested an assumption from the one before it, and changed the structure or the screens before I moved on."
+      },
+
+      /* the numbered steps under The Process. side is the column the text sits in.
+         figure: { src, beside: true } sits in the other column;
+         figure: { slides: [...] } is a carousel; figure: { duo: [...] } is two side by side. */
+      steps: [
+        {
+          n: "01", title: "Heuristic evaluation of Coursera", side: "l",
+          body: "Before designing anything, I ran a heuristic evaluation of Coursera against Nielsen's ten usability heuristics, using Capian. Coursera is not a streaming service, but its courses are delivered in a streaming format, and people browse, preview, choose and resume them much as they would a film or a series. That made it a useful stand-in for the behaviours NUX would have to support.\n\nI found more than five usability issues and documented the five that best represented broader patterns, each with a severity rating and a recommendation. The two critical ones were unclear pricing at checkout and a repeated \u201cUp next\u201d section that left people unsure of their progress. Two others, no way to save a course for later and no way back out of checkout, became things I wanted NUX to handle from its first wireframes.",
+          note: { term: "Capian", text: "a UX audit tool that captures screens as you browse, so each issue can be tagged with the heuristic it breaks and its severity." },
+          figure: { src: "nux-heuristic.jpg", beside: true, alt: "Issue 3 of the Coursera heuristic evaluation: no visible option to like or save a course for later", caption: "One of the five issues from the evaluation, with the heuristics it breaks, its severity and a recommendation." }
+        },
+        {
+          n: "02", title: "Card sorting and the first site map", side: "l",
+          body: "In an open card sort with 10 participants, 9 grouped the content by format even when asked to group it by theme. Cross-media titles, such as a story that exists as both a game and a series, were placed inconsistently, and the few theme labels people did create were personal and hard to compare.\n\nSo the first site map became a hybrid. The Mood Worlds stayed at the core of discovery, format-based browsing moved into Search for people who think in formats, and each world got a fixed, recognizable name with light format filters inside it."
+        },
+        {
+          n: "03", title: "Tree testing and the final site map", side: "r",
+          body: "A TreeJack test of that structure showed two breakdowns. On the personal landing page, 0% of participants completed the task of finding something new directly. They looped between Your Mix, Explore, Mood Worlds and Search, because the pathways I had offered for different mental models were not different enough from each other. In the follow-up task, most people started in the Mood Worlds but were quickly drawn into individual titles instead of the theme page.\n\nIn the final site map, Your Mix became the signed-in Home with two clear zones, Continue and Discover New. The Mood Worlds got short descriptions and format filters, and Explore was narrowed to community and new releases so it no longer overlapped with discovery.",
+          note: { term: "TreeJack", text: "a tree testing tool by Optimal Workshop. Participants look for items in a bare text version of the site's structure, with no visual design to lean on." },
+          figure: {
+            ratio: "1751/1066", fit: "contain", bg: "#f5f5f5",
+            slides: [
+              { label: "First version", src: "nux-sitemap-first.jpg", alt: "The first NUX site map, built from the card sort" },
+              { label: "Final version", src: "nux-sitemap-final.jpg", alt: "The final NUX site map after tree testing" }
+            ],
+            caption: "The site map before and after tree testing. In the final version, Your Mix is the signed-in Home and the five Mood Worlds form the core content hierarchy."
+          }
+        },
+        {
+          n: "04", title: "Three grids for three kinds of screens", side: "l",
+          body: "Before drawing screens, I set up a grid for each kind of page. Task screens such as Your Mix and Search use an eight-column grid with 24 px margins and 16 px gutters, which keeps scanning quick and even. The Mood Worlds use a modular matrix of five columns and three rows, so no world looks more important than another. The world pages use a hierarchical grid with a 440 px hero column, which gives the artwork and the story the most weight on the page.",
+          figure: { src: "nux-grids.png", beside: true, clear: true, width: "82%", alt: "The three grids: an eight-column grid, a five by three modular matrix, and a hierarchical grid with a wide hero column" }
+        },
+        {
+          n: "05", title: "From wireframe to prototype", side: "r",
+          body: "The wireframes focused on the two personal landing pages and the catalogue page, since that is where the personalization happens. Each recommendation carries a \"Why you may like it\" section and removable \"considered criteria\" tags, so people can see the logic and change it. An optional mood survey offers lighter suggestions on days when someone's mood does not match their usual interests, without overwriting those interests.\n\nOn the catalogue page, the community section sits right after the content ends, because that is when people most want to see how others reacted, and only then does the page suggest what to watch next. In the prototype these structures stayed the same, while the screens took on a dark theme suited to evening viewing and a single typeface, Montserrat, with hierarchy set through weight and size.",
+          figure: {
+            duo: [
+              { ratio: "1000/1200", start: 1, slides: [
+                { label: "Wireframe", src: "nux-wf-home.jpg", alt: "Wireframe of the personal Home" },
+                { label: "Prototype", src: "nux-proto-home.jpg", alt: "The personal Home in the high-fidelity prototype" } ] },
+              { ratio: "1000/1200", start: 1, slides: [
+                { label: "Wireframe", src: "nux-wf-catalogue.jpg", alt: "Wireframe of a catalogue page" },
+                { label: "Prototype", src: "nux-proto-catalogue.jpg", alt: "A catalogue page in the high-fidelity prototype" } ] }
+            ],
+            caption: "The personal Home and a catalogue page. Switch between the wireframe and the high-fidelity prototype."
+          }
+        },
+        {
+          n: "06", title: "First-click test", side: "l",
+          body: "I tested the onboarding and personal landing screens with a first-click test of eleven tasks. Ten people were recruited and six completed every task. The click maps and heat maps showed where people clicked first, and which actions they had to search for before finding them.",
+          figure: { src: "nux-heatmap.jpg", beside: true, alt: "Click map and heat map for one task of the first-click test", caption: "Click map and heat map for the task of finding out why something was recommended." }
+        }
+      ],
+
+      results: {
+        heading: "Results",
+        body: "Every one of the eleven tasks reached a 100% completion rate. Primary actions such as signing in or exploring by world took 3.2 to 5.1 seconds on average. Secondary actions such as skipping onboarding, returning to something recently started or saving something for later took 22 to 26 seconds, and the heat maps showed people scanning the screen before they found them.\n\nWhen asked why something had been recommended to them, participants went straight to \"Why you may like it\", which suggested the explainable recommendations read the way they were meant to."
+      },
+
+      setsUp: {
+        heading: "What I Would\nChange Next",
+        body: "The next iteration would give secondary actions like Skip and Save a clearer place in the visual hierarchy, make the save icon less ambiguous, and separate optional paths more clearly from primary ones.\n\nI would also change the test itself. Some of the early hesitation came from the concept rather than the layout, because thematic worlds and explainable recommendations were new to participants, so future tests would open with a short, neutral introduction to the platform."
+      },
+
+      reflectionHeading: "What I took from it",
+      reflection:
+        "The card sort was the most useful surprise of the project. I had asked participants to sort by theme and most of them sorted by format anyway, which said more about how strong the existing mental model is than any amount of desk research would have. It turned the project from designing a purely thematic platform into designing a bridge between the way people already browse and the way NUX wants them to.\n\nTree testing did something similar to my own assumptions, since the extra pathways I had added for flexibility turned out to be the source of the confusion."
+    },
+
+    {
+      slug: "mrreserve",
+      title: "MRreserve and To The Event",
+      subtitle: "Two booking apps, one interaction system",
+      discipline: "ux",
+      lens: ["design"],
+      year: "2023",
+      role: "Product designer",
+      scope: "Hospitality and event discovery",
+      context: "Client work",
+      tools: ["Figma", "Interactive prototyping"],
+      tags: ["Mobile design", "Booking flows", "Design systems", "Information architecture"],
+      featured: false,
+      hero: "mrreserve-hero.jpg",
+
+      problem: {
+        heading: "The problem",
+        body:
+          "Two related products in hospitality and event discovery, both needing end-to-end mobile design: search, comparison, reservation, confirmation.\n\nBooking flows are deceptively hard. Every state has an edge case, and the failure states matter more than the happy path because that is where people abandon."
+      },
+
+      process: [
+        {
+          step: "Information architecture first",
+          body: "Started from structure rather than screens for both products, defining how content and actions were organized before designing any interface.",
+          image: ""
+        },
+        {
+          step: "Mapping the complete booking flow",
+          body: "Defined the full flow across search, comparison, reservation, and confirmation, including the states that are easy to skip: no results, partial availability, failed confirmation.",
+          image: ""
+        },
+        {
+          step: "High-fidelity UI",
+          body: "Designed both applications through to high-fidelity interface and interactive prototypes.",
+          image: ""
+        },
+        {
+          step: "A shared component system",
+          body: "Built consistent component and interaction systems applied across both products, so that two apps for one client behaved like siblings rather than strangers.",
+          image: ""
+        }
+      ],
+
+      results: {
+        heading: "Results",
+        body: "Two complete end-to-end mobile applications with interactive prototypes and a shared component system.\n\n[ Niloofar: this one needs images more than words. Which screens do you want here? ]",
+        metrics: []
+      },
+
+      recommendations: { heading: "", body: "" },
+      reflection: ""
+    },
+
+    /* ---------------- BRAND + RESEARCH / DESIGN ---------------- */
+    {
+      slug: "studio-09",
+      title: "Studio 09",
+      subtitle: "Co-founding a design studio and building identity systems for clients who had never had one",
+      discipline: "brand",
+      lens: ["research", "design"],
+      year: "2022–2023",
+      role: "Co-founder and visual designer",
+      scope: "Design studio",
+      context: "Healthcare, HVAC, arts and culture, public sector",
+      tools: ["Illustrator", "Photoshop", "InDesign", "After Effects"],
+      tags: ["Visual identity", "Design systems", "Brand strategy", "Competitor research"],
+      featured: true,
+      hero: "studio09-hero.jpg",
+
+      problem: {
+        heading: "The problem",
+        body:
+          "Most of our clients were organizations with a real business and no coherent visual identity: a healthcare provider, an HVAC company, arts and culture organizations, public sector bodies.\n\nThese clients do not need a logo. They need a system that non-designers can keep using correctly after the designers leave."
+      },
+
+      process: [
+        {
+          step: "Founding the studio",
+          body: "Co-founded Studio 09, growing to a team of members within a few months and collaborating with other design studios, digital marketing studios, and a statue design and manufacturing company.",
+          image: ""
+        },
+        {
+          step: "Research before creative direction",
+          body: "Grounded creative direction in audience and competitor research rather than in aesthetic preference. This is the part of brand work that is genuinely research, and the part most often skipped.",
+          image: ""
+        },
+        {
+          step: "Positioning",
+          body: "Worked on brand positioning before visual identity, so that the design decisions had something to be accountable to.",
+          image: ""
+        },
+        {
+          step: "Identity systems",
+          body: "Designed visual identity systems and communication materials across print and digital.",
+          image: ""
+        },
+        {
+          step: "Reusable systems and libraries",
+          body: "Built reusable design systems and component libraries ensuring consistency across client deliverables, and so that clients could produce their own materials without breaking the identity.",
+          image: ""
+        }
+      ],
+
+      results: {
+        heading: "Clients and projects",
+        body: "Brand positioning and visual identity work across a range of sectors, plus packaging, content creation, social media, ad campaign design, and industrial photography.",
+        metrics: []
+      },
+
+      recommendations: {
+        heading: "The through-line to research",
+        body: "Identity work taught me to design for the person who has to use the system later, not for the presentation. That is the same instinct that makes a research deliverable useful: it has to survive being handed to someone who was not in the room."
+      },
+
+      reflection: "",
+
+      gallery: [
+        { name: "Modico", note: "Visual identity, social media content, and product packaging for an emerging medical products brand, starting with scrubs.", image: "brand-modico.jpg" },
+        { name: "Shahrzad Art House", note: "Brand strategy and visual identity for an arts and culture organization.", image: "brand-shahrzad.jpg" },
+        { name: "Arona Gallery", note: "Identity and communication materials.", image: "brand-arona.jpg" },
+        { name: "Zigg Plus", note: "Brand positioning and visual identity.", image: "brand-zigg.jpg" },
+        { name: "Artup", note: "Brand positioning and visual identity.", image: "brand-artup.jpg" },
+        { name: "Artimix", note: "Brand positioning and visual identity.", image: "brand-artimix.jpg" },
+        { name: "Noar", note: "Visual identity and communication design.", image: "brand-noar.jpg" },
+        { name: "Mananeshan", note: "Visual identity and communication design.", image: "brand-mananeshan.jpg" }
+      ]
+    },
+
+    {
+      slug: "akid",
+      title: "AKID International Development Group",
+      subtitle: "Four years of applied research on problems that arrived without a brief",
+      discipline: "brand",
+      lens: ["research"],
+      year: "2019–2023",
+      role: "R&D team member and marketing associate",
+      scope: "Strategy and R&D consulting",
+      context: "Food, pharmaceutical, and retail sectors",
+      tools: ["Market research", "Competitor analysis", "Business model analysis"],
+      tags: ["Problem framing", "Strategy", "Applied research", "Stakeholder communication"],
+      featured: false,
+      hero: "akid-hero.jpg",
+
+      problem: {
+        heading: "The problem",
+        body:
+          "Client organizations arrived with real business challenges and no research question. A food manufacturer, a pharmaceutical company, a retail group, each describing a symptom and asking for a solution.\n\nThe first job in every engagement was to work out what was actually being asked."
+      },
+
+      process: [
+        {
+          step: "Problem framing",
+          body: "Conducted problem framing to identify root causes rather than treating the presenting complaint as the brief. This is the skill that transferred most directly into UX research.",
+          image: ""
+        },
+        {
+          step: "Market and competitor research",
+          body: "Ran market research and competitor analysis to situate the client's problem in its actual context.",
+          image: ""
+        },
+        {
+          step: "Business model development",
+          body: "Contributed to business model development and strategic recommendations with measurable organizational impact.",
+          image: ""
+        },
+        {
+          step: "Communicating to senior stakeholders",
+          body: "Produced research reports and presentation deliverables to communicate findings to senior stakeholders, in contexts where the audience had no obligation to care about method.",
+          image: ""
+        }
+      ],
+
+      results: {
+        heading: "Results",
+        body: "Strategic recommendations with measurable organizational impact across multiple sectors.\n\n[ Niloofar: if any of these are shareable with specifics, this page gets much stronger. ]",
+        metrics: []
+      },
+
+      recommendations: {
+        heading: "Why this is on a UX portfolio",
+        body: "Four years of being handed an ill-defined business problem and having to turn it into something researchable is the reason I am comfortable pushing back on a research mandate. A client asking for conversion research is rarely asking the question they need answered."
+      },
+
+      reflection: ""
+    }
+  ],
+
+  /* ============================================================
+     RESUME
+     Each entry is tagged. The adaptive resume bar filters and
+     reorders on these tags.
+       interests: "research" | "design" | "strategy"
+     ============================================================ */
+  resume: {
+    summaries: {
+      all: "UX researcher and MSc in User Experience at HEC Montréal, conducting research at Tech3Lab, one of North America's leading UX labs. I own studies end to end, from scoping and recruiting through analysis and communication. My background in visual design and business strategy means I do not just produce findings; I connect them to design decisions and organizational outcomes.",
+      research: "UX researcher and MSc in User Experience at HEC Montréal, conducting research at Tech3Lab. I own studies end to end, designing experimental protocols and surveys and running statistical analysis in SAS. My work covers adoption and activation research for commercial clients and behavioural research in enterprise systems, triangulating experimental, behavioural, and self-reported data to explain what users do and why.",
+      design: "UX researcher and designer, MSc in User Experience at HEC Montréal, conducting research at Tech3Lab. I work across mixed-methods research, accessibility evaluation, and product design, from information architecture through high-fidelity interface and prototype. My background in visual identity and design systems means structure and craft are not separate concerns."
+    },
+
+    /* Conversational line shown once a choice is made. */
+    tailoredNote: {
+      research: "OK, content tailored to Research & Development first :)",
+      design: "OK, content tailored to Design first :)",
+      all: "Showing everything, newest first."
+    },
+
+    cvFiles: {
+      all:      { file: "assets/cv/Niloofar-Zahirisorouri-CV.pdf",          label: "Full CV" },
+      research: { file: "assets/cv/Niloofar-Zahirisorouri-CV-Research.pdf", label: "Research CV" },
+      design:   { file: "assets/cv/Niloofar-Zahirisorouri-CV-Design.pdf",   label: "Design CV" },
+      strategy: { file: "assets/cv/Niloofar-Zahirisorouri-CV-Strategy.pdf", label: "Strategy CV" }
+    },
+
+    education: [
+      { school: "HEC Montréal", degree: "Master of Science (MSc) in User Experience", dates: "Winter 2025 – present", note: "GPA 3.93 / 4.3", interests: ["research", "design", "strategy"] },
+      { school: "Shiraz University of Art", degree: "Bachelor of Science (BSc) in Interior Architecture", dates: "2015–2020", note: "GPA 3.7", interests: ["design"] }
+    ],
+
+    /* Each entry carries:
+         cat      the chip label shown on the card
+         lens     "research" (blue) or "design" (yellow) — drives the card colour
+         project  slug of the case study the card's arrow links to, or ""     */
+    experience: [
+      {
+        title: "Researcher, Human-AI Interaction",
+        org: "Tech3Lab, HEC Montréal",
+        dates: "2025 – 2026",
+        cat: "Research & Development",
+        lens: "research",
+        project: "barstow",
+        interests: ["research"],
+        bullets: [
+          "Designing and running a controlled experimental study on AI support in enterprise workflows, comparing prior training, static documentation, and a GenAI assistant across conditions",
+          "Owning the full study lifecycle: protocol and instrument design, participant recruiting, pretesting, moderated sessions, statistical analysis, and reporting",
+          "Applying triangulation across eye tracking, EDA, facial expression analysis, surveys, and interviews to capture behavioural, physiological, and self-reported data",
+          "Translating experimental results into practical implications for industry partners, delivered to senior stakeholders"
+        ]
+      },
+      {
+        title: "Junior UX Consultant",
+        org: "AsterX × Québecor, Tech3Lab",
+        dates: "2026 – present",
+        cat: "Research & Development",
+        lens: "research",
+        project: "asterx",
+        interests: ["research", "strategy"],
+        bullets: [
+          "Selected for the 5th cohort of the AsterX UX program, pairing ten junior consultants with Québec start-ups for expert interface evaluation",
+          "Conducting an expert evaluation and delivering a structured report covering global diagnostic, detailed findings, and prioritized recommendations",
+          "Presenting findings directly to the founding team"
+        ]
+      },
+      {
+        title: "UX Consultant, Oasis Market",
+        org: "Advanced UX Evaluation, HEC Montréal",
+        dates: "2026",
+        cat: "Research & Development",
+        lens: "research",
+        project: "oasis-market",
+        interests: ["research", "strategy"],
+        bullets: [
+          "Ran diagnostic discovery on the adoption experience, from onboarding through to the point of payment, against a client mandate focused on acquiring new customers",
+          "Conducted moderated and unmoderated usability testing on the live product using Useberry, identifying friction and drop-off across a four-step journey",
+          "Suggested design and experiment ideas based on research insights, presented directly to the client team"
+        ]
+      },
+      {
+        title: "UX Consultant, Tavendi",
+        org: "Advanced UX Evaluation, HEC Montréal",
+        dates: "2026",
+        cat: "Research & Development",
+        lens: "research",
+        project: "tavendi",
+        interests: ["research"],
+        bullets: [
+          "Designed and executed a mixed-method study evaluating online and in-person payment experiences, including a counterbalanced protocol comparing two verification methods",
+          "Combined think-aloud sessions, observation grids, Qualtrics surveys, and semi-structured interviews to capture friction, trust, and behavioural intent",
+          "Translated findings into strategic recommendations delivered in a formal client presentation"
+        ]
+      },
+      {
+        title: "Quantitative Analysis, CityPulse",
+        org: "Advanced UX Evaluation, HEC Montréal",
+        dates: "2026",
+        cat: "Research & Development",
+        lens: "research",
+        project: "citypulse",
+        interests: ["research"],
+        bullets: [
+          "Took over an inherited comparative evaluation dataset of two interface versions across affect and WebQual quality measures",
+          "Ran descriptive and inferential analysis in SPSS, and documented the reasoning in an analytic memo including the false start",
+          "Identified an apparent data error as a deliberate cross-condition comparison by re-reading the data dictionary and dataset structure"
+        ]
+      },
+      {
+        title: "Product Designer",
+        org: "NUX, Streaming Platform Prototype and Information Architecture",
+        dates: "2025",
+        cat: "Design & Research",
+        lens: "design",
+        project: "nux",
+        interests: ["design", "research"],
+        bullets: [
+          "Designed a concept streaming platform end to end, from information architecture through high-fidelity UI and a complete mobile prototype",
+          "Built the information architecture on research, validated through card sorting and TreeJack tree testing",
+          "Ran heuristic evaluation on the design and iterated on structure and interface based on the findings",
+          "Documented design rationale connecting each structural and interface decision to research evidence"
+        ]
+      },
+      {
+        title: "Product Designer",
+        org: "MRreserve and To The Event, hospitality and event discovery apps",
+        dates: "2023",
+        cat: "Design",
+        lens: "design",
+        project: "mrreserve",
+        interests: ["design"],
+        bullets: [
+          "Designed two end-to-end mobile applications, from information architecture through high-fidelity UI and interactive prototypes",
+          "Defined complete booking flows across search, comparison, reservation, and confirmation states",
+          "Built consistent component and interaction systems applied across both products"
+        ]
+      },
+      {
+        title: "UX Designer and Researcher, Habitooth",
+        org: "Client project, Docter & Gambit",
+        dates: "2025",
+        cat: "Design & Research",
+        lens: "design",
+        project: "habitooth",
+        interests: ["design", "research"],
+        bullets: [
+          "Conducted user interviews and built personas from behavioural data to understand the gap between dental intention and habit",
+          "Facilitated a design thinking workshop running Value Proposition Canvas, Alter Egos, and Power of Ten, then a convergent session with the team",
+          "Conceptualised Habitooth, a service app that attaches to existing routine rather than asking users to adopt a new one",
+          "Delivered the design brief, personas, methodology, final concept, and next-steps roadmap to the client"
+        ]
+      },
+      {
+        title: "Visual Designer and Co-founder",
+        org: "Studio 09",
+        dates: "2022 – 2023",
+        cat: "Design",
+        lens: "design",
+        project: "studio-09",
+        interests: ["design", "strategy"],
+        bullets: [
+          "Co-founded a design studio serving healthcare, HVAC, arts and culture, and public sector clients",
+          "Designed visual identity systems and communication materials across print and digital",
+          "Built reusable design systems and component libraries ensuring consistency across client deliverables",
+          "Grounded creative direction in audience and competitor research"
+        ]
+      },
+      {
+        title: "R&D Team Member and Marketing Associate",
+        org: "AKID International Development Group",
+        dates: "2019 – 2023",
+        cat: "Research & Strategy",
+        lens: "research",
+        project: "akid",
+        interests: ["strategy", "research"],
+        bullets: [
+          "Collaborated on applied research engagements where client organizations presented real business challenges across food, pharmaceutical, and retail sectors",
+          "Conducted market research, competitor analysis, and problem framing to identify root causes and inform strategic direction",
+          "Contributed to business model development and strategic recommendations with measurable organizational impact",
+          "Produced research reports and presentation deliverables for senior stakeholders"
+        ]
+      }
+    ],
+
+    skills: [
+      { group: "UX Research and Evaluation", interests: ["research"], items: ["Usability Testing", "Heuristic Evaluation", "Accessibility Evaluation", "Behavioural Research", "Physiological Measurement", "Eye Tracking", "EDA", "Facial Expression", "Mixed-Methods Research", "Journey Mapping", "Study Design", "Research Synthesis", "Experimental Design", "AI-Assisted Research Workflows"] },
+      { group: "Enterprise Systems and AI", interests: ["research", "strategy"], items: ["Human-AI Interaction", "AI Agent and Assistant Evaluation", "Delegation, Reliance, and Help-Seeking Behaviour", "Enterprise Systems and ERP Workflows (SAP)", "Exception Handling Processes"] },
+      { group: "Design and Prototyping", interests: ["design"], items: ["Interaction Design", "Information Architecture", "Systems Thinking", "Wireframing", "Prototyping", "Design Patterns and Guidelines", "Visual Identity Systems", "Infographic and Editorial Design"] },
+      { group: "Analysis and Strategy", interests: ["strategy", "research"], items: ["Problem Framing", "Quantitative and Qualitative Analysis", "Data Synthesis", "Business Model Analysis", "Market and Competitor Research", "Strategic Recommendations", "Stakeholder Communication", "Client Presentation"] },
+      { group: "Tools", interests: ["research", "design", "strategy"], items: ["Figma", "Framer", "Miro", "FigJam", "Qualtrics", "Optimal Workshop", "Useberry", "SPSS", "SAS", "Excel", "Google Analytics", "Adobe Creative Suite", "Procreate", "Claude", "ChatGPT", "Midjourney", "NotebookLM"] }
+    ],
+
+    certifications: [
+      { name: "ERPsim, Level 1 Certification (2024)", interests: ["research", "strategy"] },
+      { name: "Google, UX Design (2024)", interests: ["research", "design"] },
+      { name: "Meta, Marketing Analytics (2023)", interests: ["strategy"] },
+      { name: "AKID, Strategic Management and Changeable Systems in Business and Investment (2023)", interests: ["strategy"] },
+      { name: "Harvard / CS50x Iran, Introduction to Computer Science (2022)", interests: ["design", "research"] }
+    ],
+
+    languages: "English (C1, Fluent) · French (B2, Intermediate) · Farsi (Native)"
+  },
+
+  /* ============================================================
+     ABOUT
+     ============================================================ */
+  about: {
+    /* Niloofar's own About copy, used as written. */
+    story: [
+      "I have two sides that took me a while to stop seeing as a contradiction.",
+      "One is the designer in me: trained in architecture, visual systems, spatial thinking, how people move through and experience the world. The other is the strategist: four years consulting across food, pharma, and retail, framing problems, building business models, translating messy realities into recommendations that actually get used.",
+      "UX research is where those two sides finally made sense together.",
+      "I'm drawn to the kind of work where the impact is invisible but significant. Not the interface everyone compliments, but the decision architecture that quietly makes things work better. The insight that reframes the whole problem.",
+      "The brands I keep coming back to as references are Pixar, Apple, and Duolingo. Not because they're famous, but because their design goes all the way down. The values are in the details. That's the standard I'm working toward.",
+      "Right now I'm a student researcher at Tech3Lab, finishing my MSc in UX at HEC Montréal, and looking for opportunities where research actually drives decisions, not just decorates them."
+    ],
+
+    portrait: "portrait.jpg",
+
+    thinkAboutTitle: "What I think about when I'm not working",
+    thinkAbout: [
+      "How I could have had a completely different life as a photographer. Still not over it.",
+      "When the chip that closes the language barrier becomes real. Not translation, actual native fluency. That one keeps me up.",
+      "What's already built that we haven't seen yet. Not anxious about AI, just genuinely fascinated by how far ahead the lab is from the product.",
+      "How they did it. Jobs, Musk, the people who bent reality.",
+      "How people get manipulated without ever noticing. Myself included.",
+      "What's actually inside the black box. Not metaphorically. Literally, what is happening in there.",
+      "Which industry gets disrupted next and who will be the last to see it coming.",
+      "What episode of Black Mirror we're currently living in.",
+      "What my digital footprint actually looks like to someone who can see all of it.",
+      "When someone will finally make a medicine to keep my dog alive forever. Asking for urgent personal reasons."
+    ],
+
+    /* The ghosted stack on the About page. Hover or focus a row to open it. */
+    values: [
+      { title: "Frame before you measure", body: "Most bad research is well-executed work on the wrong question. Problem framing is not the preamble to the study, it is the study." },
+      { title: "Triangulate", body: "What people say, what they do, and what their bodies do are three different measurements. The distance between them is usually where the finding is." },
+      { title: "The process is the deliverable", body: "A conclusion someone cannot retrace is a conclusion they cannot trust or extend. Every case study here shows the path, including the parts that turned." },
+      { title: "Design goes all the way down", body: "The values are in the details. A finding that cannot be acted on has stopped halfway." }
+    ]
+  },
+
+  /* ============================================================
+     ANTI-PORTFOLIO  (route exists, fill it after launch)
+     ============================================================ */
+  anti: {
+    live: false,
+    intro: [
+      "This is not a traditional portfolio.",
+      "It shows the moments I missed, the ideas that fell apart, and the work that changed me rather than the work that impressed anyone.",
+      "How I think is more important than what I have made, and reflection is part of the design process rather than its aftermath."
+    ],
+    entries: []
+  }
+};
+
+if (typeof module !== "undefined") { module.exports = SITE; }

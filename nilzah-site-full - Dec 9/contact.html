@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact — Niloofar Zahirisorouri</title>
+<meta name="description" content="Get in touch with Niloofar Zahirisorouri, UX researcher in Montreal.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/core.css?v=20261211">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="board" id="main">
+  <div data-header></div>
+
+  <section class="wrap">
+    <h1 class="page-title">Contact</h1>
+    <p class="lead">Finishing my MSc and looking for opportunities where research actually drives decisions, not just decorates them. Research-forward work preferred, design-adjacent work welcome.</p>
+    <dl class="meta-row rise" data-meta></dl>
+  </section>
+
+  <section class="wrap sec" aria-labelledby="h-where">
+    <h2 class="sec-h rise" id="h-where">Where</h2>
+    <div class="sec-col">
+      <span class="sec-rule draw-r" aria-hidden="true"></span>
+      <ol class="numbered rise">
+        <li>Montreal, in person</li>
+        <li>Toronto, hybrid</li>
+        <li>Vancouver, for something exceptional</li>
+        <li>Remote, at a team worth the distance</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="wrap sec" aria-labelledby="h-notes">
+    <h2 class="sec-h rise" id="h-notes">Also</h2>
+    <div class="sec-col">
+      <span class="sec-rule draw-r" aria-hidden="true"></span>
+      <div class="sec-body">
+        <p class="rise">English or bilingual roles. Happy to go deeper on any project here, including the parts under NDA, in conversation.</p>
+        <p class="rise" style="margin-bottom:0">The <a class="ilink" href="resume.html">resume</a> has the full history, and it tailors itself to whatever you came to see.</p>
+      </div>
+    </div>
+  </section>
+
+  <div data-footer></div>
+</div>
+
+<script src="assets/js/content.js?v=20261211"></script>
+<script src="assets/js/core.js?v=20261211"></script>
+<script>
+(function () {
+  document.querySelector("[data-meta]").innerHTML =
+    [["Based in", SITE.location], ["Currently", SITE.currently], ["Languages", SITE.languages]]
+    .map(function (r) {
+      return "<div><dt class='meta-k'>" + r[0] + "</dt><dd class='meta-v'>" + NZ.esc(r[1]) + "</dd></div>";
+    }).join("");
+  NZ.boot({ current: "contact.html" });
+})();
+</script>
+</body>
+</html>

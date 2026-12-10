@@ -1,0 +1,239 @@
+/* ==========================================================
+   RESUME — the page coded straight off the Illustrator artboard.
+
+   core.css carries everything this page shares with the rest of
+   the site: the tokens, the accent switch, the header, the card
+   anatomy, the connectors and the footer. This file holds only
+   what is unique to the resume — the absolutely positioned stage
+   that reproduces the artboard, and the certificates block.
+
+   Every coordinate is the number taken off the artboard, minus
+   the 109u the shared header now occupies in the flow above it,
+   so the page still lands exactly where the artboard put it.
+   ========================================================== */
+
+/* ---------------- stage: page title → Experiences rule ---------------- */
+.stage { position: relative; height: calc(2400 * var(--u)); }
+
+.title {
+  position: absolute; left: calc(37 * var(--u)); top: calc(170 * var(--u));
+  font-weight: 700; font-size: calc(195 * var(--u)); line-height: calc(195 * var(--u));
+  letter-spacing: calc(3 * var(--u)); color: var(--accent); margin: 0; text-transform: uppercase;
+  transition: color .45s var(--ease);
+}
+.intro {
+  position: absolute; left: calc(53 * var(--u)); top: calc(371 * var(--u));
+  width: calc(829 * var(--u));
+  font-size: calc(26 * var(--u)); line-height: calc(25.2 * var(--u));
+  text-align: justify; hyphens: auto; margin: 0;
+}
+
+/* hairlines running in from the page edge */
+.rule-in { position: absolute; left: 0; width: calc(306 * var(--u)); height: calc(1 * var(--u)); background: var(--white); }
+#r1 { top: calc(597 * var(--u)); }
+#r2 { top: calc(801 * var(--u)); }
+
+.ctrl-k { position: absolute; left: calc(341 * var(--u)); font-size: calc(26 * var(--u)); line-height: calc(26 * var(--u)); margin: 0; }
+#k1 { top: calc(583 * var(--u)); }
+#k2 { top: calc(788 * var(--u)); }
+
+.opt {
+  position: absolute; left: calc(341 * var(--u));
+  background: none; border: 0; padding: 0; margin: 0; font: inherit;
+  font-weight: 700; font-size: calc(27 * var(--u)); line-height: calc(26 * var(--u));
+  color: var(--white); cursor: pointer; text-align: left; white-space: pre-line;
+  transition: color .25s var(--ease), transform .25s var(--ease);
+}
+.opt::before {
+  content: ""; position: absolute; left: calc(-22 * var(--u)); top: calc(9 * var(--u));
+  width: calc(11 * var(--u)); height: calc(11 * var(--u)); background: var(--accent);
+  transform: scale(0); transition: transform .3s var(--ease);
+}
+.opt:hover { color: var(--accent); transform: translateX(calc(4 * var(--u))); }
+.opt[aria-pressed="true"] { color: var(--accent); }
+.opt[aria-pressed="true"]::before { transform: scale(1); }
+#o-recruiter { top: calc(645 * var(--u)); }
+#o-peer      { top: calc(696 * var(--u)); }
+#o-research  { top: calc(871 * var(--u)); }
+#o-design    { top: calc(965 * var(--u)); }
+#o-all       { top: calc(1034 * var(--u)); }
+
+.dash {
+  position: absolute; left: calc(10 * var(--u)); width: calc(874 * var(--u));
+  height: calc(2 * var(--u));
+  background-image: repeating-linear-gradient(to right,
+    var(--accent) 0 calc(14 * var(--u)), transparent calc(14 * var(--u)) calc(24 * var(--u)));
+}
+#d1 { top: calc(1142 * var(--u)); }
+#d2 { top: calc(1265 * var(--u)); }
+
+/* the two dashed rules read as one continuous stroke:
+   the top one runs out to the right, then the bottom one comes back */
+#d1 { transform-origin: left;  transition: transform .6s var(--ease); }
+#d2 { transform-origin: right; transition: transform .6s var(--ease) .6s; }
+
+.dl-t {
+  position: absolute; left: calc(341 * var(--u)); top: calc(1179 * var(--u));
+  width: calc(437 * var(--u));
+  font-weight: 700; font-size: calc(28 * var(--u)); line-height: calc(23 * var(--u));
+  text-align: justify; text-align-last: left; margin: 0;
+  transition: color .25s var(--ease);
+}
+.dl-t em { font-style: normal; color: var(--accent); }
+.dl-ico {
+  position: absolute; left: calc(815 * var(--u)); top: calc(1170 * var(--u));
+  width: calc(69 * var(--u)); height: calc(69 * var(--u));
+  background: var(--accent); color: var(--black);
+  display: grid; place-items: center;
+  transition: transform .35s var(--ease);
+}
+.dl-ico svg { width: calc(46 * var(--u)); height: calc(46 * var(--u)); display: block; }
+.dl-link:hover .dl-ico { transform: translate(calc(6 * var(--u)), calc(6 * var(--u))); }
+.dl-link:hover .dl-t { color: var(--accent); }
+
+.tailored {
+  position: absolute; left: calc(883 * var(--u)); top: calc(1435 * var(--u));
+  font-size: calc(27 * var(--u)); line-height: calc(27 * var(--u)); margin: 0;
+}
+.tailored em { font-style: normal; color: var(--accent); }
+
+/* the shared section heading and rule, pinned to the artboard grid */
+.stage .sec-h { position: absolute; left: calc(49 * var(--u)); }
+#h-sum { top: calc(1535 * var(--u)); }
+#h-exp { top: calc(2264 * var(--u)); }
+
+.stage .sec-rule {
+  position: absolute; left: calc(884 * var(--u)); right: 0;
+  width: auto; margin: 0; height: calc(4 * var(--u));
+}
+#sr1 { top: calc(1559 * var(--u)); }
+#sr2 { top: calc(2284 * var(--u)); }
+
+.pair-k { position: absolute; font-weight: 700; font-size: calc(24 * var(--u)); line-height: calc(26 * var(--u)); letter-spacing: calc(.4 * var(--u)); margin: 0; }
+.pair-v { position: absolute; font-size: calc(28 * var(--u)); line-height: calc(28 * var(--u)); margin: 0; }
+#pk1 { left: calc(887 * var(--u));  top: calc(1597 * var(--u)); }
+#pv1 { left: calc(887 * var(--u));  top: calc(1632 * var(--u)); }
+#pk2 { left: calc(1497 * var(--u)); top: calc(1591 * var(--u)); }
+#pv2 { left: calc(1497 * var(--u)); top: calc(1626 * var(--u)); }
+
+.sum-p {
+  position: absolute; left: calc(890 * var(--u)); top: calc(1744 * var(--u));
+  width: calc(780 * var(--u));
+  font-size: calc(29 * var(--u)); line-height: calc(30.4 * var(--u));
+  text-align: justify; hyphens: auto; margin: 0;
+}
+
+/* the cards follow the stage immediately, as on the artboard */
+.cards { margin-top: 0; }
+
+/* ---------------- certificates ---------------- */
+.certs-stage { position: relative; height: calc(700 * var(--u)); margin-top: calc(222 * var(--u)); }
+#h-cert { position: absolute; left: calc(49 * var(--u)); top: 0;
+          font-weight: 700; font-size: calc(53 * var(--u)); line-height: calc(53 * var(--u));
+          letter-spacing: calc(-.5 * var(--u)); color: var(--accent); margin: 0;
+          transition: color .45s var(--ease); }
+#sr3 { position: absolute; left: calc(884 * var(--u)); right: 0; top: calc(38 * var(--u));
+       height: calc(4 * var(--u)); background: var(--accent);
+       transition: background .45s var(--ease), transform .75s var(--ease); }
+.cert { position: absolute; left: calc(885 * var(--u)); width: calc(900 * var(--u)); transition: transform .3s var(--ease); }
+.cert:hover { transform: translateX(calc(8 * var(--u))); }
+.cert:hover .cert-y { color: var(--accent); }
+.cert-y { display: block; font-size: calc(26 * var(--u)); line-height: calc(26 * var(--u)); margin-bottom: calc(22 * var(--u)); transition: color .25s var(--ease); }
+.cert-n { display: block; font-weight: 700; font-size: calc(28 * var(--u)); line-height: calc(29.6 * var(--u)); }
+.cert-d { display: block; font-size: calc(28 * var(--u)); line-height: calc(29.6 * var(--u)); }
+
+/* the resume's footer sits closer than the site default, as on the artboard */
+.foot { margin-top: calc(94 * var(--u)); }
+
+/* ==========================================================
+   EMBED MODE
+   Loaded inside Framer with ?embed=1, the page drops its own
+   header and footer so Framer's own nav and footer are the only
+   ones, and reports its height to the parent so there is no
+   inner scrollbar. Everything else is identical.
+   ========================================================== */
+.is-embed .hd,
+.is-embed .foot { display: none !important; }
+
+/* ==========================================================
+   NARROWER THAN A FULL DESKTOP — the stage unwinds into a
+   single column. The artboard's absolute coordinates only
+   hold at desktop width, so below that everything flows.
+   ========================================================== */
+@media (max-width: 999px) {
+  .stage, .certs-stage { position: static; height: auto; margin-top: 0; }
+
+  .title, .intro, .rule-in, .ctrl-k, .opt, .dash, .dl-t, .dl-ico,
+  .tailored, .stage .sec-h, .stage .sec-rule, .pair-k, .pair-v, .sum-p,
+  .cert, #h-cert, #sr3 {
+    position: static !important; left: auto !important; right: auto !important;
+    top: auto !important; bottom: auto !important; width: auto !important;
+  }
+  .rule-in, .dash { display: none !important; }
+  .opt::before { display: none; }
+
+  .title { font-size: 62px; line-height: .95; letter-spacing: 0; margin: 44px 0 22px; }
+  .intro { font-size: 15px; line-height: 1.5; margin-bottom: 40px; }
+
+  .ctrl-grp { border-top: 1px solid rgba(255,255,255,.22); padding: 20px 0; }
+  .ctrl-k { font-size: 13px; opacity: .7; margin-bottom: 12px; }
+  .opt { display: block; font-size: 18px; line-height: 1.45; padding: 6px 0; transform: none !important; }
+
+  .dl-link { display: flex; align-items: center; justify-content: space-between; gap: 16px;
+             border-block: 1px dashed var(--accent); padding: 18px 0; margin: 8px 0 16px; }
+  .dl-t { font-size: 16px; line-height: 1.35; text-align: left; text-align-last: left; flex: 1; }
+  .dl-ico { width: 44px !important; height: 44px; flex: none; }
+  .dl-ico svg { width: 26px; height: 26px; }
+  .tailored { font-size: 14px; margin-bottom: 36px; }
+
+  .stage .sec-h, #h-cert { font-size: 30px; line-height: 1.05; margin-bottom: 14px; }
+  .stage .sec-rule, #sr3 { height: 3px; margin-bottom: 24px; }
+  .pairs-m { display: flex; gap: 36px; margin-bottom: 24px; }
+  .pair-k { font-size: 13px; margin-bottom: 6px; }
+  .pair-v { font-size: 15px; }
+  .sum-p { font-size: 15px; line-height: 1.55; }
+
+  .cert { margin-bottom: 26px; }
+  .cert:hover { transform: none; }
+  .cert-y { font-size: 13px; margin-bottom: 6px; }
+  .cert-n, .cert-d { font-size: 15px; line-height: 1.45; }
+
+  .foot { margin-top: 52px; }
+}
+
+/* ==========================================================
+   COMPACT — the flowed stage, sized against the 1250 canvas
+   so it sits beside the site's compact tier rather than
+   jumping to phone type.
+   ========================================================== */
+@media (max-width: 999px) and (min-width: 600px) {
+  .title { font-size: calc(150 * var(--u)); line-height: calc(144 * var(--u));
+           margin: calc(70 * var(--u)) 0 calc(36 * var(--u)); }
+  .intro { font-size: calc(26 * var(--u)); line-height: calc(31 * var(--u));
+           margin-bottom: calc(60 * var(--u)); }
+
+  .ctrl-grp { padding: calc(34 * var(--u)) 0; }
+  .ctrl-k { font-size: calc(22 * var(--u)); margin-bottom: calc(20 * var(--u)); }
+  .opt { font-size: calc(30 * var(--u)); line-height: calc(44 * var(--u)); padding: calc(6 * var(--u)) 0; }
+
+  .dl-link { gap: calc(26 * var(--u)); padding: calc(30 * var(--u)) 0;
+             margin: calc(14 * var(--u)) 0 calc(26 * var(--u)); }
+  .dl-t { font-size: calc(27 * var(--u)); line-height: calc(33 * var(--u)); }
+  .dl-ico { width: calc(66 * var(--u)) !important; height: calc(66 * var(--u)); }
+  .dl-ico svg { width: calc(40 * var(--u)); height: calc(40 * var(--u)); }
+  .tailored { font-size: calc(24 * var(--u)); margin-bottom: calc(54 * var(--u)); }
+
+  .stage .sec-h, #h-cert { font-size: calc(50 * var(--u)); line-height: calc(52 * var(--u));
+                           margin-bottom: calc(22 * var(--u)); }
+  .stage .sec-rule, #sr3 { height: calc(4 * var(--u)); margin-bottom: calc(40 * var(--u)); }
+  .pairs-m { gap: calc(60 * var(--u)); margin-bottom: calc(40 * var(--u)); }
+  .pair-k { font-size: calc(22 * var(--u)); margin-bottom: calc(10 * var(--u)); }
+  .pair-v { font-size: calc(26 * var(--u)); }
+  .sum-p { font-size: calc(27 * var(--u)); line-height: calc(33 * var(--u)); }
+
+  .cert { margin-bottom: calc(44 * var(--u)); }
+  .cert-y { font-size: calc(22 * var(--u)); margin-bottom: calc(10 * var(--u)); }
+  .cert-n, .cert-d { font-size: calc(26 * var(--u)); line-height: calc(32 * var(--u)); }
+
+  .foot { margin-top: calc(90 * var(--u)); }
+}

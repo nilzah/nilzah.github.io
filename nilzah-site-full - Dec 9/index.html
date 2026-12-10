@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Niloofar Zahirisorouri — UX Researcher</title>
+<meta name="description" content="UX researcher at Tech3Lab, HEC Montréal. Research that drives decisions, not decorates them.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/core.css?v=20261211">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="board" id="main">
+  <div data-header></div>
+
+  <!-- ============ hero ============ -->
+  <section class="wrap">
+    <p class="eyebrow" data-role></p>
+    <h1 class="statement" data-statement></h1>
+    <p class="lead" data-intro></p>
+    <dl class="meta-row rise" data-meta></dl>
+  </section>
+
+  <!-- ============ selected work ============ -->
+  <section class="wrap sec" aria-labelledby="h-work">
+    <h2 class="sec-h rise" id="h-work">Selected work</h2>
+    <div class="sec-col">
+      <span class="sec-rule draw-r" aria-hidden="true"></span>
+      <div class="sec-body">
+        <p class="rise">Ten projects across UX and branding, each approached through research and through design. Every one opens at the problem and walks the whole process.</p>
+        <p class="rise" style="margin-bottom:0"><a class="ilink" href="work.html">See all projects</a></p>
+      </div>
+    </div>
+  </section>
+  <div class="cards" data-cards></div>
+
+  <!-- ============ about ============ -->
+  <section class="wrap sec" aria-labelledby="h-about">
+    <h2 class="sec-h rise" id="h-about">About</h2>
+    <div class="sec-col">
+      <span class="sec-rule draw-r" aria-hidden="true"></span>
+      <div class="sec-body" data-about></div>
+    </div>
+  </section>
+
+  <!-- ============ resume ============ -->
+  <section class="wrap sec" aria-labelledby="h-res">
+    <h2 class="sec-h rise" id="h-res">Resume</h2>
+    <div class="sec-col">
+      <span class="sec-rule draw-r" aria-hidden="true"></span>
+      <div class="sec-body">
+        <p class="rise">The resume adapts. Tell it who you are and what you came for, and it leads with the relevant parts. Nothing is ever hidden, and the PDF changes to match.</p>
+        <p class="rise" style="margin-bottom:0"><a class="ilink" href="resume.html">Open the resume</a></p>
+      </div>
+    </div>
+  </section>
+
+  <div data-footer></div>
+</div>
+
+<script src="assets/js/content.js?v=20261211"></script>
+<script src="assets/js/core.js?v=20261211"></script>
+<script>
+(function () {
+  document.querySelector("[data-role]").textContent = SITE.roleLong;
+  document.querySelector("[data-statement]").innerHTML =
+    "Research that drives decisions,<br><em>not decorates them.</em>";
+  document.querySelector("[data-intro]").textContent = SITE.introShort;
+
+  document.querySelector("[data-meta]").innerHTML =
+    [["Based in", SITE.location], ["Currently", SITE.currently], ["Languages", SITE.languages]]
+    .map(function (r) {
+      return "<div><dt class='meta-k'>" + r[0] + "</dt><dd class='meta-v'>" + NZ.esc(r[1]) + "</dd></div>";
+    }).join("");
+
+  document.querySelector("[data-about]").innerHTML =
+    SITE.about.story.slice(0, 3).map(function (t) { return '<p class="rise">' + NZ.esc(t) + "</p>"; }).join("") +
+    '<p class="rise" style="margin-bottom:0"><a class="ilink" href="about.html">Read the rest</a></p>';
+
+  // the visitor's stored interest leads the featured work
+  var view = NZ.getView();
+  var items = SITE.projects.filter(function (p) { return p.featured; });
+  if (view.interest === "research" || view.interest === "design") {
+    items.sort(function (a, b) {
+      return (NZ.lensOf(a) === view.interest ? 0 : 1) - (NZ.lensOf(b) === view.interest ? 0 : 1);
+    });
+  }
+  document.querySelector("[data-cards]").innerHTML =
+    items.map(function (p, i) { return NZ.projectCard(p, i); }).join("");
+
+  NZ.boot({ current: "index.html" });
+})();
+</script>
+</body>
+</html>
