@@ -547,16 +547,16 @@ a { color: inherit; text-decoration: none; }
    ========================================================== */
 html[data-theme="light"] {
   /* colours sampled from her reference moodboard: paper #ecede8, ink black, no accent colours */
-  --bg: #ecede8; --bg0: rgba(236,237,232,0); --white: #0d0d0d;
+  --bg: #f6f8fa; --bg0: rgba(246,248,250,0); --white: #0d0d0d;
   --blue: #0d0d0d; --yellow: #0d0d0d; --accent: #0d0d0d; --mute: #0d0d0d;
-  --card-bg: #d9dad6;
+  --card-bg: #e4e7ea;
   --card-sh: 0 1px 2px rgba(20,22,26,.06), 0 calc(13 * var(--u)) calc(37 * var(--u)) rgba(20,22,26,.10);
   --card-sh-h: 0 2px 4px rgba(20,22,26,.08), 0 calc(29 * var(--u)) calc(64 * var(--u)) rgba(20,22,26,.18);
 }
 html[data-theme="light"] .board, html[data-theme="light"] .board.is-design { --accent: #0d0d0d; --cat-research: #0d0d0d; --cat-design: #0d0d0d; }
 html[data-theme="light"] body { background: var(--bg); }
 html[data-theme="light"] .foot { --white: #fff; --mute: rgba(255,255,255,.55); color: #fff; }
-html[data-theme="light"] .grain::after { opacity: .7; }
+html[data-theme="light"] .grain::after { opacity: .25; }
 
 /* the switch, last item in the header */
 .theme-tg { background: none; border: 0; padding: 0; font: inherit; color: inherit; cursor: pointer;
