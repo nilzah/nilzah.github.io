@@ -48,6 +48,16 @@ window.NZ = (function () {
     { href: "contact.html", label: "Contact" }
   ];
 
+  /* ---------- light / dark (pages that opt in with boot({ themes: true })) ---------- */
+  var themes = false;
+  function theme() { try { return localStorage.getItem("nz-theme") === "light" ? "light" : "dark"; } catch (e) { return "dark"; } }
+  function setTheme(t) {
+    try { localStorage.setItem("nz-theme", t); } catch (e) {}
+    document.documentElement.setAttribute("data-theme", t);
+    var b = document.querySelector("[data-theme-tg] span");
+    if (b) b.textContent = t === "light" ? "Dark" : "Light";
+  }
+
   function header(current) {
     return '<header class="hd">' +
       '<p class="brand"><a href="index.html">Niloofar\nZahirisorouri</a></p>' +
@@ -55,6 +65,8 @@ window.NZ = (function () {
         NAV.map(function (n) {
           return '<a href="' + n.href + '"' + (n.href === current ? ' aria-current="page"' : "") + ">" + n.label + "</a>";
         }).join("") +
+        (themes ? '<button class="theme-tg" type="button" data-theme-tg aria-label="Switch light or dark mode"><i aria-hidden="true"></i><span>' +
+          (theme() === "light" ? "Dark" : "Light") + "</span></button>" : "") +
       "</nav></header>";
   }
 
@@ -167,11 +179,17 @@ window.NZ = (function () {
   /* ---------- boot ---------- */
   function boot(opts) {
     opts = opts || {};
+    themes = !!opts.themes;
     board = document.querySelector(".board");
     var hHost = document.querySelector("[data-header]");
     var fHost = document.querySelector("[data-footer]");
     if (hHost) hHost.innerHTML = header(opts.current || "");
     if (fHost) fHost.innerHTML = footer();
+    if (themes) {
+      document.documentElement.setAttribute("data-theme", theme());
+      var tg = document.querySelector("[data-theme-tg]");
+      if (tg) tg.addEventListener("click", function () { setTheme(theme() === "light" ? "dark" : "light"); });
+    }
 
     paint(opts.accent || getView().interest);
     observeAll();

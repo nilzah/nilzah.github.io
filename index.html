@@ -8,7 +8,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/core.css?v=20261229">
+<script>try{if(localStorage.getItem("nz-theme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>
+<link rel="stylesheet" href="assets/css/core.css?v=20261232">
 </head>
 <body class="grain">
 <a class="skip" href="#main">Skip to content</a>
@@ -74,8 +75,8 @@
   <div data-footer></div>
 </div>
 
-<script src="assets/js/content.js?v=20261229"></script>
-<script src="assets/js/core.js?v=20261229"></script>
+<script src="assets/js/content.js?v=20261232"></script>
+<script src="assets/js/core.js?v=20261232"></script>
 <script>
 (function () {
   document.querySelector("[data-role]").textContent = SITE.roleLong;
@@ -104,6 +105,13 @@
   function matches(p) {
     return view.interest === "all" || (p.lens || []).indexOf(view.interest) > -1;
   }
+  // light mode uses its own photo treatment (near-monochrome, cool paper tones)
+  function photo(src) {
+    return document.documentElement.getAttribute("data-theme") === "light" ? src.replace(/\.jpg$/, "-light.jpg") : src;
+  }
+  new MutationObserver(function () {
+    track.querySelectorAll("img[data-src]").forEach(function (im) { im.src = "assets/img/" + photo(im.dataset.src); });
+  }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
   function typeLabel(p) { return NZ.catLabel(p).replace(/\n/g, " "); }
   function card(p, eager) {
     var ph = p.cardPhoto || {};
@@ -113,7 +121,7 @@
       '<div class="pc-top" aria-hidden="true"><p class="pc-name">' + NZ.esc(p.title) + '</p>' +
         '<p class="pc-type" data-lens="' + NZ.lensOf(p) + '">' + NZ.esc(typeLabel(p)) + "</p></div>" +
       '<div class="pc-card">' +
-        (ph.src ? '<img src="assets/img/' + ph.src + '" alt="" ' + (eager ? "" : 'loading="lazy" ') + 'decoding="async">' : "") +
+        (ph.src ? '<img src="assets/img/' + photo(ph.src) + ' + "?v=2"" data-src="' + ph.src + '" alt="" ' + (eager ? "" : 'loading="lazy" ') + 'decoding="async">' : "") +
         '<span class="pc-shade"></span><h3 class="pc-label">' + NZ.esc(p.title) + "</h3></div>" +
       '<div class="pc-below"><p class="pc-sum">' + NZ.esc(p.subtitle) + "</p>" +
         '<p class="pc-go" aria-hidden="true">Open case study &#8594;</p>' +
@@ -186,7 +194,7 @@
   if (["all", "research", "design"].indexOf(view.interest) < 0) view.interest = "all";
   pressed(); render();
 
-  NZ.boot({ current: "index.html" });
+  NZ.boot({ current: "index.html", themes: true });
 })();
 </script>
 </body>
