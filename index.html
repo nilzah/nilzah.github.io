@@ -8,9 +8,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/core.css?v=20261225">
+<link rel="stylesheet" href="assets/css/core.css?v=20261229">
 </head>
-<body>
+<body class="grain">
 <a class="skip" href="#main">Skip to content</a>
 
 <div class="board" id="main">
@@ -25,17 +25,30 @@
   </section>
 
   <!-- ============ selected work ============ -->
-  <section class="wrap sec" aria-labelledby="h-work">
-    <h2 class="sec-h rise" id="h-work">Selected work</h2>
-    <div class="sec-col">
-      <span class="sec-rule draw-r" aria-hidden="true"></span>
-      <div class="sec-body">
-        <p class="rise">Ten projects across UX and branding, each approached through research and through design. Every one opens at the problem and walks the whole process.</p>
-        <p class="rise" style="margin-bottom:0"><a class="ilink" href="work.html">See all projects</a></p>
+  <section class="wrap pc" aria-labelledby="h-work">
+    <h2 class="pc-h rise" id="h-work">Selected work</h2>
+    <div class="pc-bar">
+      <div class="pc-filter">
+        <p class="pc-k">Showing</p>
+        <div class="pc-opts" data-filter role="group" aria-label="Filter projects">
+          <button class="pc-opt" type="button" data-val="all" aria-pressed="true">Everything</button>
+          <button class="pc-opt" type="button" data-val="research" aria-pressed="false">Research &amp; Development</button>
+          <button class="pc-opt" type="button" data-val="design" aria-pressed="false">Design</button>
+        </div>
+      </div>
+      <div class="pc-nav">
+        <button class="pc-arr prev" type="button" data-prev aria-label="Previous projects">&#8592;</button>
+        <button class="pc-arr next" type="button" data-next aria-label="More projects">&#8594;</button>
+        <a class="pc-all" href="work.html">See all projects &#8594;</a>
       </div>
     </div>
   </section>
-  <div class="cards" data-cards></div>
+  <div class="pc-rail at-start" data-rail>
+    <div class="pc-track" data-cards></div>
+    <span class="pc-fade l" aria-hidden="true"></span>
+    <span class="pc-fade r" aria-hidden="true"></span>
+  </div>
+  <a class="pc-all-m" href="work.html">See all projects &#8594;</a>
 
   <!-- ============ about ============ -->
   <section class="wrap sec" aria-labelledby="h-about">
@@ -61,8 +74,8 @@
   <div data-footer></div>
 </div>
 
-<script src="assets/js/content.js?v=20261225"></script>
-<script src="assets/js/core.js?v=20261225"></script>
+<script src="assets/js/content.js?v=20261229"></script>
+<script src="assets/js/core.js?v=20261229"></script>
 <script>
 (function () {
   document.querySelector("[data-role]").textContent = SITE.roleLong;
@@ -80,16 +93,98 @@
     SITE.about.story.slice(0, 3).map(function (t) { return '<p class="rise">' + NZ.esc(t) + "</p>"; }).join("") +
     '<p class="rise" style="margin-bottom:0"><a class="ilink" href="about.html">Read the rest</a></p>';
 
-  // the visitor's stored interest leads the featured work
+  // Selected work: a swipeable row of photo cards. The filter works as on
+  // the Projects page (matching projects lead, the rest dim, never hidden)
+  // and shares the visitor's stored interest with the resume and Projects.
   var view = NZ.getView();
-  var items = SITE.projects.filter(function (p) { return p.featured; });
-  if (view.interest === "research" || view.interest === "design") {
-    items.sort(function (a, b) {
-      return (NZ.lensOf(a) === view.interest ? 0 : 1) - (NZ.lensOf(b) === view.interest ? 0 : 1);
-    });
+  var track = document.querySelector("[data-cards]");
+  var rail = document.querySelector("[data-rail]");
+  var featured = SITE.projects.filter(function (p) { return p.featured; });
+
+  function matches(p) {
+    return view.interest === "all" || (p.lens || []).indexOf(view.interest) > -1;
   }
-  document.querySelector("[data-cards]").innerHTML =
-    items.map(function (p, i) { return NZ.projectCard(p, i); }).join("");
+  function typeLabel(p) { return NZ.catLabel(p).replace(/\n/g, " "); }
+  function card(p, eager) {
+    var ph = p.cardPhoto || {};
+    var href = "project.html?p=" + encodeURIComponent(p.slug);
+    return '<article class="pc-item' + (matches(p) ? "" : " off") + '">' +
+      '<a class="pc-link" href="' + href + '" aria-label="Open the ' + NZ.esc(p.title) + ' case study"></a>' +
+      '<div class="pc-top" aria-hidden="true"><p class="pc-name">' + NZ.esc(p.title) + '</p>' +
+        '<p class="pc-type" data-lens="' + NZ.lensOf(p) + '">' + NZ.esc(typeLabel(p)) + "</p></div>" +
+      '<div class="pc-card">' +
+        (ph.src ? '<img src="assets/img/' + ph.src + '" alt="" ' + (eager ? "" : 'loading="lazy" ') + 'decoding="async">' : "") +
+        '<span class="pc-shade"></span><h3 class="pc-label">' + NZ.esc(p.title) + "</h3></div>" +
+      '<div class="pc-below"><p class="pc-sum">' + NZ.esc(p.subtitle) + "</p>" +
+        '<p class="pc-go" aria-hidden="true">Open case study &#8594;</p>' +
+        (ph.credit ? '<p class="pc-cred">Photo by <a href="' + ph.url + '" target="_blank" rel="noopener">' + NZ.esc(ph.credit) + "</a> on Unsplash</p>" : "") +
+      "</div></article>";
+  }
+  function render() {
+    var items = featured.slice();
+    if (view.interest !== "all") {
+      items.sort(function (a, b) { return (matches(a) ? 0 : 1) - (matches(b) ? 0 : 1); });
+    }
+    track.innerHTML = items.map(function (p, i) { return card(p, i < 3); }).join("");
+    track.scrollLeft = 0;
+    edges();
+  }
+
+  // arrows step one card; the fades and arrows follow the scroll position
+  var prev = document.querySelector("[data-prev]");
+  var next = document.querySelector("[data-next]");
+  function step() {
+    var first = track.querySelector(".pc-item");
+    var gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+    return first ? first.getBoundingClientRect().width + gap : 300;
+  }
+  function edges() {
+    var max = track.scrollWidth - track.clientWidth;
+    var atStart = track.scrollLeft <= 4, atEnd = track.scrollLeft >= max - 4;
+    rail.classList.toggle("at-start", atStart);
+    rail.classList.toggle("at-end", atEnd);
+    prev.disabled = atStart; next.disabled = atEnd;
+  }
+  prev.addEventListener("click", function () { track.scrollBy({ left: -step(), behavior: "smooth" }); });
+  next.addEventListener("click", function () { track.scrollBy({ left: step(), behavior: "smooth" }); });
+  track.addEventListener("scroll", edges, { passive: true });
+  window.addEventListener("resize", edges);
+
+  // drag to swipe with a mouse, like a phone; a drag never opens a card
+  var drag = null;
+  track.addEventListener("pointerdown", function (e) {
+    if (e.pointerType !== "mouse" || e.button !== 0) return;
+    drag = { x: e.clientX, left: track.scrollLeft, moved: false };
+  });
+  window.addEventListener("pointermove", function (e) {
+    if (!drag) return;
+    var dx = e.clientX - drag.x;
+    if (Math.abs(dx) > 6) { drag.moved = true; track.style.scrollBehavior = "auto"; track.style.scrollSnapType = "none"; }
+    if (drag.moved) track.scrollLeft = drag.left - dx;
+  });
+  window.addEventListener("pointerup", function () {
+    if (!drag) return;
+    var moved = drag.moved; drag = null;
+    track.style.scrollBehavior = ""; track.style.scrollSnapType = "";
+    if (moved) track.addEventListener("click", function stop(ev) { ev.preventDefault(); ev.stopPropagation(); }, { capture: true, once: true });
+  });
+  track.addEventListener("dragstart", function (e) { e.preventDefault(); });
+
+  // filter
+  var opts = document.querySelectorAll("[data-filter] .pc-opt");
+  function pressed() {
+    opts.forEach(function (o) { o.setAttribute("aria-pressed", String(o.dataset.val === view.interest)); });
+  }
+  document.querySelector("[data-filter]").addEventListener("click", function (e) {
+    var o = e.target.closest(".pc-opt");
+    if (!o) return;
+    view.interest = o.dataset.val;
+    NZ.setView(view);
+    NZ.paint(view.interest);
+    pressed(); render();
+  });
+  if (["all", "research", "design"].indexOf(view.interest) < 0) view.interest = "all";
+  pressed(); render();
 
   NZ.boot({ current: "index.html" });
 })();

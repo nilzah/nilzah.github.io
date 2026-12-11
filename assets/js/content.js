@@ -58,6 +58,7 @@ const SITE = {
     /* ---------------- UX + RESEARCH ---------------- */
     {
       slug: "barstow",
+      cardPhoto: { src: "home/barstow.jpg", credit: "Cash Macanaya", url: "https://unsplash.com/photos/X9Cemmq4YjM" },
       title: "Barstow",
       /* the line on the Projects card */
       subtitle: "What operators do when an AI assistant is available and the work goes wrong",
@@ -128,6 +129,7 @@ const SITE = {
 
     {
       slug: "oasis-market",
+      cardPhoto: { src: "home/oasis.jpg", credit: "Signature June", url: "https://unsplash.com/photos/iMaawezKnbE" },
       title: "Oasis Market",
       /* the line on the Projects card */
       subtitle: "A usability evaluation of the full buyer journey on an early-stage hot tub marketplace.",
@@ -212,6 +214,7 @@ const SITE = {
 
     {
       slug: "tavendi",
+      cardPhoto: { src: "home/tavendi.jpg", credit: "Jonathan Borba", url: "https://unsplash.com/photos/Qvc9gB06U0w" },
       title: "Tavendi",
       /* the line on the Projects card */
       subtitle: "A mixed-method evaluation of online and in-person payments for a resale startup",
@@ -432,6 +435,7 @@ const SITE = {
     /* ---------------- UX + DESIGN ---------------- */
     {
       slug: "nux",
+      cardPhoto: { src: "home/nux.jpg", credit: "Joseph Pearson", url: "https://unsplash.com/photos/rva30A3HUWI" },
       title: "NUX",
       /* the line on the Projects card */
       subtitle: "A mobile streaming concept where content is grouped by theme instead of format",
@@ -590,6 +594,7 @@ const SITE = {
 
     {
       slug: "habitooth",
+      cardPhoto: { src: "home/habitooth.jpg", credit: "Amr Taha", url: "https://unsplash.com/photos/FMcKJXPQtY0" },
       title: "Habitooth",
       /* the line on the Projects card */
       subtitle: "A service concept that turns brushing into a game a ten-year-old wants to play",
@@ -851,6 +856,7 @@ const SITE = {
     /* ---------------- BRAND + RESEARCH / DESIGN ---------------- */
     {
       slug: "studio-09",
+      cardPhoto: { src: "home/studio-09.jpg", credit: "charlesdeluvio", url: "https://unsplash.com/photos/Lks7vei-eAg" },
       title: "Studio 09",
       subtitle: "Co-founding a design studio and building identity systems for clients who had never had one",
       discipline: "brand",

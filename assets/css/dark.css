@@ -590,21 +590,21 @@
 }
 /* the call to action beside the phone (top left, in the margin): handwritten, big, accent yellow */
 .dk-phone-wrap { position: relative; }
-.dk-phone-cta { position: absolute; right: calc(100% + 26 * var(--u)); top: calc(20 * var(--u)); width: max-content; white-space: nowrap; margin: 0;
-  font-family: "Gochi Hand", "Segoe Print", cursive; font-size: calc(56 * var(--u)); line-height: 1.04; color: #fbf190;
-  -webkit-text-stroke: .9px currentColor; text-shadow: 1px 1px 0 currentColor; text-align: right;
-  rotate: -6deg; transform-origin: right top; }
+.dk-phone-cta { position: absolute; left: calc(40 * var(--u)); bottom: calc(100% + 64 * var(--u)); width: max-content; white-space: nowrap; margin: 0;
+  font-family: "Gochi Hand", "Segoe Print", cursive; font-size: calc(60 * var(--u)); line-height: 1.04; color: #fbf190;
+  -webkit-text-stroke: .35px currentColor; text-align: left;
+  rotate: -6deg; transform-origin: left bottom; }
 .dk-cta-t { display: block; }
-.dk-cta-swash { display: block; width: 72%; margin: calc(4 * var(--u)) 0 0 auto; height: auto; }
-.dk-phone-arrow { position: absolute; right: calc(-118 * var(--u)); top: calc(100% - 4 * var(--u)); width: calc(112 * var(--u)); height: auto;
-  animation: dkNudge 2.2s ease-in-out infinite; }
-@keyframes dkNudge { 0%,100% { transform: translate(0,0); } 50% { transform: translate(6px,3px); } }
+.dk-cta-swash { display: block; width: 72%; margin: calc(4 * var(--u)) 0 0 0; height: auto; }
+.dk-phone-arrow { position: absolute; left: 66%; top: calc(100% - 6 * var(--u)); width: calc(96 * var(--u)); height: auto;
+  rotate: 62deg; animation: dkNudge 2.2s ease-in-out infinite; }
+@keyframes dkNudge { 0%,100% { transform: translate(0,0); } 50% { transform: translate(5px,4px); } }
 .dk-phone.is-scrolled ~ .dk-phone-cta { opacity: .55; transition: opacity .6s ease; }
-/* narrower screens: no side margin, so the note sits above the phone */
-@media (max-width: 1299px) {
+/* phones: the note sits in the flow above the phone */
+@media (max-width: 999px) {
   .dk-phone-wrap { display: flex; flex-direction: column; } .dk-phone-wrap .dk-phone-cta { order: -1; }
-  .dk-phone-cta { position: relative; right: auto; top: auto; width: auto; text-align: left; font-size: 30px; margin: 0 0 18px 6px; rotate: -3deg; transform-origin: left center; white-space: normal; }
-  .dk-cta-swash { width: 220px; margin-left: 0; }
+  .dk-phone-cta { position: relative; left: auto; bottom: auto; width: auto; white-space: normal; font-size: 30px; margin: 0 0 18px 6px; rotate: -3deg; }
+  .dk-cta-swash { width: 220px; }
   .dk-phone-arrow { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { .dk-phone-arrow { animation: none; } }
