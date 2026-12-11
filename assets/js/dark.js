@@ -69,6 +69,8 @@ NZ.dark = function (p, host) {
         '<h2 class="sh-h dk-h rise" id="' + hid + '">' + esc(s.heading) + "</h2>" +
         '<div class="sh-text dk-body rise">' + paras(s.body, s.note, id) + "</div>" +
       "</div>" +
+      (s.approaches ? approachesHtml(s.approaches) : "") +
+      (s.after ? '<div class="dk-col dk-' + side + ' dk-after"><div class="sh-text dk-body rise">' + paras(s.after) + "</div></div>" : "") +
       (s.figure && s.figure.beside
         ? '<div class="dk-col dk-' + other + ' dk-beside">' + mediaHtml(s.figure) +
             (s.figure.caption ? '<p class="dk-cap rise">' + esc(s.figure.caption) + "</p>" : "") + "</div>"
@@ -164,29 +166,46 @@ NZ.dark = function (p, host) {
     return '<div class="dg rise' + (d.compact ? " dg-compact" : "") + '"' + (d.journey ? "" : ' role="img"') + ' aria-label="' + esc(d.alt || "") + '">' + out + "</div>";
   }
 
-  /* persona: a profile beside the persona's needs, keyed to the features that answer them */
+
+  /* polaroid photos, taped at the top, that straighten and lift on hover */
+  function polaroids(list, credit, creditUrl) {
+    return '<div class="dg-pols dg-pols-' + list.length + '">' + list.map(function (ph, i) {
+      return '<figure class="dg-pol" style="--r:' + (ph.r != null ? ph.r : (i % 2 ? 5 : -4)) + 'deg"><span class="dg-tape" aria-hidden="true"></span>' +
+        '<img src="assets/img/' + esc(ph.src) + '" alt="' + esc(ph.alt || "") + '" loading="lazy"></figure>';
+    }).join("") + "</div>" +
+    (credit ? '<a class="dk-credit dg-credit" href="' + esc(creditUrl || "#") + '" target="_blank" rel="noopener">' + esc(credit) + "</a>" : "");
+  }
+  /* persona: a scrapbook board (black-and-white photos on paper, handwritten notes
+     around them), then the persona's needs keyed to the features that answer them */
   function personaHtml(pe) {
     var pr = pe.profile || {};
-    return '<div class="dg-persona">' +
-      '<div class="dg-prof">' +
-        '<p class="dg-pname">' + esc(pr.name) + "</p>" +
-        '<p class="dg-pfacts">' + (pr.facts || []).map(esc).join('<span aria-hidden="true"> · </span>') + "</p>" +
-        (pr.bio ? '<p class="dg-text">' + esc(pr.bio) + "</p>" : "") +
-        (pr.quote ? '<blockquote class="dg-quote">\u201c' + esc(pr.quote) + "\u201d</blockquote>" : "") +
-      "</div>" +
-      '<div class="dg-pmain">' +
+    var board = pr.board || {};
+    var bp = (board.photos || []).map(function (p) {
+      return '<figure class="pb-photo" style="left:' + p.x + "%;top:" + p.y + "%;width:" + p.w + "%;--r:" + (p.r || 0) + 'deg">' +
+        '<img src="assets/img/' + esc(p.src) + '" alt="' + esc(p.alt || "") + '" loading="lazy">' +
+        (p.credit ? '<a class="dk-credit" href="' + esc(p.creditUrl || "#") + '" target="_blank" rel="noopener">' + esc(p.credit) + "</a>" : "") + "</figure>";
+    }).join("");
+    var notes = (board.notes || []).map(function (n) {
+      return '<p class="pb-note' + (n.cls ? " " + n.cls : "") + '" style="left:' + n.x + "%;top:" + n.y + "%;" + (n.w ? "width:" + n.w + "%;" : "") + "--r:" + (n.r || 0) + 'deg">' + esc(n.t) + "</p>";
+    }).join("");
+    var edges = (board.edges || []).map(function (e) { return '<span class="pb-edge ' + e.cls + '">' + esc(e.t) + "</span>"; }).join("");
+    return '<div class="pb-paper" style="background-image:url(assets/img/' + esc(board.paper || "") + ')">' +
+      '<div class="pb">' + edges + bp + notes + "</div>" +
+      '<div class="dg-pmain pb-diagram">' +
         '<div class="dg-legend">' + (pe.featuresLabel ? '<span class="dg-legend-k">' + esc(pe.featuresLabel) + "</span>" : "") +
           pe.features.map(function (t) { return '<span class="dg-tag"' + kAttr([t.k]) + ">" + esc(t.label) + "</span>"; }).join("") + "</div>" +
-        '<div class="dg-pgroups">' + pe.groups.map(function (gr) {
+        '<div class="dg-pgroups pb-groups">' + pe.groups.map(function (gr) {
           return '<div class="dg-group"><p class="dg-colk">' + esc(gr.label) + "</p>" +
             gr.items.map(function (it) { return '<span class="dg-item' + (it.k ? "" : " is-plain") + '"' + kAttr(it.k) + ">" + esc(it.label) + "</span>"; }).join("") + "</div>";
         }).join("") + "</div>" +
+        (pe.caption ? '<p class="pb-cap">' + esc(pe.caption) + "</p>" : "") +
       "</div></div>";
   }
 
   /* journey: tabs for each person, five steps, a cognitive-load line, and the chosen step's detail */
   function journeyHtml(j) {
     var LV = { Low: 78, Moderate: 48, High: 18 };
+    var LC = { Low: "#7fd1a0", Moderate: "#f2c46d", High: "#ef7f6b" };
     return '<div class="dg-journey" data-journey>' +
       '<div class="dg-jtabs" role="tablist">' + j.people.map(function (pp, i) {
         return '<button type="button" role="tab" class="dg-jtab' + (i ? "" : " is-on") + '" aria-selected="' + (i ? "false" : "true") + '" data-jtab="' + i + '">' + esc(pp.label) + "</button>";
@@ -197,31 +216,60 @@ NZ.dark = function (p, host) {
         var path = "M" + xs[0] + "," + ys[0];
         for (var k = 1; k < n; k++) { var mx = (xs[k - 1] + xs[k]) / 2; path += " C" + mx + "," + ys[k - 1] + " " + mx + "," + ys[k] + " " + xs[k] + "," + ys[k]; }
         return '<div class="dg-jpanel' + (i ? "" : " is-on") + '" data-jpanel="' + i + '"' + (i ? " hidden" : "") + ">" +
-          (pp.intro ? '<p class="dg-jintro">' + esc(pp.intro) + "</p>" : "") +
+          ((pp.intro || pp.photo) ? '<div class="dg-jhead">' + (pp.photo ? '<div class="dg-jphoto">' + polaroids([pp.photo], pp.photo.credit, pp.photo.creditUrl) + "</div>" : "") +
+            (pp.intro ? '<p class="dg-jintro">' + esc(pp.intro) + "</p>" : "") + "</div>" : "") +
           '<div class="dg-jsteps" style="--n:' + n + '">' + pp.steps.map(function (s, k) {
-            return '<button type="button" class="dg-jstep' + (k ? "" : " is-on") + '" data-jstep="' + k + '">' +
+            return '<button type="button" class="dg-jstep' + (k ? "" : " is-on") + '" data-jstep="' + k + '" style="--c:' + (LC[s.load] || "#fff") + '">' +
               '<span class="dg-jphase">' + esc(s.phase || "") + "</span>" +
               '<span class="dg-jn">Step ' + (k + 1) + "</span>" +
               '<span class="dg-jtitle">' + esc(s.title) + "</span></button>";
           }).join("") + "</div>" +
           '<div class="dg-jchart"><span class="dg-jk">Cognitive load</span>' +
-            '<svg viewBox="0 0 1000 96" preserveAspectRatio="none" aria-hidden="true">' +
-              '<line x1="0" x2="1000" y1="18" y2="18" class="dg-jgrid"/><line x1="0" x2="1000" y1="48" y2="48" class="dg-jgrid"/><line x1="0" x2="1000" y1="78" y2="78" class="dg-jgrid"/>' +
-              '<path d="' + path + '" class="dg-jline" vector-effect="non-scaling-stroke"/></svg>' +
             pp.steps.map(function (s, k) {
-              return '<span class="dg-jdot' + (k ? "" : " is-on") + '" data-jdot="' + k + '" style="left:' + (xs[k] / 10) + "%;top:" + (ys[k] / 96 * 100) + '%"><span>' + esc(s.load) + "</span></span>";
+              return '<span class="dg-jband' + (k ? "" : " is-on") + '" data-jband="' + k + '" style="left:' + (k * 100 / n) + "%;width:" + (100 / n) + "%;--c:" + (LC[s.load] || "#fff") + '"></span>';
+            }).join("") +
+            '<svg viewBox="0 0 1000 96" preserveAspectRatio="none" aria-hidden="true">' +
+              '<defs><linearGradient id="dg-jg-' + i + '" x1="0" x2="1000" y1="0" y2="0" gradientUnits="userSpaceOnUse">' +
+                pp.steps.map(function (s, k) { return '<stop offset="' + ((k + 0.5) / n).toFixed(3) + '" stop-color="' + (LC[s.load] || "#fff") + '"/>'; }).join("") +
+              "</linearGradient></defs>" +
+              '<line x1="0" x2="1000" y1="18" y2="18" class="dg-jgrid"/><line x1="0" x2="1000" y1="48" y2="48" class="dg-jgrid"/><line x1="0" x2="1000" y1="78" y2="78" class="dg-jgrid"/>' +
+              '<path d="' + path + '" class="dg-jline" stroke="url(#dg-jg-' + i + ')" vector-effect="non-scaling-stroke"/></svg>' +
+            pp.steps.map(function (s, k) {
+              return '<span class="dg-jdot' + (k ? "" : " is-on") + '" data-jdot="' + k + '" style="left:' + (xs[k] / 10) + "%;top:" + (ys[k] / 96 * 100) + "%;--c:" + (LC[s.load] || "#fff") + '"><span>' + esc(s.load) + "</span></span>";
             }).join("") +
           "</div>" +
-          pp.steps.map(function (s, k) {
-            return '<div class="dg-jdetail' + (k ? "" : " is-on") + '" data-jdetail="' + k + '"' + (k ? " hidden" : "") + ">" +
+          '<div class="dg-jdetails">' + pp.steps.map(function (s, k) {
+            return '<div class="dg-jdetail' + (k ? "" : " is-on") + '" data-jdetail="' + k + '" style="--c:' + (LC[s.load] || "#fff") + '"' + (k ? ' aria-hidden="true"' : "") + ">" +
               '<div><p class="dg-colk">What happens</p><p class="dg-text">' + esc(s.action) + "</p></div>" +
               '<div><p class="dg-colk">Load and emotions</p><p class="dg-text"><strong>' + esc(s.load) + " load.</strong> " + esc(s.loadText || "") + "</p>" +
                 '<p class="dg-text"><strong>Feels:</strong> ' + esc(s.emotions) + "</p></div>" +
               '<div><p class="dg-colk">Opportunities</p><ul class="dg-opps">' + (s.opps || []).map(function (o) { return "<li>" + esc(o) + "</li>"; }).join("") + "</ul></div>" +
             "</div>";
-          }).join("") +
+          }).join("") + "</div>" +
         "</div>";
       }).join("") + "</div>";
+  }
+
+  /* three approaches as cards: an icon, a number, who it is for, its features,
+     and an optional handwritten pick; a dashed bracket ties them to shared products */
+  var AP_ICONS = {
+    family: '<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="22" cy="20" r="7"/><circle cx="44" cy="26" r="5"/><path d="M10 50c0-8 5-14 12-14s12 6 12 14M36 50c0-6 3-11 8-11s8 5 8 11"/><path d="M50 8l2 4 4 .6-3 3 .8 4-3.8-2-3.8 2 .8-4-3-3 4-.6z"/></svg>',
+    habit: '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M50 30a18 18 0 1 1-6-13"/><path d="M45 8l-1 10 10-1"/><path d="M24 32l6 6 12-13"/></svg>',
+    box: '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M10 22l22-10 22 10v22L32 54 10 44z"/><path d="M10 22l22 10 22-10M32 32v22"/><path d="M21 17l22 10"/></svg>'
+  };
+  function approachesHtml(a) {
+    return '<div class="dk-col dk-wide ap rise">' +
+      '<div class="ap-cards">' + a.items.map(function (it, i) {
+        return '<article class="ap-card' + (it.pick ? " is-pick" : "") + '">' +
+          (it.pick ? '<span class="ap-pick">' + esc(it.pick) + "</span>" : "") +
+          '<div class="ap-top"><span class="ap-icon">' + (AP_ICONS[it.icon] || "") + '</span><span class="ap-n">0' + (i + 1) + "</span></div>" +
+          '<h3 class="ap-title">' + esc(it.title) + "</h3>" +
+          '<p class="ap-for">' + esc(it.for) + "</p>" +
+          '<ul class="ap-feats">' + it.features.map(function (f) { return "<li>" + esc(f) + "</li>"; }).join("") + "</ul>" +
+        "</article>";
+      }).join("") + "</div>" +
+      (a.shared ? '<div class="ap-shared"><span class="ap-bracket" aria-hidden="true"></span><p>' + esc(a.shared) + "</p></div>" : "") +
+    "</div>";
   }
   function mediaHtml(f) {
     if (f.diagram) return diagramHtml(f.diagram);
@@ -477,10 +525,10 @@ NZ.dark = function (p, host) {
     });
     jr.querySelectorAll("[data-jpanel]").forEach(function (panel) {
       function pick(k) {
-        ["jstep", "jdot", "jdetail"].forEach(function (a) {
+        ["jstep", "jdot", "jband", "jdetail"].forEach(function (a) {
           panel.querySelectorAll("[data-" + a + "]").forEach(function (x) {
             var on = x.getAttribute("data-" + a) === k; x.classList.toggle("is-on", on);
-            if (a === "jdetail") x.hidden = !on;
+            if (a === "jdetail") x.setAttribute("aria-hidden", on ? "false" : "true");
           });
         });
       }

@@ -629,10 +629,26 @@ const SITE = {
               alt: "Joe's persona: his objectives, motivations, behaviours, pain points and needs, linked to the Habitooth features that answer them",
               persona: {
                 profile: {
-                  name: "Joe", facts: ["Age 10", "Montreal, QC", "Student"],
-                  bio: "A lazy, introverted kid who would rather play video games or watch cartoons. He follows routines because he has to, not because he wants to, and secretly enjoys anything that feels fun or cool.",
-                  quote: "Brushing my teeth is just another thing I have to do, like homework. I don't really think about it. I just want to finish fast."
+                  board: {
+                    paper: "habitooth-paper.jpg",
+                    edges: [
+                      { cls: "t1", t: "PERSONA 01" } ],
+                    photos: [
+                      { src: "habitooth-joe-close.jpg", x: 9, y: 15, w: 25.5, r: -2, alt: "Joe, close up, smiling", credit: "Photo by Jimmy Chang on Unsplash", creditUrl: "https://unsplash.com/photos/Crwm9q2lHus" },
+                      { src: "habitooth-joe-peace.jpg", x: 41, y: 7, w: 28, r: 3, alt: "Joe making a peace sign", credit: "Photo by Jimmy Chang on Unsplash", creditUrl: "https://unsplash.com/photos/Crwm9q2lHus" },
+                      { src: "habitooth-joe-laugh.jpg", x: 37, y: 37, w: 31, r: -3, alt: "Joe laughing with his head tilted back", credit: "Photo by Jimmy Chang on Unsplash", creditUrl: "https://unsplash.com/photos/XAF3038PN44" }
+                    ],
+                    notes: [
+                      { t: "Joe", cls: "pb-name", x: 4, y: 6, r: -8 },
+                      { t: "age 10", x: 79, y: 12, r: 8 },
+                      { t: "Montreal, QC", x: 78, y: 34, r: -5 },
+                      { t: "student", x: 76, y: 56, r: 4 },
+                      { t: "zones out and brushes on autopilot", x: 5, y: 64, w: 24, r: -3 },
+                      { t: "\u201cBrushing my teeth is just another thing I have to do\u2014like homework. I don\u2019t really think about it. I just want to finish fast.\u201d", cls: "pb-quote", x: 7, y: 81, w: 86, r: -1.5 }
+                    ]
+                  }
                 },
+                caption: "Joe's persona. Hover a Habitooth feature to see which of his needs it answers, or hover a need to find its feature.",
                 featuresLabel: "Habitooth answers with",
                 features: [
                   { k: "buddy", label: "Virtual companion" },
@@ -669,15 +685,14 @@ const SITE = {
                     { label: "Toothpaste that tastes like cola or candy", k: ["products"] } ] }
                 ]
               }
-            },
-            caption: "Joe's persona. Hover a Habitooth feature to see which of his needs it answers, or hover a need to find its feature."
+            }
           }
         },
         {
-          n: "03", title: "Design thinking workshop", side: "l",
+          n: "03", title: "Design thinking workshop", side: "r",
           body: "We ran a workshop with eight participants: the two of us and three people each of us recruited. The first ideation round used the Value Proposition Canvas to map Joe's jobs, pains and gains against what a product could offer. The second used the Alter Ego method, asking how Steve Jobs or Snoop Dogg would solve the problem, to push the group past the obvious answers. A Power of Ten round was planned but dropped for time.",
           note: { term: "Alter Ego method", text: "participants take on the mindset of a well-known person and generate ideas as that person would. It loosens up a group that keeps returning to safe answers." },
-          figure: { beside: true, src: "habitooth-workshop-room.jpg", alt: "Participants around the table during the design thinking workshop, faces hidden", caption: "The workshop. Faces are hidden to protect the participants." }
+          figure: { src: "habitooth-workshop-room.jpg", alt: "Participants around the table during the design thinking workshop, faces hidden", caption: "The workshop. Faces are hidden to protect the participants." }
         },
         {
           n: "04", title: "Convergent thinking", side: "r",
@@ -736,7 +751,19 @@ const SITE = {
 
       results: {
         heading: "The Concept",
-        body: "Habitooth is a service built for a long-term relationship rather than a one-time purchase, promoting awareness, education and prevention. The app, potentially paired with physical products, tailors its recommendations to a short questionnaire and offers three approaches:\n\n**1. Kids and Family.** Brushing becomes a game, with group tracking, leaderboards, a virtual companion that guides the routine, goals set by parents and rewards such as a custom 3D model of the child's teeth.\n\n**2. Lifestyle and Habit Change.** For people who struggle with consistency or with habits such as smoking.\n\n**3. Subscription Plan.** Customizable product packages, automatic toothbrush replacement and other incentives.\n\nFor Joe, the Kids and Family approach does the work. He forms a guild with his friends, keeps a streak, and has a companion character, not an AI chatbot, with him while he brushes. His parents set the milestones instead of the reminders. Schools could use the same service to reach more children."
+        body: "Habitooth is a service built for a long-term relationship rather than a one-time purchase, promoting awareness, education and prevention. The app, potentially paired with physical products, tailors its recommendations to a short questionnaire and offers three approaches.",
+        approaches: {
+          items: [
+            { icon: "family", title: "Kids and Family", pick: "Joe's pick", for: "Turns dental care into a game the whole family plays.",
+              features: ["Group tracking", "Leaderboards", "Guilds with friends", "Virtual companion", "Goals set by parents", "Rewards"] },
+            { icon: "habit", title: "Lifestyle and Habit Change", for: "For people who struggle with consistency or bad habits, such as smokers.",
+              features: ["Behaviour shifts", "Consistency", "Breaking bad habits"] },
+            { icon: "box", title: "Subscription Plan", for: "Dental care that arrives on its own, tailored to the person.",
+              features: ["Custom product packages", "Automatic toothbrush replacement", "Other incentives"] }
+          ],
+          shared: "Each approach can add optional products that make dental care more engaging, and some features carry across approaches."
+        },
+        after: "For Joe, the Kids and Family approach does the work. He forms a guild with his friends, keeps a streak, and has a companion character, not an AI chatbot, with him while he brushes. His parents set the milestones instead of the reminders, and he can earn rewards such as a custom 3D model of his teeth. Schools could use the same service to reach more children."
       },
 
       setsUp: {
