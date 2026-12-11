@@ -611,7 +611,7 @@ const SITE = {
       },
 
       study: {
-        heading: "The Process",
+        heading: "The Process", side: "l",
         body: "The project moved from research to ideation to concept in five steps, each one narrowing what the last one opened up."
       },
 

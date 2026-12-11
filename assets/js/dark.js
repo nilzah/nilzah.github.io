@@ -381,7 +381,7 @@ NZ.dark = function (p, host) {
     section(p.summary, "r", { key: "summary" }) +
     section(p.problem, "l", { key: "problem", rule: true }) +
     photo +
-    section(p.study, "r", { key: "study" }) +
+    section(p.study, p.study && p.study.side || "r", { key: "study" }) +
     (p.steps || []).map(step).join("") +
     section(p.design, "l", { key: "design" }) +
     section(p.results, "l", { key: "results" }) +
