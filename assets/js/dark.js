@@ -58,13 +58,16 @@ NZ.dark = function (p, host) {
   }
 
   /* one section: heading and text in `side`, its note (if any) in the other column */
+  /* optional spacing override from Figma: mt = margin-top in design units */
+  function mt(v) { return typeof v === "number" ? ' style="--mt:' + v + '"' : ""; }
+
   function section(s, side, opts) {
     if (!s) return "";
     opts = opts || {};
     var id = s.note ? "dk-note-" + (++noteCount) : "";
     var other = side === "l" ? "r" : "l";
     var hid = "dk-h-" + (opts.key || side + noteCount);
-    return '<section class="dk-row dk-' + (opts.key || "sec") + '" aria-labelledby="' + hid + '">' +
+    return '<section class="dk-row dk-' + (opts.key || "sec") + '"' + mt(s.mt) + ' aria-labelledby="' + hid + '">' +
       '<div class="dk-col dk-' + side + '">' +
         '<h2 class="sh-h dk-h rise" id="' + hid + '">' + esc(s.heading) + "</h2>" +
         '<div class="sh-text dk-body rise">' + paras(s.body, s.note, id) + "</div>" +
@@ -288,8 +291,41 @@ NZ.dark = function (p, host) {
       : '<img src="assets/img/' + esc(f.src) + '" alt="' + esc(f.alt || "") + '" loading="lazy">') + "</div>";
   }
 
+  /* the NUX landing hero, live: cards on a turning ring. Pointing at the ring stops it,
+     and the card under the pointer lifts. Geometry is in the 1410 x 770 hero's units. */
+  function arcHtml(arc) {
+    var cards = arc.cards.map(function (src, i) {
+      return '<span class="dk-arc-card" style="--a:' + (i * 360 / arc.cards.length) + 'deg"><img src="assets/img/' + esc(src) + '" alt="" draggable="false"></span>';
+    }).join("");
+    return '<div class="dk-arc" role="img" aria-label="' + esc(arc.alt || "") + '">' +
+        '<img class="dk-arc-bg" src="assets/img/' + esc(arc.bg) + '" alt="" draggable="false">' +
+        '<div class="dk-arc-cards"><div class="dk-arc-ring">' + cards + "</div></div>" +
+        (arc.rail ? '<img class="dk-arc-rail" src="assets/img/' + esc(arc.rail) + '" alt="" draggable="false">' : "") +
+      "</div>";
+  }
+
   function figure(f) {
     if (!f) return "";
+    if (f.phone) {
+      var ph = f.phone;
+      var screens = (ph.screens || []).map(function (sc) {
+        return '<img src="assets/img/' + esc(sc.src) + '" alt="' + esc(sc.alt || "") + '" loading="lazy" draggable="false">';
+      }).join("");
+      return '<figure class="dk-row dk-fig"><div class="dk-col dk-wide dk-phone-wrap">' +
+          '<div class="dk-phone rise">' +
+            '<div class="dk-phone-screen" tabindex="0" aria-label="' + esc(f.alt || "Scrollable prototype") + '">' +
+              (ph.arc ? arcHtml(ph.arc) : ph.video ? '<video src="assets/img/' + esc(ph.video) + '"' + (ph.poster ? ' poster="assets/img/' + esc(ph.poster) + '"' : "") +
+                ' autoplay muted loop playsinline preload="metadata"></video>' : "") +
+              screens +
+            "</div>" +
+            '<i class="dk-phone-b b1"></i><i class="dk-phone-b b2"></i><i class="dk-phone-b b3"></i><i class="dk-phone-b b4"></i>' +
+          "</div>" +
+          (ph.cta ? '<p class="dk-phone-cta rise"><span class="dk-cta-t">' + String(ph.cta).split("\n").map(esc).join("<br>") + '</span>' +
+            '<svg class="dk-cta-swash" viewBox="0 0 300 30" aria-hidden="true"><path d="M4 20 C 60 8, 150 6, 236 12 S 290 22, 252 24 C 220 26, 170 24, 150 22" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>' +
+            '<svg class="dk-phone-arrow" viewBox="0 0 120 90" aria-hidden="true"><path d="M8 6 C 14 44, 46 74, 104 70" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><path d="M88 56 L106 70 L88 84" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>' + "</p>" : "") +
+          (f.caption ? '<figcaption class="dk-cap rise">' + esc(f.caption) + "</figcaption>" : "") +
+        "</div></figure>";
+    }
     if (f.duo) {
       return '<figure class="dk-row dk-fig"><div class="dk-col dk-wide">' +
           '<div class="dk-duo rise">' + f.duo.map(mediaHtml).join("") + "</div>" +
@@ -313,7 +349,7 @@ NZ.dark = function (p, host) {
         ' autoplay muted loop playsinline preload="metadata" aria-label="' + esc(f.alt || "") + '"></video>'
       : '<img src="assets/img/' + esc(f.src) + '" alt="' + esc(f.alt || "") + '" loading="lazy"' +
         ' onerror="this.closest(\'.dk-fig\').remove()">';
-    return '<figure class="dk-row dk-fig"><div class="dk-col ' + col + '">' +
+    return '<figure class="dk-row dk-fig"' + mt(f.mt) + '><div class="dk-col ' + col + '">' +
         '<div class="dk-figframe rise">' + media + "</div>" +
         (f.caption ? '<figcaption class="dk-cap rise">' + esc(f.caption) + "</figcaption>" : "") +
       "</div></figure>";
@@ -331,7 +367,7 @@ NZ.dark = function (p, host) {
       ? '<div class="dk-col dk-' + other + ' dk-beside">' + mediaHtml(f) +
           (f.caption ? '<p class="dk-cap rise">' + esc(f.caption) + "</p>" : "") + "</div>"
       : "";
-    return '<section class="dk-row dk-step" aria-labelledby="dk-s-' + i + '">' +
+    return '<section class="dk-row dk-step"' + mt(st.mt) + ' aria-labelledby="dk-s-' + i + '">' +
         '<div class="dk-col dk-' + side + '">' +
           '<p class="dk-step-n rise">' + esc(st.n) + "</p>" +
           '<h3 class="dk-step-h rise" id="dk-s-' + i + '">' + esc(st.title) + "</h3>" +
@@ -458,6 +494,21 @@ NZ.dark = function (p, host) {
     box.classList.add("is-open");
     box.querySelector(".dk-box-close").focus();
   }
+
+  /* the live arc: a tap stops or restarts it on touch screens */
+  host.querySelectorAll(".dk-arc").forEach(function (arc) {
+    arc.addEventListener("click", function () { arc.classList.toggle("is-held"); });
+    function fit() { arc.style.setProperty("--k", (arc.clientWidth / 1410) + "px"); }
+    fit();
+    if (window.ResizeObserver) new ResizeObserver(fit).observe(arc); else window.addEventListener("resize", fit);
+  });
+
+  /* the phone mockup: the hint fades once someone has scrolled inside it */
+  host.querySelectorAll(".dk-phone-screen").forEach(function (sc) {
+    sc.addEventListener("scroll", function () {
+      if (sc.scrollTop > 40) sc.parentNode.classList.add("is-scrolled");
+    }, { passive: true });
+  });
 
   /* carousels: tabs, arrows, a click on the image, arrow keys and swipes */
   host.querySelectorAll("[data-car]").forEach(function (car) {

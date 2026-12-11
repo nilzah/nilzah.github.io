@@ -528,7 +528,7 @@
 .pb-edge small { font-weight: 400; }
 .pb-edge.t1 { left: 4%; top: calc(26 * var(--u)); } .pb-edge.t2 { left: 36%; top: calc(26 * var(--u)); }
 .pb-edge.v1 { right: calc(18 * var(--u)); top: 46%; transform: rotate(90deg); transform-origin: right top; }
-.pb-diagram { padding: calc(10 * var(--u)) calc(46 * var(--u)) calc(40 * var(--u)); }
+.pb-diagram { padding: calc(10 * var(--u)) calc(60 * var(--u)) calc(54 * var(--u)); }
 .pb-diagram .dg-legend { margin-bottom: calc(30 * var(--u)); }
 .pb-paper .dg-legend-k, .pb-paper .dg-colk { color: #264a85; }
 .pb-paper .dg-tag, .pb-paper .dg-item { border-color: rgba(20,20,20,.5); color: #141414; }
@@ -560,6 +560,68 @@
   font-family: "Gochi Hand", "Segoe Print", cursive; font-size: calc(24 * var(--u)); transform: rotate(6deg); border-radius: calc(4 * var(--u)); box-shadow: 0 calc(4 * var(--u)) calc(12 * var(--u)) rgba(0,0,0,.4); }
 .ap-shared { margin-top: calc(18 * var(--u)); text-align: center; }
 .ap-bracket { display: block; height: calc(18 * var(--u)); margin: 0 calc(60 * var(--u)); border: 1px dashed rgba(255,255,255,.45); border-top: none; border-radius: 0 0 calc(10 * var(--u)) calc(10 * var(--u)); }
-.ap-shared p { margin: calc(12 * var(--u)) auto 0; max-width: 60ch; font-weight: 300; color: rgba(255,255,255,.75); }
+.ap-shared p { margin: calc(12 * var(--u)) auto 0; max-width: calc(948 * var(--u)); font-weight: 300; color: rgba(255,255,255,.75); }
 .dk-col.dk-after { grid-row: 3; margin-top: calc(48 * var(--u)); }
 @media (max-width: 999px) { .ap-cards { grid-template-columns: 1fr; gap: 26px; } .ap-n { font-size: 40px; } .ap-title { font-size: 19px; } .ap-pick { font-size: 18px; right: 6px; } .ap-bracket { display: none; } }
+
+/* spacing copied from the Figma page (mt in content.js), desktop only */
+@media (min-width: 1000px) { .dk-row[style*="--mt"] { margin-top: calc(var(--mt) * var(--u)); } }
+
+/* ---------- phone mockup (landscape), drawn in the same line style as the grids ---------- */
+.dk-phone { position: relative; width: 100%; aspect-ratio: 1327 / 625;
+  border: 2px solid #fff; border-radius: calc(78 * var(--u)); padding: calc(28 * var(--u)) calc(64 * var(--u)) calc(28 * var(--u)) calc(30 * var(--u)); }
+.dk-phone-screen { position: relative; height: 100%; overflow-y: auto; overflow-x: hidden; background: #000;
+  border-radius: calc(48 * var(--u)); outline: 1.5px solid #fff; outline-offset: calc(8 * var(--u));
+  scrollbar-width: thin; scrollbar-color: rgba(255,255,255,.35) transparent; overscroll-behavior: contain; }
+.dk-phone-screen::-webkit-scrollbar { width: 6px; }
+.dk-phone-screen::-webkit-scrollbar-thumb { background: rgba(255,255,255,.35); border-radius: 3px; }
+.dk-phone-screen > video, .dk-phone-screen > img { display: block; width: 100%; height: auto; }
+.dk-phone-screen > img { margin-top: -1px; }
+/* side buttons and camera, like the grid drawings */
+.dk-phone-b { position: absolute; background: #fff; border-radius: 3px; }
+.dk-phone-b.b1 { top: -7px; right: 27%; width: 7%; height: 5px; }
+.dk-phone-b.b2 { top: -7px; right: 18%; width: 7%; height: 5px; }
+.dk-phone-b.b3 { right: calc(26 * var(--u)); top: 42%; width: 6px; height: 12%; }
+.dk-phone-b.b4 { right: calc(24 * var(--u)); top: 58%; width: 10px; height: 10px; border-radius: 50%; }
+@media (max-width: 999px) {
+  .dk-phone { border-radius: 26px; padding: 10px 22px 10px 12px; }
+  .dk-phone-screen { border-radius: 16px; outline-offset: 3px; }
+  .dk-phone-b.b3, .dk-phone-b.b4 { right: 7px; }
+}
+/* the call to action beside the phone (top left, in the margin): handwritten, big, accent yellow */
+.dk-phone-wrap { position: relative; }
+.dk-phone-cta { position: absolute; right: calc(100% + 26 * var(--u)); top: calc(20 * var(--u)); width: max-content; white-space: nowrap; margin: 0;
+  font-family: "Gochi Hand", "Segoe Print", cursive; font-size: calc(56 * var(--u)); line-height: 1.04; color: #fbf190;
+  -webkit-text-stroke: .9px currentColor; text-shadow: 1px 1px 0 currentColor; text-align: right;
+  rotate: -6deg; transform-origin: right top; }
+.dk-cta-t { display: block; }
+.dk-cta-swash { display: block; width: 72%; margin: calc(4 * var(--u)) 0 0 auto; height: auto; }
+.dk-phone-arrow { position: absolute; right: calc(-118 * var(--u)); top: calc(100% - 4 * var(--u)); width: calc(112 * var(--u)); height: auto;
+  animation: dkNudge 2.2s ease-in-out infinite; }
+@keyframes dkNudge { 0%,100% { transform: translate(0,0); } 50% { transform: translate(6px,3px); } }
+.dk-phone.is-scrolled ~ .dk-phone-cta { opacity: .55; transition: opacity .6s ease; }
+/* narrower screens: no side margin, so the note sits above the phone */
+@media (max-width: 1299px) {
+  .dk-phone-wrap { display: flex; flex-direction: column; } .dk-phone-wrap .dk-phone-cta { order: -1; }
+  .dk-phone-cta { position: relative; right: auto; top: auto; width: auto; text-align: left; font-size: 30px; margin: 0 0 18px 6px; rotate: -3deg; transform-origin: left center; white-space: normal; }
+  .dk-cta-swash { width: 220px; margin-left: 0; }
+  .dk-phone-arrow { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .dk-phone-arrow { animation: none; } }
+
+/* ---------- live arc inside the phone ---------- */
+.dk-arc { --k: 1px; position: relative; aspect-ratio: 1410 / 770; overflow: hidden; background: #03070a; }
+.dk-arc-bg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.dk-arc-cards { position: absolute; inset: 0; -webkit-mask-image: linear-gradient(#000 85.7%, transparent); mask-image: linear-gradient(#000 85.7%, transparent); }
+.dk-arc-ring { position: absolute; left: calc(704 * var(--k)); top: calc(835 * var(--k)); width: 0; height: 0;
+  animation: dkOrbit 50s linear infinite; }
+.dk-arc-card { position: absolute; left: calc(-85 * var(--k)); top: calc(-85 * var(--k)); width: calc(170 * var(--k)); height: calc(170 * var(--k));
+  transform: rotate(var(--a)) translateY(calc(-583 * var(--k))); }
+.dk-arc-card img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: calc(24 * var(--k));
+  transition: transform .45s var(--ease), box-shadow .45s var(--ease); cursor: pointer; }
+.dk-arc-rail { position: absolute; left: calc(39 * var(--k)); top: calc(128 * var(--k)); width: calc(90 * var(--k)); height: auto; display: block; pointer-events: none; }
+.dk-arc:hover .dk-arc-ring, .dk-arc.is-held .dk-arc-ring { animation-play-state: paused; }
+.dk-arc-card:hover img { transform: scale(1.18); box-shadow: 0 0 0 calc(3 * var(--k)) var(--blue), 0 calc(14 * var(--k)) calc(40 * var(--k)) rgba(0,0,0,.6); }
+.dk-arc-card:hover { z-index: 2; }
+@keyframes dkOrbit { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .dk-arc-ring { animation-duration: 200s; } }

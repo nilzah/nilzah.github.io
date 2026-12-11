@@ -464,9 +464,27 @@ const SITE = {
         heading: "Summary",
         body: "NUX is a concept for a mobile streaming platform that groups movies, series, games and learning content into thematic worlds, so that someone who finishes an indie game can move on to a documentary or a series set in the same kind of world. I took it from the information architecture through to a high-fidelity prototype, and tested the structure at each stage with card sorting, tree testing and a first-click test.",
         figure: {
-          video: "nux-arc.mp4", poster: "nux-arc-poster.jpg", side: "wide",
-          alt: "The NUX landing page, with poster cards drifting along an arc around the headline",
-          caption: "The landing page of the prototype. Titles from different formats drift along one arc, which is the idea of the platform in a single moving image."
+          side: "wide",
+          alt: "The NUX prototype inside a phone held sideways. Scroll inside the screen to go from the landing page through every screen.",
+          phone: {
+            arc: {
+              bg: "nux-arc-bg.jpg", rail: "nux-arc-rail.png",
+              alt: "The NUX landing page: poster cards for films, series, games and talks orbit along an arc around the headline",
+              cards: ["nux-arc-card-01.jpg", "nux-arc-card-02.jpg", "nux-arc-card-03.jpg", "nux-arc-card-04.jpg", "nux-arc-card-05.jpg", "nux-arc-card-06.jpg", "nux-arc-card-07.jpg", "nux-arc-card-08.jpg", "nux-arc-card-09.jpg", "nux-arc-card-10.jpg", "nux-arc-card-11.jpg", "nux-arc-card-12.jpg"]
+            },
+            cta: "Scroll inside\nthe phone to\nexplore it all!",
+            screens: [
+              { src: "nux-proto-01-landing.jpg", alt: "The rest of the general landing page" },
+              { src: "nux-proto-02-sign-in.jpg", alt: "Sign in" },
+              { src: "nux-proto-03-sign-up.jpg", alt: "Sign up" },
+              { src: "nux-proto-04-get-to-know-you.jpg", alt: "Onboarding: getting to know you" },
+              { src: "nux-proto-05-plans.jpg", alt: "Plans and testimonials" },
+              { src: "nux-proto-06-home.jpg", alt: "Personal Home" },
+              { src: "nux-proto-07-home-2.jpg", alt: "Personal Home, continued" },
+              { src: "nux-proto-08-catalogue.jpg", alt: "A catalogue page" },
+              { src: "nux-proto-09-player.jpg", alt: "The streaming page" }
+            ]
+          }
         }
       },
 
@@ -611,13 +629,13 @@ const SITE = {
       },
 
       study: {
-        heading: "The Process", side: "l",
+        heading: "The Process", side: "l", mt: 110,
         body: "The project moved from research to ideation to concept in five steps, each one narrowing what the last one opened up."
       },
 
       steps: [
         {
-          n: "01", title: "User interviews", side: "l",
+          n: "01", title: "User interviews", side: "l", mt: 83,
           body: "My teammate and I wrote the interview guide together, thirteen questions about routines, motivation, products, dentist visits and the gap between the routine people have and the one they would like. We interviewed two participants who fit the target audience, and added the interview videos provided in the course.\n\nWe recorded and analysed the answers to find the moments where intention and habit come apart: when people are tired, rushed or bored, and how they decide they are done.",
           note: { term: "interview guide", text: "questions included “How do you know when you are done?”, “What is preventing you from achieving your ideal routine?” and “If you're lazy or busy, describe your dental routine.”" }
         },
@@ -634,17 +652,17 @@ const SITE = {
                     edges: [
                       { cls: "t1", t: "PERSONA 01" } ],
                     photos: [
-                      { src: "habitooth-joe-close.jpg", x: 9, y: 15, w: 25.5, r: -2, alt: "Joe, close up, smiling", credit: "Photo by Jimmy Chang on Unsplash", creditUrl: "https://unsplash.com/photos/Crwm9q2lHus" },
+                      { src: "habitooth-joe-close.jpg", x: 9, y: 15, w: 26, r: -2, alt: "Joe, close up, smiling", credit: "Photo by Jimmy Chang on Unsplash", creditUrl: "https://unsplash.com/photos/Crwm9q2lHus" },
                       { src: "habitooth-joe-peace.jpg", x: 41, y: 7, w: 28, r: 3, alt: "Joe making a peace sign", credit: "Photo by Jimmy Chang on Unsplash", creditUrl: "https://unsplash.com/photos/Crwm9q2lHus" },
                       { src: "habitooth-joe-laugh.jpg", x: 37, y: 37, w: 31, r: -3, alt: "Joe laughing with his head tilted back", credit: "Photo by Jimmy Chang on Unsplash", creditUrl: "https://unsplash.com/photos/XAF3038PN44" }
                     ],
                     notes: [
-                      { t: "Joe", cls: "pb-name", x: 4, y: 6, r: -8 },
+                      { t: "Joe", cls: "pb-name", x: 5.5, y: 10, r: -8 },
                       { t: "age 10", x: 79, y: 12, r: 8 },
                       { t: "Montreal, QC", x: 78, y: 34, r: -5 },
                       { t: "student", x: 76, y: 56, r: 4 },
                       { t: "zones out and brushes on autopilot", x: 5, y: 64, w: 24, r: -3 },
-                      { t: "\u201cBrushing my teeth is just another thing I have to do\u2014like homework. I don\u2019t really think about it. I just want to finish fast.\u201d", cls: "pb-quote", x: 7, y: 81, w: 86, r: -1.5 }
+                      { t: "\u201cBrushing my teeth is just another thing I have to do\u2014like homework. I don\u2019t really think about it. I just want to finish fast.\u201d", cls: "pb-quote", x: 7, y: 85, w: 86, r: -1.5 }
                     ]
                   }
                 },
@@ -689,13 +707,13 @@ const SITE = {
           }
         },
         {
-          n: "03", title: "Design thinking workshop", side: "r",
+          n: "03", title: "Design thinking workshop", side: "r", mt: 122,
           body: "We ran a workshop with eight participants: the two of us and three people each of us recruited. The first ideation round used the Value Proposition Canvas to map Joe's jobs, pains and gains against what a product could offer. The second used the Alter Ego method, asking how Steve Jobs or Snoop Dogg would solve the problem, to push the group past the obvious answers. A Power of Ten round was planned but dropped for time.",
           note: { term: "Alter Ego method", text: "participants take on the mindset of a well-known person and generate ideas as that person would. It loosens up a group that keeps returning to safe answers." },
-          figure: { src: "habitooth-workshop-room.jpg", alt: "Participants around the table during the design thinking workshop, faces hidden", caption: "The workshop. Faces are hidden to protect the participants." }
+          figure: { src: "habitooth-workshop-wide.jpg", mt: 45, alt: "Participants around the table during the design thinking workshop, faces hidden", caption: "The workshop. Faces are hidden to protect the participants." }
         },
         {
-          n: "04", title: "Convergent thinking", side: "r",
+          n: "04", title: "Convergent thinking", side: "r", mt: 173,
           body: "After the workshop, my teammate and I sorted through everything it produced. We prioritized the ideas with a mix of frameworks, including a 2×2 matrix, and our own judgment of what would actually change Joe's routine, which narrowed a wall of sticky notes down to one direction: make brushing social and rewarding, and give parents a role that is not nagging."
         },
         {
