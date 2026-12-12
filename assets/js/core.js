@@ -72,14 +72,14 @@ window.NZ = (function () {
   function footer() {
     var ig = SITE.instagram || SITE.linkedin;
     // on the case-study grid (12 Dec): contacts in column 1, the invitation in
-    // column 2; no email line, "Let's Talk" opens the mail anyway
+    // column 2; no email line, "Let's Talk" goes to the contact page (12 Dec)
     return '<footer class="foot foot-g">' +
       '<div class="foot-socs">' +
         '<a class="foot-soc" href="' + SITE.linkedin + '" rel="me">LinkedIn</a>' +
         '<a class="foot-soc" href="' + ig + '" rel="me">Instagram</a>' +
       '</div>' +
       '<div class="foot-main"><p class="foot-k">Get in touch!</p>' +
-      '<a class="foot-big" href="mailto:' + SITE.email + '" aria-label="Let’s Talk: email ' + SITE.email + '">Let’s Talk</a>' +
+      '<a class="foot-big" href="contact.html" aria-label="Let’s Talk: go to the contact page">Let’s Talk</a>' +
       "</div></footer>";
   }
 

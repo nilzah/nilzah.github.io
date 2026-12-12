@@ -7,49 +7,163 @@
 <meta name="description" content="Not the polished work. The moments that were missed, the ideas that fell apart, and what changed because of them.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
 <script>document.documentElement.setAttribute("data-theme","light")</script>
-<link rel="stylesheet" href="assets/css/core.css?v=20261286">
-<link rel="stylesheet" href="assets/css/light.css?v=20261286">
+<link rel="stylesheet" href="assets/css/core.css?v=20261287">
+<link rel="stylesheet" href="assets/css/light.css?v=20261287">
+<style>
+  /* ANTI-PORTFOLIO (12 Dec): an opening like the case studies and Contact.
+     Column 1 (374 to 774u) = pink tile with a flickering light bulb,
+     column 2 (796 to 1636u) = grey tile with the "in progress" scene.
+     Then the intro and the In progress note on the same grid. */
+  .an { position: relative; padding: calc(300 * var(--u)) 0 0; }
+  body:has(.an) { overflow-x: clip; }
+  .an-field { position: absolute; left: calc(50% - 50vw); width: 100vw; top: 0; height: calc(1150 * var(--u)); pointer-events: none; z-index: 0; }
+  .an-row { position: absolute; left: 0; right: 0; height: calc(40 * var(--u)); will-change: transform; }
+  .an-l { position: absolute; top: 0; font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: calc(30 * var(--u)); line-height: 1; color: #1e34c4; }
+  .an-l.is-smear { color: rgba(30,52,196,.55); filter: blur(calc(.6 * var(--u)));
+    text-shadow: calc(-14 * var(--u)) 0 calc(6 * var(--u)) rgba(30,52,196,.35), calc(-28 * var(--u)) 0 calc(10 * var(--u)) rgba(30,52,196,.18); }
+  .an-l.is-x { text-decoration: line-through; text-decoration-thickness: calc(3 * var(--u)); text-decoration-color: #e296c4; }
+
+  .an-grid { position: relative; z-index: 1; margin-left: calc(374 * var(--u)); width: calc(1262 * var(--u)); display: grid;
+             grid-template-columns: calc(400 * var(--u)) calc(840 * var(--u)); column-gap: calc(22 * var(--u)); align-items: start; }
+  .an-name { grid-column: 2; justify-self: end; margin: 0 0 calc(24 * var(--u)); font-weight: 600; font-size: calc(40 * var(--u));
+             line-height: 1; letter-spacing: calc(-.5 * var(--u)); color: #0d0d0d; }
+  .an-name sup { font-size: .5em; vertical-align: .9em; margin-right: calc(3 * var(--u)); }
+  .an-side { grid-column: 1; grid-row: 2; }
+  .an-tile { height: calc(560 * var(--u)); background: #f3d0e4; border-radius: calc(3 * var(--u)); display: flex; align-items: center; justify-content: center; }
+  .an-bulb { width: calc(200 * var(--u)); overflow: visible; cursor: pointer; }
+  .an-cap { margin: calc(26 * var(--u)) 0 0; font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: calc(22 * var(--u)); line-height: 1.25; color: #1e34c4; }
+  .an-stage { grid-column: 2; grid-row: 2; position: relative; margin: 0; height: calc(560 * var(--u)); background: #e9ecf0; border-radius: calc(3 * var(--u)); }
+  .an-scene { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+
+  /* text on the grid: label in column 1, text in column 2 */
+  .an-sec { margin-top: calc(200 * var(--u)); }
+  .an-sec + .an-sec { margin-top: calc(120 * var(--u)); }
+  .an-k { grid-column: 1; margin: 0; font-size: calc(24 * var(--u)); line-height: calc(31 * var(--u)); font-weight: 700; text-transform: uppercase; letter-spacing: calc(.6 * var(--u)); }
+  .an-body { grid-column: 2; font-size: calc(25 * var(--u)); line-height: calc(33 * var(--u)); }
+  .an-body p { margin: 0; } .an-body p + p { margin-top: calc(20 * var(--u)); }
+  .an-body .an-big { font-size: calc(48 * var(--u)); line-height: 1.08; font-weight: 600; letter-spacing: calc(-.6 * var(--u)); margin-bottom: calc(40 * var(--u)); }
+  .an-end { height: calc(180 * var(--u)); }
+
+  /* draw in, then the scene comes alive */
+  .an .dw { stroke-dasharray: 1; stroke-dashoffset: 1; fill-opacity: 0; }
+  .an.is-in .dw { animation: anDraw 1.6s var(--ease) forwards, anFill .9s ease .9s forwards; }
+  @keyframes anDraw { to { stroke-dashoffset: 0; } }
+  @keyframes anFill { to { fill-opacity: 1; } }
+  .an-throw { opacity: 0; }
+  .an-blink { animation: anBlink 1.4s steps(1) infinite; }
+  @keyframes anBlink { 0% { opacity: 1; } 50% { opacity: 0; } }
+  .an-rays { animation: anBlink 1.4s steps(1) infinite; }
+  /* the bulb: an idea lights up, flickers, cracks and shatters, then comes back (8s loop) */
+  .an-bulb { overflow: visible; }
+  .an-glow, .an-crack, .an-shard, .an-fil, .an-hl { animation-duration: 8s; animation-iteration-count: infinite; animation-delay: 1.4s; animation-timing-function: linear; }
+  .an-glow { opacity: 0; } .an.is-in .an-glow { animation-name: anGlow; }
+  @keyframes anGlow { 0%,4% { opacity: 0; } 8%,30% { opacity: 1; } 32% { opacity: 0; } 34% { opacity: 1; } 36%,100% { opacity: 0; } }
+  .an.is-in .an-fil { animation-name: anFil; }
+  @keyframes anFil { 0%,4% { stroke: #1e34c4; } 8%,30% { stroke: #e296c4; } 32% { stroke: #1e34c4; } 34% { stroke: #e296c4; } 36%,100% { stroke: #1e34c4; } }
+  .an-crack { stroke-dasharray: 1; stroke-dashoffset: 1; } .an.is-in .an-crack { animation-name: anCrack; }
+  @keyframes anCrack { 0%,38% { stroke-dashoffset: 1; opacity: 1; } 44%,50% { stroke-dashoffset: 0; opacity: 1; } 51%,100% { opacity: 0; } }
+  .an-shard { transform-box: fill-box; transform-origin: center; } .an.is-in .an-shard { animation-name: anShard; }
+  @keyframes anShard {
+    0%,50% { transform: none; opacity: 1; }
+    52% { transform: translate(calc(var(--dx) * .25), calc(var(--dy) * .02)) rotate(calc(var(--r) * .2)); opacity: 1; animation-timing-function: cubic-bezier(.4,0,1,1); }
+    66% { transform: translate(var(--dx), var(--dy)) rotate(var(--r)); opacity: 1; }
+    74%,92% { transform: translate(var(--dx), var(--dy)) rotate(var(--r)); opacity: 0; }
+    93% { transform: none; opacity: 0; } 100% { transform: none; opacity: 1; } }
+  .an-edge { opacity: 0; } .an.is-in .an-edge { animation: anEdge 8s linear 1.4s infinite; }
+  @keyframes anEdge { 0%,50% { opacity: 0; } 51%,92% { opacity: 1; } 93%,100% { opacity: 0; } }
+  .an.is-in .an-hl { animation-name: anHl; }
+  @keyframes anHl { 0%,50% { opacity: 1; } 52%,93% { opacity: 0; } 100% { opacity: 1; } }
+  .an-bulb { animation: anSway 4s ease-in-out infinite; transform-origin: 50% 100%; }
+  @keyframes anSway { 0%,100% { rotate: -2deg; } 50% { rotate: 2deg; } }
+  @media (max-width: 999px) {
+    .an { padding-top: 90px; }
+    .an-grid { margin: 0 auto; width: 100%; grid-template-columns: 1fr; row-gap: 18px; }
+    .an-name { grid-column: 1; grid-row: 1; font-size: 26px; }
+    .an-stage { grid-column: 1; grid-row: 2; height: auto; aspect-ratio: 4 / 3; }
+    .an-side { grid-row: 3; } .an-tile { height: 220px; } .an-bulb { width: 110px; }
+    .an-cap { font-size: 13px; } .an-l { font-size: 16px; }
+    .an-sec { margin-top: 70px; } .an-sec + .an-sec { margin-top: 50px; }
+    .an-k, .an-body { grid-column: 1; } .an-k { font-size: 14px; margin-bottom: 10px; } .an-body { font-size: 16px; line-height: 1.45; }
+    .an-body .an-big { font-size: 24px; margin-bottom: 18px; } .an-end { height: 80px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .an *, .an-bulb { animation: none !important; } .an .dw { stroke-dashoffset: 0; fill-opacity: 1; }
+  }
+</style>
 </head>
-<body>
+<body class="grain">
 <a class="skip" href="#main">Skip to content</a>
 
 <div class="board" id="main">
   <div data-header></div>
 
-  <section class="wrap">
-    <h1 class="page-title sm">Anti-Portfolio</h1>
-    <div class="lead" data-intro></div>
-  </section>
-
-  <section class="wrap sec" aria-labelledby="h-anti">
-    <h2 class="sec-h rise" id="h-anti">In progress</h2>
-    <div class="sec-col">
-      <span class="sec-rule draw-r" aria-hidden="true"></span>
-      <div class="sec-body" data-entries></div>
+  <section class="an" aria-label="Anti-portfolio">
+    <div class="an-field" aria-hidden="true"></div>
+    <div class="an-grid">
+      <h1 class="an-name"><sup>&deg;</sup>Anti-portfolio</h1>
+      <figure class="an-stage"><svg class="an-scene" viewBox="-270 -195 760 520" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="An isometric scene in cobalt blue: an In Progress barrier, a traffic cone, and crumpled paper being thrown at a wastepaper bin"><polygon points="26.0,-33.0 317.0,135.0 213.0,195.0 -77.9,27.0" fill="#1e34c4" opacity=".07"/><path class="dw" pathLength="1" d="M67.5,-3.0 L23.4,-85.5" stroke="#1e34c4" stroke-width="14" stroke-linecap="round" fill="none"/><path d="M67.5,-3.0 L23.4,-85.5" stroke="#c3cbf0" stroke-width="8" stroke-linecap="round" fill="none"/><path class="dw" pathLength="1" d="M265.0,111.0 L220.8,28.5" stroke="#1e34c4" stroke-width="14" stroke-linecap="round" fill="none"/><path d="M265.0,111.0 L220.8,28.5" stroke="#c3cbf0" stroke-width="8" stroke-linecap="round" fill="none"/><g><polygon class="dw" pathLength="1" points="-15.6,-87.0 244.2,63.0 244.2,3.0 -15.6,-147.0" fill="#dfe3f7" stroke="#1e34c4" stroke-width="3" stroke-linejoin="round"/><polygon class="dw" pathLength="1" points="259.8,54.0 244.2,63.0 244.2,3.0 259.8,-6.0" fill="#c3cbf0" stroke="#1e34c4" stroke-width="3" stroke-linejoin="round"/><polygon class="dw" pathLength="1" points="0.0,-156.0 259.8,-6.0 244.2,3.0 -15.6,-147.0" fill="#f6f8fa" stroke="#1e34c4" stroke-width="3" stroke-linejoin="round"/></g><g transform="matrix(2.5981,1.5000,0,3,-15.6,-147.0)"><clipPath id="bdclip"><rect x="0" y="0" width="100" height="20"/></clipPath><g clip-path="url(#bdclip)"><path d="M-14,20 l7,-20 h3.5 l-7,20 z" fill="#1e34c4" opacity="0.9"/><path d="M68,20 l7,-20 h3.5 l-7,20 z" fill="#1e34c4" opacity="0.9"/><path d="M-7,20 l7,-20 h3.5 l-7,20 z" fill="#e296c4" opacity="1"/><path d="M75,20 l7,-20 h3.5 l-7,20 z" fill="#e296c4" opacity="1"/><path d="M0,20 l7,-20 h3.5 l-7,20 z" fill="#1e34c4" opacity="0.9"/><path d="M82,20 l7,-20 h3.5 l-7,20 z" fill="#1e34c4" opacity="0.9"/><path d="M7,20 l7,-20 h3.5 l-7,20 z" fill="#e296c4" opacity="1"/><path d="M89,20 l7,-20 h3.5 l-7,20 z" fill="#e296c4" opacity="1"/><path d="M14,20 l7,-20 h3.5 l-7,20 z" fill="#1e34c4" opacity="0.9"/><path d="M96,20 l7,-20 h3.5 l-7,20 z" fill="#1e34c4" opacity="0.9"/><path d="M21,20 l7,-20 h3.5 l-7,20 z" fill="#e296c4" opacity="1"/><path d="M103,20 l7,-20 h3.5 l-7,20 z" fill="#e296c4" opacity="1"/><path d="M28,20 l7,-20 h3.5 l-7,20 z" fill="#1e34c4" opacity="0.9"/><path d="M110,20 l7,-20 h3.5 l-7,20 z" fill="#1e34c4" opacity="0.9"/><path d="M35,20 l7,-20 h3.5 l-7,20 z" fill="#e296c4" opacity="1"/><path d="M117,20 l7,-20 h3.5 l-7,20 z" fill="#e296c4" opacity="1"/><path d="M42,20 l7,-20 h3.5 l-7,20 z" fill="#1e34c4" opacity="0.9"/><path d="M124,20 l7,-20 h3.5 l-7,20 z" fill="#1e34c4" opacity="0.9"/><rect x="18" y="0" width="64" height="20" fill="#fff"/></g><rect x="18" y="0" width="64" height="20" fill="none" stroke="#1e34c4" stroke-width="1.4" vector-effect="non-scaling-stroke"/><text x="50" y="13.3" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="800" font-size="7.6" letter-spacing=".3" fill="#1e34c4">IN PROGRESS</text></g><path class="dw" pathLength="1" d="M-20.8,48.0 L23.4,-85.5" stroke="#1e34c4" stroke-width="14" stroke-linecap="round" fill="none"/><path d="M-20.8,48.0 L23.4,-85.5" stroke="#c3cbf0" stroke-width="8" stroke-linecap="round" fill="none"/><path class="dw" pathLength="1" d="M176.7,162.0 L220.8,28.5" stroke="#1e34c4" stroke-width="14" stroke-linecap="round" fill="none"/><path d="M176.7,162.0 L220.8,28.5" stroke="#c3cbf0" stroke-width="8" stroke-linecap="round" fill="none"/><g><path d="M224.22878281044513,-13.5 v-10 a7,7 0 0 1 14,0 v10 z" fill="#fff" stroke="#1e34c4" stroke-width="2.6"/><path class="an-blink" d="M224.22878281044513,-13.5 v-10 a7,7 0 0 1 14,0 v10 z" fill="#e296c4"/><rect x="222.22878281044513" y="-14.5" width="18" height="5" rx="1.5" fill="#1e34c4"/><g class="an-rays" stroke="#e296c4" stroke-width="2.6" stroke-linecap="round"><path d="M215.22878281044513,-29.5 l-7,-5 M247.22878281044513,-29.5 l7,-5 M231.22878281044513,-37.5 v-8"/></g></g><g><polygon class="dw" pathLength="1" points="-239.0,99.0 -150.7,150.0 -150.7,138.0 -239.0,87.0" fill="#dfe3f7" stroke="#1e34c4" stroke-width="3" stroke-linejoin="round"/><polygon class="dw" pathLength="1" points="-62.4,99.0 -150.7,150.0 -150.7,138.0 -62.4,87.0" fill="#c3cbf0" stroke="#1e34c4" stroke-width="3" stroke-linejoin="round"/><polygon class="dw" pathLength="1" points="-150.7,36.0 -62.4,87.0 -150.7,138.0 -239.0,87.0" fill="#fff" stroke="#1e34c4" stroke-width="3" stroke-linejoin="round"/></g><path class="dw" pathLength="1" d="M-198.5,87.0 A47.8,27.6 0 0 0 -102.9,87.0 L-141.1,-57.0 A9.6,5.5 0 0 0 -160.2,-57.0 Z" fill="#dfe3f7" stroke="#1e34c4" stroke-width="3" stroke-linejoin="round"/><path d="M-190.5,57.0 A39.8,23.0 0 0 0 -110.9,57.0 L-117.3,33.0 A33.4,19.3 0 0 1 -184.1,33.0 Z" fill="#e296c4" stroke="#1e34c4" stroke-width="2"/><path d="M-176.2,3.0 A25.5,14.7 0 0 0 -125.2,3.0 L-130.8,-18.0 A19.9,11.5 0 0 1 -170.6,-18.0 Z" fill="#e296c4" stroke="#1e34c4" stroke-width="2"/><ellipse cx="-150.7" cy="-57.0" rx="9.6" ry="5.5" fill="#fff" stroke="#1e34c4" stroke-width="2.4"/><ellipse cx="285.8" cy="289.0" rx="74.3" ry="41.8" fill="#1e34c4" opacity=".07"/><ellipse cx="285.8" cy="177.0" rx="73.5" ry="42.4" fill="#e8ebfa" stroke="#1e34c4" stroke-width="3"/><g><path d="M282.8,171.0 L281.5,179.8 L274.3,185.2 L265.4,187.4 L256.8,183.6 L254.1,175.0 L254.4,167.1 L256.2,157.7 L265.6,156.1 L274.0,157.4 L283.2,161.1 Z" fill="#fff" stroke="#1e34c4" stroke-width="2.6" stroke-linejoin="round"/><path d="M267.2,177.9 l-0.4,2.2 l-4.2,1.6" fill="none" stroke="#1e34c4" stroke-width="1.6" stroke-linejoin="round"/><path d="M275.3,171.5 l3.9,2.7 l-5.2,3.1" fill="none" stroke="#1e34c4" stroke-width="1.6" stroke-linejoin="round"/><path d="M269.6,166.9 l-7.5,5.8 l-0.3,2.6" fill="none" stroke="#1e34c4" stroke-width="1.6" stroke-linejoin="round"/></g><g><path d="M315.9,167.0 L313.2,174.3 L307.9,180.4 L299.8,180.6 L293.0,177.1 L287.6,171.2 L285.5,162.2 L291.0,154.6 L299.5,150.9 L307.6,154.2 L314.7,158.7 Z" fill="#fff" stroke="#1e34c4" stroke-width="2.6" stroke-linejoin="round"/><path d="M297.5,160.7 l-6.3,-4.6 l5.1,3.9" fill="none" stroke="#1e34c4" stroke-width="1.6" stroke-linejoin="round"/><path d="M307.7,172.8 l-4.9,-3.0 l1.5,2.8" fill="none" stroke="#1e34c4" stroke-width="1.6" stroke-linejoin="round"/><path d="M308.6,174.3 l-6.6,1.7 l2.1,0.1" fill="none" stroke="#1e34c4" stroke-width="1.6" stroke-linejoin="round"/></g><g class="an-throw"><g><path d="M15.4,0.0 L12.3,7.9 L7.0,15.3 L-2.0,14.1 L-10.7,12.3 L-14.9,4.4 L-13.6,-4.0 L-10.6,-12.2 L-2.0,-14.0 L6.6,-14.4 L12.0,-7.7 Z" fill="#fff" stroke="#1e34c4" stroke-width="2.6" stroke-linejoin="round"/><path d="M-8.3,-1.5 l5.2,-6.0 l-3.3,1.5" fill="none" stroke="#1e34c4" stroke-width="1.6" stroke-linejoin="round"/><path d="M9.1,1.6 l-1.7,7.6 l-5.4,4.3" fill="none" stroke="#1e34c4" stroke-width="1.6" stroke-linejoin="round"/><path d="M-4.3,-7.3 l-6.1,-3.1 l3.8,-3.8" fill="none" stroke="#1e34c4" stroke-width="1.6" stroke-linejoin="round"/></g><animateMotion dur="4.8s" repeatCount="indefinite" begin="2.4s" keyPoints="0;.85;1;1" keyTimes="0;.5;.62;1" calcMode="linear" path="M-300,-230 Q-7,-380 286,167 L286,217"/><animate attributeName="opacity" dur="4.8s" repeatCount="indefinite" begin="2.4s" values="1;1;0;0" keyTimes="0;.58;.62;1"/></g><path class="dw" pathLength="1" d="M212.3,177.0 L225.5,285.0 A60.3,34.8 0 0 0 346.0,285.0 L359.3,177.0 A73.5,42.4 0 0 1 212.3,177.0 Z" fill="#dfe3f7" stroke="#1e34c4" stroke-width="3" stroke-linejoin="round"/><path d="M217.9,193.2 L230.1,298.3" stroke="#1e34c4" stroke-width="1.4" opacity=".55"/><path d="M233.8,207.0 L243.2,309.6" stroke="#1e34c4" stroke-width="1.4" opacity=".55"/><path d="M257.7,216.2 L262.7,317.1" stroke="#1e34c4" stroke-width="1.4" opacity=".55"/><path d="M285.8,219.4 L285.8,319.8" stroke="#1e34c4" stroke-width="1.4" opacity=".55"/><path d="M313.9,216.2 L308.8,317.1" stroke="#1e34c4" stroke-width="1.4" opacity=".55"/><path d="M337.7,207.0 L328.4,309.6" stroke="#1e34c4" stroke-width="1.4" opacity=".55"/><path d="M353.7,193.2 L341.5,298.3" stroke="#1e34c4" stroke-width="1.4" opacity=".55"/><path d="M212.3,177.0 A73.5,42.4 0 0 0 359.3,177.0" fill="none" stroke="#1e34c4" stroke-width="3"/><path d="M215.2,199.0 A70.5,42.4 0 0 0 356.3,199.0" fill="none" stroke="#e296c4" stroke-width="5"/><g><path d="M396.8,279.0 L394.8,287.4 L388.8,294.4 L379.6,293.9 L371.8,290.5 L366.9,283.4 L368.5,275.1 L371.8,267.5 L379.5,263.4 L388.6,264.1 L393.2,271.7 Z" fill="#fff" stroke="#1e34c4" stroke-width="2.6" stroke-linejoin="round"/><path d="M378.0,271.1 l5.0,3.1 l-5.5,5.8" fill="none" stroke="#1e34c4" stroke-width="1.6" stroke-linejoin="round"/><path d="M390.7,282.0 l1.8,-5.5 l-5.8,0.3" fill="none" stroke="#1e34c4" stroke-width="1.6" stroke-linejoin="round"/><path d="M373.3,273.1 l-4.1,-7.5 l-0.4,-0.7" fill="none" stroke="#1e34c4" stroke-width="1.6" stroke-linejoin="round"/></g><g><path d="M-30.1,281.0 L-31.7,289.0 L-38.0,294.6 L-46.0,293.7 L-52.3,290.3 L-57.4,284.9 L-57.0,277.2 L-54.3,269.3 L-46.3,266.2 L-38.1,267.7 L-32.0,273.2 Z" fill="#fff" stroke="#1e34c4" stroke-width="2.6" stroke-linejoin="round"/><path d="M-41.3,274.6 l-1.0,-5.4 l4.9,-5.3" fill="none" stroke="#1e34c4" stroke-width="1.6" stroke-linejoin="round"/><path d="M-38.5,273.3 l3.0,-2.6 l-1.1,4.1" fill="none" stroke="#1e34c4" stroke-width="1.6" stroke-linejoin="round"/><path d="M-52.9,273.1 l6.6,0.1 l-4.9,5.8" fill="none" stroke="#1e34c4" stroke-width="1.6" stroke-linejoin="round"/></g><g class="an-throw"><g><path d="M16.0,0.0 L13.1,8.4 L6.0,13.2 L-2.5,17.6 L-9.1,10.6 L-15.5,4.6 L-17.2,-5.0 L-9.4,-10.8 L-2.3,-16.2 L6.9,-15.2 L11.9,-7.6 Z" fill="#fff" stroke="#1e34c4" stroke-width="2.6" stroke-linejoin="round"/><path d="M-2.5,4.2 l-0.8,3.6 l-4.1,-3.1" fill="none" stroke="#1e34c4" stroke-width="1.6" stroke-linejoin="round"/><path d="M-7.9,0.1 l6.8,1.4 l3.3,-1.4" fill="none" stroke="#1e34c4" stroke-width="1.6" stroke-linejoin="round"/><path d="M5.0,-8.1 l-3.3,2.8 l2.7,-0.9" fill="none" stroke="#1e34c4" stroke-width="1.6" stroke-linejoin="round"/></g><animateMotion dur="4.8s" repeatCount="indefinite" begin="0s" rotate="auto" keyPoints="0;.55;1;1" keyTimes="0;.5;.85;1" calcMode="linear" path="M-300,-230 Q-47,-380 220,169 Q172,97 132,291 Q112,261 82,293"/><animate attributeName="opacity" dur="4.8s" repeatCount="indefinite" values="0;1;1;1;0" keyTimes="0;.05;.6;.85;1"/></g></svg></figure>
+      <div class="an-side">
+        <div class="an-tile"><svg class="an-bulb" viewBox="0 0 200 280" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><clipPath id="anGlass"><path d="M74,168 C74,148 46,132 46,98 C46,66 72,44 100,44 C128,44 154,66 154,98 C154,132 126,148 126,168 Z"/></clipPath><clipPath id="anW0"><polygon points="102,100 36,30 78,24"/></clipPath><clipPath id="anW1"><polygon points="102,100 78,24 126,26"/></clipPath><clipPath id="anW2"><polygon points="102,100 126,26 166,40"/></clipPath><clipPath id="anW3"><polygon points="102,100 166,40 168,96"/></clipPath><clipPath id="anW4"><polygon points="102,100 168,96 166,150"/></clipPath><clipPath id="anW5"><polygon points="102,100 166,150 128,176"/></clipPath><clipPath id="anW6"><polygon points="102,100 128,176 100,176"/></clipPath><clipPath id="anW7"><polygon points="102,100 100,176 70,176"/></clipPath><clipPath id="anW8"><polygon points="102,100 70,176 34,150"/></clipPath><clipPath id="anW9"><polygon points="102,100 34,150 32,96"/></clipPath><clipPath id="anW10"><polygon points="102,100 32,96 36,30"/></clipPath></defs><ellipse cx="100" cy="262" rx="52" ry="9" fill="#1e34c4" opacity=".08"/><g class="an-glow"><path d="M34.2,76.1 L17.3,69.9" stroke="#e296c4" stroke-width="5" stroke-linecap="round"/><path d="M59.8,42.7 L49.5,27.9" stroke="#e296c4" stroke-width="5" stroke-linecap="round"/><path d="M100.0,30.0 L100.0,12.0" stroke="#e296c4" stroke-width="5" stroke-linecap="round"/><path d="M140.2,42.7 L150.5,27.9" stroke="#e296c4" stroke-width="5" stroke-linecap="round"/><path d="M165.8,76.1 L182.7,69.9" stroke="#e296c4" stroke-width="5" stroke-linecap="round"/><path d="M167.6,118.1 L185.0,122.8" stroke="#e296c4" stroke-width="5" stroke-linecap="round"/><path d="M32.4,118.1 L15.0,122.8" stroke="#e296c4" stroke-width="5" stroke-linecap="round"/></g><path class="an-fil" d="M86,168 L86,124 L92,112 L98,124 L104,112 L110,124 L114,112 L114,168" fill="none" stroke="#1e34c4" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><g class="an-shard" style="--dx:-21px;--dy:124px;--r:20deg"><g clip-path="url(#anW0)"><path class="an-glass" d="M74,168 C74,148 46,132 46,98 C46,66 72,44 100,44 C128,44 154,66 154,98 C154,132 126,148 126,168 Z" fill="#fff" fill-opacity=".45" stroke="#1e34c4" stroke-width="4" stroke-linejoin="round"/><g clip-path="url(#anGlass)"><polygon class="an-edge" points="102,100 36,30 78,24" fill="none" stroke="#1e34c4" stroke-width="4"/></g></g></g><g class="an-shard" style="--dx:0px;--dy:120px;--r:-27deg"><g clip-path="url(#anW1)"><path class="an-glass" d="M74,168 C74,148 46,132 46,98 C46,66 72,44 100,44 C128,44 154,66 154,98 C154,132 126,148 126,168 Z" fill="#fff" fill-opacity=".45" stroke="#1e34c4" stroke-width="4" stroke-linejoin="round"/><g clip-path="url(#anGlass)"><polygon class="an-edge" points="102,100 78,24 126,26" fill="none" stroke="#1e34c4" stroke-width="4"/></g></g></g><g class="an-shard" style="--dx:22px;--dy:125px;--r:34deg"><g clip-path="url(#anW2)"><path class="an-glass" d="M74,168 C74,148 46,132 46,98 C46,66 72,44 100,44 C128,44 154,66 154,98 C154,132 126,148 126,168 Z" fill="#fff" fill-opacity=".45" stroke="#1e34c4" stroke-width="4" stroke-linejoin="round"/><g clip-path="url(#anGlass)"><polygon class="an-edge" points="102,100 126,26 166,40" fill="none" stroke="#1e34c4" stroke-width="4"/></g></g></g><g class="an-shard" style="--dx:36px;--dy:137px;--r:-41deg"><g clip-path="url(#anW3)"><path class="an-glass" d="M74,168 C74,148 46,132 46,98 C46,66 72,44 100,44 C128,44 154,66 154,98 C154,132 126,148 126,168 Z" fill="#fff" fill-opacity=".45" stroke="#1e34c4" stroke-width="4" stroke-linejoin="round"/><g clip-path="url(#anGlass)"><polygon class="an-edge" points="102,100 166,40 168,96" fill="none" stroke="#1e34c4" stroke-width="4"/></g></g></g><g class="an-shard" style="--dx:38px;--dy:160px;--r:48deg"><g clip-path="url(#anW4)"><path class="an-glass" d="M74,168 C74,148 46,132 46,98 C46,66 72,44 100,44 C128,44 154,66 154,98 C154,132 126,148 126,168 Z" fill="#fff" fill-opacity=".45" stroke="#1e34c4" stroke-width="4" stroke-linejoin="round"/><g clip-path="url(#anGlass)"><polygon class="an-edge" points="102,100 168,96 166,150" fill="none" stroke="#1e34c4" stroke-width="4"/></g></g></g><g class="an-shard" style="--dx:23px;--dy:174px;--r:-55deg"><g clip-path="url(#anW5)"><path class="an-glass" d="M74,168 C74,148 46,132 46,98 C46,66 72,44 100,44 C128,44 154,66 154,98 C154,132 126,148 126,168 Z" fill="#fff" fill-opacity=".45" stroke="#1e34c4" stroke-width="4" stroke-linejoin="round"/><g clip-path="url(#anGlass)"><polygon class="an-edge" points="102,100 166,150 128,176" fill="none" stroke="#1e34c4" stroke-width="4"/></g></g></g><g class="an-shard" style="--dx:6px;--dy:180px;--r:62deg"><g clip-path="url(#anW6)"><path class="an-glass" d="M74,168 C74,148 46,132 46,98 C46,66 72,44 100,44 C128,44 154,66 154,98 C154,132 126,148 126,168 Z" fill="#fff" fill-opacity=".45" stroke="#1e34c4" stroke-width="4" stroke-linejoin="round"/><g clip-path="url(#anGlass)"><polygon class="an-edge" points="102,100 128,176 100,176" fill="none" stroke="#1e34c4" stroke-width="4"/></g></g></g><g class="an-shard" style="--dx:-9px;--dy:179px;--r:-69deg"><g clip-path="url(#anW7)"><path class="an-glass" d="M74,168 C74,148 46,132 46,98 C46,66 72,44 100,44 C128,44 154,66 154,98 C154,132 126,148 126,168 Z" fill="#fff" fill-opacity=".45" stroke="#1e34c4" stroke-width="4" stroke-linejoin="round"/><g clip-path="url(#anGlass)"><polygon class="an-edge" points="102,100 100,176 70,176" fill="none" stroke="#1e34c4" stroke-width="4"/></g></g></g><g class="an-shard" style="--dx:-25px;--dy:173px;--r:76deg"><g clip-path="url(#anW8)"><path class="an-glass" d="M74,168 C74,148 46,132 46,98 C46,66 72,44 100,44 C128,44 154,66 154,98 C154,132 126,148 126,168 Z" fill="#fff" fill-opacity=".45" stroke="#1e34c4" stroke-width="4" stroke-linejoin="round"/><g clip-path="url(#anGlass)"><polygon class="an-edge" points="102,100 70,176 34,150" fill="none" stroke="#1e34c4" stroke-width="4"/></g></g></g><g class="an-shard" style="--dx:-38px;--dy:159px;--r:-83deg"><g clip-path="url(#anW9)"><path class="an-glass" d="M74,168 C74,148 46,132 46,98 C46,66 72,44 100,44 C128,44 154,66 154,98 C154,132 126,148 126,168 Z" fill="#fff" fill-opacity=".45" stroke="#1e34c4" stroke-width="4" stroke-linejoin="round"/><g clip-path="url(#anGlass)"><polygon class="an-edge" points="102,100 34,150 32,96" fill="none" stroke="#1e34c4" stroke-width="4"/></g></g></g><g class="an-shard" style="--dx:-35px;--dy:136px;--r:90deg"><g clip-path="url(#anW10)"><path class="an-glass" d="M74,168 C74,148 46,132 46,98 C46,66 72,44 100,44 C128,44 154,66 154,98 C154,132 126,148 126,168 Z" fill="#fff" fill-opacity=".45" stroke="#1e34c4" stroke-width="4" stroke-linejoin="round"/><g clip-path="url(#anGlass)"><polygon class="an-edge" points="102,100 32,96 36,30" fill="none" stroke="#1e34c4" stroke-width="4"/></g></g></g><path class="an-hl" d="M66,84 C68,70 78,62 88,58" fill="none" stroke="#c3cbf0" stroke-width="5" stroke-linecap="round"/><path class="an-crack" pathLength="1" d="M102,100 L80,78 L70,60 M102,100 L124,84 L140,72 M102,100 L96,130 L104,150 M102,100 L60,108" fill="none" stroke="#1e34c4" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><rect x="72" y="168" width="56" height="16" rx="6" fill="#c3cbf0" stroke="#1e34c4" stroke-width="3.4"/><rect x="73" y="184" width="54" height="16" rx="6" fill="#dfe3f7" stroke="#1e34c4" stroke-width="3.4"/><rect x="74" y="200" width="52" height="16" rx="6" fill="#c3cbf0" stroke="#1e34c4" stroke-width="3.4"/><path d="M86,216 h28 l-6,14 h-16 z" fill="#1e34c4"/></svg></div>
+        <p class="an-cap">work in progress<br>ideas that fell apart</p>
+      </div>
     </div>
+
+    <div class="an-grid an-sec">
+      <h2 class="an-k">Not a portfolio</h2>
+      <div class="an-body" data-intro></div>
+    </div>
+    <div class="an-end"></div>
   </section>
 
   <div data-footer></div>
 </div>
 
-<script src="assets/js/content.js?v=20261286"></script>
-<script src="assets/js/core.js?v=20261286"></script>
+<script src="assets/js/content.js?v=20261287"></script>
+<script src="assets/js/core.js?v=20261287"></script>
 <script>
 (function () {
+  var root = document.querySelector(".an");
+  var intro = SITE.anti.intro.slice();
   document.querySelector("[data-intro]").innerHTML =
-    SITE.anti.intro.map(function (t) { return "<p>" + NZ.esc(t) + "</p>"; }).join("");
+    '<p class="an-big">' + NZ.esc(intro.shift()) + "</p>" +
+    intro.map(function (t) { return "<p>" + NZ.esc(t) + "</p>"; }).join("");
 
-  var host = document.querySelector("[data-entries]");
-  if (!SITE.anti.live || !SITE.anti.entries.length) {
-    host.innerHTML = '<p class="rise">This section is being written. The main ' +
-      '<a class="ilink" href="work.html">projects</a> are live now.</p>';
-  } else {
-    host.innerHTML = SITE.anti.entries.map(function (e) {
-      return '<h3 class="rise">' + NZ.esc(e.title) + "</h3><p class='rise'>" + NZ.esc(e.body) + "</p>";
-    }).join("");
-  }
+  /* scattered letters; a few words are struck through in pink */
+  var words = [
+    { text: "drafts", x: 120, y: 190, sp: 0.8 },
+    { text: "unfinished", x: 1360, y: 150, sp: 1.1 },
+    { text: "missed", x: 40, y: 420, sp: 1.2, x2: true },
+    { text: "try again", x: 1520, y: 470, sp: 0.7 },
+    { text: "fell apart", x: 30, y: 690, sp: 1.4 },
+    { text: "v2", x: 1600, y: 720, sp: 0.9, tight: true, x2: true },
+    { text: "lessons", x: 1300, y: 930, sp: 1 },
+    { text: "rejected", x: 840, y: 1010, sp: 0.6, x2: true }
+  ];
+  var seed = 11; function rnd() { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; }
+  document.querySelector(".an-field").innerHTML = words.map(function (ln, i) {
+    var x = ln.x, s = "";
+    ln.text.split("").forEach(function (ch) {
+      if (ch === " ") { x += 30 + rnd() * 60; return; }
+      s += '<span class="an-l' + (rnd() < 0.28 ? " is-smear" : "") + (ln.x2 ? " is-x" : "") + '" style="left:calc(' + x.toFixed(0) + ' * var(--u))">' + NZ.esc(ch) + "</span>";
+      x += ln.tight ? 22 : 30 + rnd() * 70;
+    });
+    return '<div class="an-row" data-dir="' + (i % 2 ? 1 : -1) + '" data-sp="' + ln.sp + '" style="top:calc(' + ln.y + ' * var(--u))">' + s + "</div>";
+  }).join("");
+  var rows = root.querySelectorAll(".an-row");
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var t0 = performance.now();
+  (function tick(now) {
+    var y = window.scrollY || 0, t = (now - t0) / 1000;
+    rows.forEach(function (r, i) {
+      var sp = +r.getAttribute("data-sp"), x = (reduce ? 0 : Math.sin(t * 0.3 * sp + i) * 40) + y * (0.6 + 0.25 * sp);
+      r.style.transform = "translate3d(" + (+r.getAttribute("data-dir") * x) + "px,0,0)";
+    });
+    requestAnimationFrame(tick);
+  })(t0);
+
+  requestAnimationFrame(function () { setTimeout(function () { root.classList.add("is-in"); }, 150); });
   NZ.boot({ current: "" });
 })();
 </script>
