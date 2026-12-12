@@ -11,74 +11,99 @@
 <script>document.documentElement.setAttribute("data-theme","light")</script>
 <link rel="stylesheet" href="assets/css/core.css?v=20261281">
 <style>
-  /* the filter, in the same stacked language as the resume control */
-  .filter { display: flex; align-items: baseline; gap: calc(44 * var(--u)); flex-wrap: wrap;
-            margin-top: calc(90 * var(--u)); padding-top: calc(30 * var(--u));
-            border-top: calc(1 * var(--u)) solid rgba(255,255,255,.22); }
-  .filter-k { font-size: calc(26 * var(--u)); line-height: calc(26 * var(--u)); margin: 0; color: var(--white); }
-  .filter-opts { display: flex; gap: calc(44 * var(--u)); flex-wrap: wrap; }
-  .fopt { background: none; border: 0; padding: 0; margin: 0; font: inherit; cursor: pointer;
-          font-weight: 700; font-size: calc(27 * var(--u)); line-height: calc(27 * var(--u));
-          color: var(--white); position: relative; transition: color .25s var(--ease); }
-  .fopt::before { content: ""; position: absolute; left: calc(-19 * var(--u)); top: calc(8 * var(--u));
-                  width: calc(11 * var(--u)); height: calc(11 * var(--u)); background: var(--accent);
-                  transform: scale(0); transition: transform .3s var(--ease); }
-  .fopt:hover { color: var(--accent); }
-  .fopt[aria-pressed="true"] { color: var(--accent); }
-  .fopt[aria-pressed="true"]::before { transform: scale(1); }
-  .count { font-size: calc(24 * var(--u)); color: var(--grey); margin: calc(26 * var(--u)) 0 0; }
-  /* work-in-progress note above the project list */
-  .wip { margin-top: calc(70 * var(--u)); }
-  .wip > * { width: calc(829 * var(--u)); border-left: calc(4 * var(--u)) solid var(--accent);
-             padding-left: calc(26 * var(--u)); transition: border-color .45s var(--ease); }
-  .wip-k { font-weight: 700; font-size: calc(22 * var(--u)); line-height: calc(22 * var(--u));
-           color: var(--accent); margin: 0; padding-bottom: calc(14 * var(--u));
-           text-transform: uppercase; letter-spacing: calc(2 * var(--u)); transition: color .45s var(--ease); }
-  .wip-t { font-size: calc(24 * var(--u)); line-height: calc(31 * var(--u)); color: var(--white);
-           opacity: .85; margin: 0; }
-  @media (max-width: 599px) {
-    .wip { margin-top: 30px; }
-    .wip > * { width: auto; border-left-width: 3px; padding-left: 14px; }
-    .wip-k { font-size: 11px; line-height: 1; padding-bottom: 8px; letter-spacing: 1px; }
-    .wip-t { font-size: 14px; line-height: 1.5; }
-    .filter { margin-top: 36px; padding-top: 18px; gap: 14px; flex-direction: column; }
-    .filter-k { font-size: 13px; opacity: .7; }
-    .filter-opts { gap: 18px; }
-    .fopt { font-size: 16px; }
-    .fopt::before { display: none; }
-    .count { font-size: 12px; margin-top: 14px; }
+  /* PROJECTS (12 Dec redesign): the case-study grid. Column 1 = 374 to 774u
+     (cards), column 2 = 796 to 1636u (names, text). Lots of empty space. */
+  .pj { margin-left: calc(374 * var(--u)); width: calc(1262 * var(--u));
+        display: grid; grid-template-columns: calc(400 * var(--u)) calc(840 * var(--u)); column-gap: calc(22 * var(--u)); }
+  .pj > * { grid-column: 2; }
+  .pj .pj-k { grid-column: 1; margin: 0; font-weight: 700; font-size: calc(17 * var(--u)); line-height: calc(24 * var(--u));
+              text-transform: uppercase; letter-spacing: calc(.8 * var(--u)); }
+  .pj-head { margin-top: calc(260 * var(--u)); }
+  .pj-title { margin: 0; font-weight: 800; font-size: calc(48 * var(--u)); line-height: calc(52 * var(--u)); text-transform: uppercase; }
+  .pj-head .pj-k { padding-top: calc(14 * var(--u)); }
+  .pj-bar { display: flex; align-items: baseline; gap: calc(35 * var(--u)); flex-wrap: wrap; margin-top: calc(34 * var(--u)); font-size: calc(19 * var(--u)); }
+  /* the honest note: small, quiet, on the grid */
+  .pj-note { margin-top: calc(150 * var(--u)); }
+  .pj-note p.pj-t { margin: 0; max-width: calc(560 * var(--u)); font-size: calc(17 * var(--u)); line-height: calc(26 * var(--u)); }
+  .pj-note .pj-k { font-size: calc(14 * var(--u)); line-height: calc(26 * var(--u)); }
+  /* the list: card in column 1, name and category in column 2 */
+  .pj-bar-list { grid-column: 1; margin-top: calc(220 * var(--u)); }
+  .pj-bar-list .pc-filter, .pj-bar-list .pc-opts { flex-direction: column; align-items: flex-start; gap: calc(14 * var(--u)); }
+  .pj-bar-list .pc-k { margin-bottom: calc(6 * var(--u)); }
+  .pj-list { margin-top: calc(40 * var(--u)); display: block; grid-column: 1 / -1; }
+  .pj-item { position: relative; display: grid; grid-template-columns: calc(400 * var(--u)) calc(840 * var(--u));
+             column-gap: calc(22 * var(--u)); margin-bottom: calc(16 * var(--u)); transition: opacity .35s var(--ease); }
+  .pj-item.off { opacity: .4; }
+  .pj-list:hover .pj-item:not(:hover) { opacity: .55; }
+  .pj-list:hover .pj-item.off:not(:hover) { opacity: .3; }
+  .pj-item:hover { opacity: 1 !important; }
+  .pj-item .pc-card { height: calc(267 * var(--u)); transition: transform .5s var(--ease), box-shadow .5s var(--ease); }
+  .pj-item:hover .pc-card { transform: translateX(calc(10 * var(--u))); box-shadow: var(--card-sh-h); }
+  .pj-blank { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+              font-size: calc(13 * var(--u)); letter-spacing: calc(1.5 * var(--u)); text-transform: uppercase; color: var(--mute); }
+  .pj-txt { padding-top: calc(2 * var(--u)); }
+  .pj-name { margin: 0; font-weight: 700; font-size: calc(27 * var(--u)); line-height: 1.15; transition: transform .4s var(--ease); }
+  .pj-type { margin: calc(7 * var(--u)) 0 0; font-weight: 500; font-size: calc(15 * var(--u)); letter-spacing: .08em; text-transform: uppercase; }
+  .pj-item.tone-r .pj-name, .pj-item.tone-r .pj-type, .pj-item.tone-r .pj-yr { color: #1e34c4; }
+  .pj-item.tone-d .pj-name, .pj-item.tone-d .pj-type, .pj-item.tone-d .pj-yr { color: #e296c4; }
+  .pj-yr { margin: calc(4 * var(--u)) 0 0; font-size: calc(15 * var(--u)); color: var(--mute); }
+  .pj-more { max-width: calc(440 * var(--u)); opacity: 0; transform: translateY(calc(-8 * var(--u)));
+             transition: opacity .35s var(--ease), transform .45s var(--ease); }
+  .pj-item:hover .pj-more, .pj-item:focus-within .pj-more { opacity: 1; transform: none; }
+  .pj-item:hover .pj-name { transform: translateX(calc(10 * var(--u))); }
+  .pj-sum { margin: calc(26 * var(--u)) 0 0; font-size: calc(17 * var(--u)); line-height: 1.45; }
+  .pj-go { margin: calc(12 * var(--u)) 0 0; font-weight: 500; font-size: calc(16 * var(--u)); }
+  .pj-cred { position: relative; z-index: 2; margin: calc(10 * var(--u)) 0 0; font-size: calc(13 * var(--u)); color: var(--mute); }
+  .pj-cred a { text-decoration: underline; text-underline-offset: .15em; }
+  .pj-list + .pj-empty { margin-top: calc(20 * var(--u)); }
+  .pj-end { height: calc(260 * var(--u)); }
+  @media (max-width: 999px) {
+    .pj { margin: 0; width: auto; padding: 0 20px; display: block; }
+    .pj .pj-k { display: block; margin-bottom: 8px; font-size: 11px; }
+    .pj-head { margin-top: 70px; } .pj-title { font-size: 30px; line-height: 1.1; }
+    .pj-bar { font-size: 13px; gap: 16px; margin-top: 18px; }
+    .pj-note { margin-top: 60px; } .pj-note p.pj-t { font-size: 13px; line-height: 1.55; }
+    .pj-bar-list { margin-top: 70px; } .pj-list { margin-top: 24px; }
+    .pj-item { grid-template-columns: 1fr; margin-bottom: 34px; }
+    .pj-item .pc-card { height: 58vw; }
+    .pj-txt { padding-top: 12px; } .pj-name { font-size: 18px; } .pj-type, .pj-yr { font-size: 11px; }
+    .pj-more { opacity: 1; transform: none; max-width: none; } .pj-sum { margin-top: 8px; font-size: 14px; }
+    .pj-go { display: none; } .pj-cred { font-size: 11px; }
+    .pj-end { height: 80px; }
   }
 </style>
 <link rel="stylesheet" href="assets/css/light.css?v=20261281">
 </head>
-<body>
+<body class="grain">
 <a class="skip" href="#main">Skip to content</a>
 
 <div class="board" id="main">
   <div data-header></div>
 
-  <section class="wrap">
-    <h1 class="page-title">Projects</h1>
-    <p class="lead">Ten projects across UX and branding, each approached through research and through design. Click any card to open the full case study.</p>
-
-    <div class="filter">
-      <p class="filter-k">Showing</p>
-      <div class="filter-opts" data-filter role="group" aria-label="Filter projects">
-        <button class="fopt" type="button" data-val="all" aria-pressed="true">Everything</button>
-        <button class="fopt" type="button" data-val="research" aria-pressed="false">Research &amp; Development</button>
-        <button class="fopt" type="button" data-val="design" aria-pressed="false">Design</button>
-      </div>
-    </div>
-    <p class="count" data-count role="status" aria-live="polite"></p>
+  <section class="pj pj-head">
+    <h1 class="pj-title">Projects</h1>
   </section>
 
-  <aside class="wrap wip" aria-label="A note about this site">
-    <p class="wip-k">A quick, honest note</p>
-    <p class="wip-t">I'm building this site slowly, one case study at a time, and actively fighting my perfectionism so I publish as I go instead of waiting for every page to be flawless. Some projects are fully written up, others are still catching up with the work behind them. If something looks unfinished, it's on its way, and I'm always happy to walk you through the full story in conversation.</p>
+  <aside class="pj pj-note" aria-label="A note about this site">
+    <p class="pj-k">A quick, honest note</p>
+    <p class="pj-t">I'm building this site slowly, one case study at a time, and actively fighting my perfectionism so I publish as I go instead of waiting for every page to be flawless. Some projects are fully written up, others are still catching up with the work behind them. If something looks unfinished, it's on its way, and I'm always happy to walk you through the full story in conversation.</p>
   </aside>
 
-  <div class="cards" data-cards></div>
-  <p class="wrap count" data-empty hidden>Nothing matches that filter yet.</p>
+  <section class="pj" aria-label="All projects">
+    <div class="pj-bar pj-bar-list">
+      <div class="pc-filter">
+        <p class="pc-k">Showing</p>
+        <div class="pc-opts" data-filter role="group" aria-label="Filter projects">
+          <button class="pc-opt" type="button" data-val="all" aria-pressed="true">Everything</button>
+          <button class="pc-opt" type="button" data-val="research" aria-pressed="false">Research &amp; Development</button>
+          <button class="pc-opt" type="button" data-val="design" aria-pressed="false">Design</button>
+        </div>
+      </div>
+    </div>
+    <div class="pj-list" data-cards></div>
+    <p class="pc-k pj-empty" data-empty hidden>Nothing matches that filter yet.</p>
+  </section>
+  <div class="pj-end"></div>
 
   <div data-footer></div>
 </div>
@@ -88,50 +113,62 @@
 <script>
 (function () {
   var state = NZ.getView();
+  if (["all", "research", "design"].indexOf(state.interest) < 0) state.interest = "all";
   var host = document.querySelector("[data-cards]");
   var empty = document.querySelector("[data-empty]");
-  var count = document.querySelector("[data-count]");
 
+  function built(p) { return p.layout === "dark" || p.layout === "sheet"; }
   function matches(p) {
     return state.interest === "all" || (p.lens || []).indexOf(state.interest) > -1;
+  }
+  // site is light only: the light photo treatment (two-colour print)
+  function photo(src) { return src.replace(/\.jpg$/, "-light.jpg?v=2"); }
+
+  // name, category and year in cobalt for research, pink for design
+  // (projects that are research AND design count as design)
+  function tone(p) { return (p.lens || []).indexOf("design") > -1 ? "tone-d" : "tone-r"; }
+  function item(p, i) {
+    var ph = p.cardPhoto || {};
+    var href = "project.html?p=" + encodeURIComponent(p.slug);
+    return '<article class="pj-item ' + tone(p) + (matches(p) ? "" : " off") + '">' +
+      '<a class="pc-link" href="' + href + '" aria-label="Open the ' + NZ.esc(p.title) + ' case study"></a>' +
+      '<div class="pc-card">' +
+        (ph.src ? '<img src="assets/img/' + photo(ph.src) + '" alt="" ' + (i > 2 ? 'loading="lazy" ' : "") + 'decoding="async">'
+                : '<span class="pj-blank">Image coming</span>') +
+      '</div>' +
+      '<div class="pj-txt"><h2 class="pj-name">' + NZ.esc(p.title) + '</h2>' +
+        '<p class="pj-type">' + NZ.esc(NZ.catLabel(p).replace(/\n/g, " ")) + '</p>' +
+        '<p class="pj-yr">' + NZ.esc(p.year || "") + '</p>' +
+        '<div class="pj-more"><p class="pj-sum">' + NZ.esc(p.subtitle) + '</p>' +
+          '<p class="pj-go" aria-hidden="true">Open case study &#8594;</p>' +
+          (ph.credit ? '<p class="pj-cred">Photo by <a href="' + ph.url + '" target="_blank" rel="noopener">' + NZ.esc(ph.credit) + '</a> on Unsplash</p>' : "") +
+        '</div></div></article>';
   }
 
   function render() {
     // matching projects lead, the rest stay on the page but step back
-    var items = SITE.projects.slice();
+    // only projects whose case-study page is built (her call, 12 Dec)
+    var items = SITE.projects.filter(built);
     if (state.interest !== "all") {
       items.sort(function (a, b) { return (matches(a) ? 0 : 1) - (matches(b) ? 0 : 1); });
     }
-    host.innerHTML = items.map(function (p, i) {
-      return NZ.projectCard(p, i, { off: !matches(p) });
-    }).join("");
-
+    host.innerHTML = items.map(item).join("");
     var n = items.filter(matches).length;
     empty.hidden = n > 0;
-    count.textContent = state.interest === "all"
-      ? SITE.projects.length + " projects"
-      : n + " of " + SITE.projects.length + " match, the rest are dimmed";
-
     NZ.paint(state.interest);
-    NZ.observeAll();
-    requestAnimationFrame(function () { NZ.layoutTapes(host); NZ.observeAll(); });
   }
 
-  document.querySelectorAll("[data-filter] .fopt").forEach(function (o) {
-    o.setAttribute("aria-pressed", String(o.dataset.val === state.interest));
-  });
+  var opts = document.querySelectorAll("[data-filter] .pc-opt");
+  function pressed() { opts.forEach(function (o) { o.setAttribute("aria-pressed", String(o.dataset.val === state.interest)); }); }
   document.querySelector("[data-filter]").addEventListener("click", function (e) {
-    var o = e.target.closest(".fopt");
+    var o = e.target.closest(".pc-opt");
     if (!o) return;
     state.interest = o.dataset.val;
     NZ.setView(state);
-    document.querySelectorAll("[data-filter] .fopt").forEach(function (x) {
-      x.setAttribute("aria-pressed", String(x === o));
-    });
-    render();
+    pressed(); render();
   });
 
-  render();
+  pressed(); render();
   NZ.boot({ current: "work.html", accent: state.interest });
 })();
 </script>
