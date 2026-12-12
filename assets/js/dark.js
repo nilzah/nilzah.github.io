@@ -22,6 +22,7 @@ NZ.dark = function (p, host) {
   function inline(text, note, noteId) {
     var html = esc(text);
     html = html.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
+    html = html.replace(/\*([^*\s][^*]*?)\*/g, "<em>$1</em>");
     var links = p.links || {};
     Object.keys(links).forEach(function (phrase) {
       var ext = /^https?:/.test(links[phrase]);
@@ -70,6 +71,18 @@ NZ.dark = function (p, host) {
   /* optional spacing override from Figma: mt = margin-top in design units */
   function mt(v) { return typeof v === "number" ? ' style="--mt:' + v + '"' : ""; }
 
+  /* key facts with a line icon: facts: [{ icon: "people" | "screen", text }] */
+  var FACT_ICONS = {
+    people: '<circle cx="20" cy="13" r="7"/><path d="M6 37c0-8 6.3-13 14-13s14 5 14 13z"/>',
+    screen: '<rect x="3" y="6" width="34" height="28" rx="2"/><path d="M3 13h34"/><path d="M7 9.5h.01M10.5 9.5h.01M14 9.5h.01" stroke-width="2.4" stroke-linecap="round"/><path d="M10 20l5 3.5-5 3.5"/><path d="M19 27h2.5M24 27h2.5M29 27h2.5"/>'
+  };
+  function factsHtml(list, note, noteId) {
+    return '<ul class="dk-facts rise">' + list.map(function (f) {
+      return '<li class="dk-fact"><svg class="dk-fact-ic" viewBox="0 0 40 40" aria-hidden="true">' + (FACT_ICONS[f.icon] || "") + "</svg>" +
+        '<span class="sh-text dk-body">' + inline(f.text, note, noteId) + "</span></li>";
+    }).join("") + "</ul>";
+  }
+
   function section(s, side, opts) {
     if (!s) return "";
     opts = opts || {};
@@ -79,6 +92,7 @@ NZ.dark = function (p, host) {
     return '<section class="dk-row dk-' + (opts.key || "sec") + '"' + mt(s.mt) + ' aria-labelledby="' + hid + '">' +
       '<div class="dk-col dk-' + side + '">' +
         '<h2 class="sh-h dk-h rise" id="' + hid + '">' + esc(s.heading) + "</h2>" +
+        (s.facts ? factsHtml(s.facts, s.note, id) : "") +
         '<div class="sh-text dk-body rise">' + paras(s.body, s.note, id) + "</div>" +
       "</div>" +
       (s.approaches ? approachesHtml(s.approaches) : "") +

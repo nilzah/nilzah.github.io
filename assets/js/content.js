@@ -126,7 +126,11 @@ const SITE = {
 
       study: {
         heading: "The Study",
-        body: "Sixty-two participants, most with no prior ERP experience, worked in ERPsim in its Cash-to-Cash scenario on SAP Fiori, in a mixed-method study.\n\nWillingness to delegate is easy to ask about and easy to answer dishonestly, so it was measured as a behaviour: before the final exception, each participant chose between doing the task themselves and handing it to a fully automated AI agent.\n\n**Measures:** task logs, eye tracking, electrodermal activity (small changes in skin conductance that track arousal), facial expression, post-block questionnaires, and interviews.",
+        body: "Most participants had no prior ERP experience, and the study combined several kinds of data (mixed methods).\n\nWillingness to delegate is easy to ask about and easy to answer dishonestly, so it was measured as a behaviour: before the final exception, each participant chose between doing the task themselves and handing it to a fully automated AI agent.\n\n**Measures:** task logs, eye tracking, electrodermal activity (small changes in skin conductance that track arousal), facial expression, post-block questionnaires, and interviews.",
+        facts: [
+          { icon: "people", text: "NeuroIS laboratory experiment, between-subjects, ***N* = 62** (C1 = 21, C2 = 21, C3 = 20)." },
+          { icon: "screen", text: "SAP S/4HANA (Fiori) through the ERPsim Cash-to-Cash exercise." }
+        ],
         note: { term: "ERPsim", text: "A simulation of a real SAP environment used for teaching and research." }
       },
 
@@ -209,6 +213,10 @@ const SITE = {
 
       study: {
         heading: "The Study", side: "l",
+        facts: [
+          { icon: "people", text: "Remote moderated usability test, ***N* = 16** potential hot tub buyers." },
+          { icon: "screen", text: "The live Oasis Market site, with tasks in Useberry and sessions recorded in MS Teams." }
+        ],
         body: "The study ran in six steps, from turning the client's concerns into research questions to handing over a prioritized set of recommendations."
       },
 
@@ -389,6 +397,10 @@ const SITE = {
 
       study: {
         heading: "The Study",
+        facts: [
+          { icon: "people", text: "Moderated usability test, ***N* = 16** first-time buyers in Montreal." },
+          { icon: "screen", text: "Tavendi's mobile payment flow, as a Uizard prototype, online and in person." }
+        ],
         body: "The study ran in six steps, from narrowing the mandate down to a set of research questions, to presenting prioritized recommendations to the founder and the development team."
       },
 

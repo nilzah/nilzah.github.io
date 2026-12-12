@@ -827,3 +827,12 @@ html:not([data-theme="light"]) .dk-stage:has(.stg-set-hold) .stg-l.is-smear { co
 /* crop marks stay upright (+), no spin */
 .nh-crop { animation: none !important; transform: none !important; }
 .stg-phone3 .stg-name { top: calc(-87 * var(--u)); right: calc(-31 * var(--u)); }
+
+/* ---------- key facts with line icons (Barstow study) ---------- */
+.dk-facts { list-style: none; margin: 0 0 calc(var(--u, 1px) * 44); padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: calc(var(--u, 1px) * 40); }
+.dk-fact { display: flex; gap: calc(var(--u, 1px) * 22); align-items: flex-start; }
+.dk-fact-ic { flex: none; width: calc(var(--u, 1px) * 56); height: calc(var(--u, 1px) * 56); fill: none; stroke: var(--blue); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; transition: transform .3s ease; }
+.dk-fact:hover .dk-fact-ic { transform: translateY(-3px); }
+.dk-fact .dk-body { margin: 0; }
+.dk-fact em { font-style: italic; }
+@media (max-width: 700px) { .dk-facts { grid-template-columns: 1fr; gap: 16px; margin-bottom: 24px; } .dk-fact { gap: 14px; } .dk-fact-ic { width: 30px; height: 30px; } }

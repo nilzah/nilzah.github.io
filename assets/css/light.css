@@ -77,3 +77,5 @@ html[data-theme="light"] .dg-cell { background: rgba(var(--mx), calc(var(--a) * 
 html[data-theme="light"] .dg-cell:hover, html[data-theme="light"] .dg-cell:focus-visible { background: rgb(var(--mx)); }
 html[data-theme="light"] .dg-cell .dg-cell-t { color: #fff; }
 html[data-theme="light"] .dg-yk, html[data-theme="light"] .dg-xk { color: rgb(var(--mx)); }
+html[data-theme="light"] .dk-fact-ic { stroke: #1e34c4; }
+.dk-study .dk-fact strong { color: inherit; }
