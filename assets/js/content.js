@@ -81,6 +81,7 @@ const SITE = {
          A note's `term` is highlighted where it first appears in the
          section text, and the note sits in the opposite column. */
       layout: "dark",
+      notes: "tooltip",
       stage: {
         name: "Barstow",
         photo: "home/barstow-light.jpg", photoAlt: "A robot hand, printed in pink",
@@ -111,7 +112,7 @@ const SITE = {
 
       summary: {
         heading: "Summary",
-        body: "As enterprise AI assistants, such as SAP Joule, become increasingly integrated into enterprise workflows, this study compares prior training, a static reference document, and a GenAI chatbot assistant during ERP exception handling, to examine whether the type of support influences operational performance and willingness to delegate to an autonomous AI agent.\n\nA collaboration between **Tech3Lab**, one of North America's leading UX labs, and **KIT** (Karlsruhe Institute of Technology), with **SAP** as industry partner."
+        body: "As enterprise AI assistants, such as SAP Joule, become increasingly integrated into enterprise workflows, this study compares prior training, a static reference document, and a GenAI chatbot assistant during ERP exception handling, to examine whether the type of support influences operational performance and willingness to delegate to an autonomous AI agent.\n\nA collaboration between **Tech3Lab**, one of North America's leading UX labs, and **KIT** (Karlsruhe Institute of Technology), with **SAP** as industry partner.\n\nPublished at the **25th Annual Pre-ICIS Workshop on HCI Research in MIS**, Lisbon, Portugal, December 13, 2026."
       },
 
       problem: {
@@ -125,13 +126,14 @@ const SITE = {
 
       study: {
         heading: "The Study",
-        body: "Sixty-three participants, most with no prior ERP experience, worked in ERPsim in its Cash-to-Cash scenario on SAP Fiori, in a mixed-method study.\n\nWillingness to delegate is easy to ask about and easy to answer dishonestly, so it was measured as a behaviour: before the final exception, each participant chose between doing the task themselves and handing it to a fully automated AI agent.\n\n**Measures:** task logs, eye tracking, electrodermal activity (small changes in skin conductance that track arousal), facial expression, post-block questionnaires, and interviews.",
+        body: "Sixty-two participants, most with no prior ERP experience, worked in ERPsim in its Cash-to-Cash scenario on SAP Fiori, in a mixed-method study.\n\nWillingness to delegate is easy to ask about and easy to answer dishonestly, so it was measured as a behaviour: before the final exception, each participant chose between doing the task themselves and handing it to a fully automated AI agent.\n\n**Measures:** task logs, eye tracking, electrodermal activity (small changes in skin conductance that track arousal), facial expression, post-block questionnaires, and interviews.",
         note: { term: "ERPsim", text: "A simulation of a real SAP environment used for teaching and research." }
       },
 
       results: {
         heading: "Results",
-        body: "Data collection is complete for all 63 participants and the analysis is written up.\n\nThe findings belong to the partner organizations and are not public yet. If you are interested, you can connect with me on LinkedIn to see the results when they're out."
+        body: "- How the knowledge was delivered made no detectable difference: training, the document and the GenAI assistant led to similar performance, help-seeking and delegation.\n- Most errors came from applying the knowledge, not finding it: 80.3% of partial successes were accuracy errors.\n- Help-seeking tracked poor performance: blocks where people consulted help had 23.2% full success, against 40.5% without.\n- Delegation tracked failure: 89.8% of participants with no full success handed the last task to the agent, against 53.8% of those with at least one.\n\nA smarter assistant is not enough if people only turn to it once they are already struggling, and people who hand a task to AI after failing at it may be the least able to catch its mistakes.",
+        note: { term: "full success", text: "the task completed accurately and completely within the time limit. A partial success was completed with errors." }
       },
       /* phrases in the text that become links */
       links: { "LinkedIn": "https://linkedin.com/in/nilooz" },
