@@ -1,0 +1,72 @@
+/* generated light-mode overrides for dark.css / sheet.css / resume.css */
+html[data-theme="light"] .dk-frame { background: #e4e7ea; }
+html[data-theme="light"] .dk-credit { background: rgba(246,248,250, .78); }
+html[data-theme="light"] .dk-figframe { background: #e4e7ea; }
+html[data-theme="light"] .dk-cap { color: rgba(13,13,13,.7); }
+html[data-theme="light"] .dk-car-tab { color: rgba(13,13,13,.45); }
+html[data-theme="light"] .dk-car-tab:hover { color: #0d0d0d; }
+html[data-theme="light"] .dk-car-stage { background: #e4e7ea; }
+html[data-theme="light"] .dk-car-arrow { background: rgba(246,248,250,.72); color: #0d0d0d; }
+html[data-theme="light"] .dk-car-dot { background: rgba(13,13,13,.3); }
+html[data-theme="light"] .dk-car-dot:hover { background: rgba(13,13,13,.7); }
+html[data-theme="light"] .dk-box { background: rgba(246,248,250, .94); }
+html[data-theme="light"] .dk-box-btn,html[data-theme="light"] .dk-box-close { color: #0d0d0d; background: rgba(13,13,13,.12); }
+html[data-theme="light"] .dk-box-count { color: rgba(13,13,13,.7); }
+html[data-theme="light"] .dg { --line: rgba(13,13,13,.55); color: #0d0d0d; }
+html[data-theme="light"] .dg-text { color: rgba(13,13,13,.75); }
+html[data-theme="light"] .dg-branch-k { color: rgba(13,13,13,.7); }
+html[data-theme="light"] .dg-pill { background: rgba(13,13,13,.16); }
+html[data-theme="light"] .dg-pairnote { color: rgba(13,13,13,.7); }
+html[data-theme="light"] .dg-ylab { color: rgba(13,13,13,.75); }
+html[data-theme="light"] .dg-xlab { color: rgba(13,13,13,.75); }
+html[data-theme="light"] .dg-cell { background: rgba(13,13,13,var(--a)); border: 1px solid rgba(13,13,13,.18); }
+html[data-theme="light"] .dg-item.is-plain { color: rgba(13,13,13,.75); }
+html[data-theme="light"] .dg-jtab { color: #0d0d0d; }
+html[data-theme="light"] .dg-jintro { color: rgba(13,13,13,.8); }
+html[data-theme="light"] .dg-jstep { color: #0d0d0d; border: 1px solid rgba(13,13,13,.3); }
+html[data-theme="light"] .dg-jphase { color: rgba(13,13,13,.6); }
+html[data-theme="light"] .dg-jn { color: rgba(13,13,13,.7); }
+html[data-theme="light"] .dg-jk { color: rgba(13,13,13,.6); }
+html[data-theme="light"] .dg-jgrid { stroke: rgba(13,13,13,.12); }
+html[data-theme="light"] .dg-jdot span { color: rgba(13,13,13,.7); }
+html[data-theme="light"] .dg-opps { color: rgba(13,13,13,.75); }
+html[data-theme="light"] .dg .dg-credit { color: rgba(13,13,13,.6); }
+html[data-theme="light"] .pz-photo { background: #0d0d0d; }
+html[data-theme="light"] .pb-paper .dg-tag.is-on { color: #0d0d0d; }
+html[data-theme="light"] .ap-card { border: 1px solid rgba(13,13,13,.3); }
+html[data-theme="light"] .ap-card:hover { background: rgba(13,13,13,.07); }
+html[data-theme="light"] .ap-card.is-pick { border-color: rgba(13,13,13,.75); }
+html[data-theme="light"] .ap-icon svg { stroke: #0d0d0d; }
+html[data-theme="light"] .ap-n { -webkit-text-stroke: 1px rgba(13,13,13,.45); }
+html[data-theme="light"] .ap-for { color: rgba(13,13,13,.75); }
+html[data-theme="light"] .ap-feats li { background: rgba(13,13,13,.14); }
+html[data-theme="light"] .ap-pick { color: #0d0d0d; }
+html[data-theme="light"] .ap-bracket { border: 1px dashed rgba(13,13,13,.45); }
+html[data-theme="light"] .ap-shared p { color: rgba(13,13,13,.75); }
+html[data-theme="light"] .dk-phone { border: 2px solid #0d0d0d; }
+html[data-theme="light"] .dk-phone-screen { outline: 1.5px solid #0d0d0d; scrollbar-color: rgba(13,13,13,.35) transparent; }
+html[data-theme="light"] .dk-phone-screen::-webkit-scrollbar-thumb { background: rgba(13,13,13,.35); }
+html[data-theme="light"] .dk-phone-b { background: #0d0d0d; }
+@media (max-width: 999px) { html[data-theme="light"] .ctrl-grp { border-top: 1px solid rgba(13,13,13,.22); } }
+@media (max-width: 999px) { html[data-theme="light"] .ctrl-grp { border-top: 1px solid rgba(13,13,13,.22); } }
+
+/* hand-tuned light-mode fixes */
+html[data-theme="light"] .board.is-dark .foot { background: #000; }
+html[data-theme="light"] .board.is-dark .foot-rule { background: #fff; }
+/* Oasis Market's sheet layout is its own designed page: it keeps its original colours */
+html[data-theme="light"] .board.is-sheet { --bg: #0c0706; --bg0: rgba(12,7,6,0); --white: #fff; --mute: rgba(255,255,255,.55);
+  --blue: #abc9db; --yellow: #fbf190; --accent: #abc9db; }
+html[data-theme="light"] .dk-phone-cta { color: #1e34c4; }
+html[data-theme="light"] body:has(.board.is-sheet) { background: #0c0706; }
+html[data-theme="light"] .board.is-sheet .hd, html[data-theme="light"] .board.is-sheet .hd a, html[data-theme="light"] .board.is-sheet .theme-tg { color: #fff; }
+/* her call: info terms and their tooltips are pink in light mode */
+html[data-theme="light"] .dk-tipterm { --blue: #e296c4; --bg: #0d0d0d; color: #d46fab; }
+html[data-theme="light"] .dk-tip { color: #0d0d0d; }
+html[data-theme="light"] .dk-step-n { color: #d46fab; }
+
+/* Habitooth persona paper: column headings + "answers with" label in cobalt (her pick, 11 Dec) */
+html[data-theme="light"] .pb-paper .dg-legend-k, html[data-theme="light"] .pb-paper .dg-colk { color: #1e34c4; }
+html[data-theme="light"] .pb-paper .dg-tag.is-on { background: #1e34c4; border-color: #1e34c4; color: #fff; }
+html[data-theme="light"] .pb-paper .dg-item.is-on { border-color: #1e34c4; color: #1e34c4; }
+
+html[data-theme="light"] .pb-note.pb-name { color: #1e34c4; }

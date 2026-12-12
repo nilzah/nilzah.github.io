@@ -74,16 +74,16 @@ a { color: inherit; text-decoration: none; }
   padding-left: calc(53 * var(--u)); padding-right: calc(52 * var(--u));
 }
 .brand {
-  font-weight: 700; font-size: calc(33 * var(--u)); line-height: calc(31.5 * var(--u));
-  letter-spacing: calc(.4 * var(--u)); text-transform: uppercase; white-space: pre-line; margin: 0;
+  font-weight: 700; font-size: calc(24 * var(--u)); line-height: calc(24 * var(--u));
+  letter-spacing: calc(.4 * var(--u)); text-transform: uppercase; white-space: pre-line; margin: 0; padding-top: calc(12 * var(--u));
 }
 .brand a { transition: color .25s var(--ease); }
 .brand a:hover { color: var(--accent); }
 
 .nav {
-  display: flex; gap: calc(80 * var(--u));
-  font-size: calc(33 * var(--u)); line-height: calc(33 * var(--u));
-  padding-top: calc(11 * var(--u));
+  display: flex; gap: calc(56 * var(--u));
+  font-size: calc(21 * var(--u)); line-height: calc(24 * var(--u)); letter-spacing: calc(.3 * var(--u));
+  padding-top: calc(12 * var(--u));
 }
 .nav a { position: relative; transition: color .25s var(--ease); }
 .nav a::after {

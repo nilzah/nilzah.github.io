@@ -20,7 +20,8 @@
 const SITE = {
 
   /* ---------- IDENTITY ---------- */
-  name: "Niloofar Zahirisorouri",
+  name: "NILZAH",
+  fullName: "Niloofar Zahirisorouri",
   shortName: "Niloofar",
   role: "UX Researcher",
   roleLong: "UX Researcher | Human-AI Interaction",
@@ -80,6 +81,24 @@ const SITE = {
          A note's `term` is highlighted where it first appears in the
          section text, and the note sits in the opposite column. */
       layout: "dark",
+      stage: {
+        name: "Barstow",
+        photo: "home/barstow-light.jpg", photoAlt: "A robot hand, printed in pink",
+        credit: "Photo by Cash Macanaya on Unsplash", creditUrl: "https://unsplash.com/photos/X9Cemmq4YjM",
+        art: "chip",
+        caption: "2025 – present\nMSc thesis · Tech3Lab, HEC Montréal",
+        words: [
+          { text: "trust", x: 560, y: 330, sp: 0.8 },
+          { text: "AI", x: 120, y: 380, sp: 1.2, tight: true },
+          { text: "exception handling", x: 1300, y: 480, sp: 1 },
+          { text: "SAP Joule", x: 380, y: 520, sp: 0.7 },
+          { text: "ERP", x: 40, y: 640, sp: 1.4 },
+          { text: "delegation", x: 1500, y: 600, sp: 0.9 },
+          { text: "eye tracking", x: 1320, y: 780, sp: 1.1 },
+          { text: "chatbot", x: 60, y: 900, sp: 0.6, tight: true },
+          { text: "workflow", x: 1460, y: 980, sp: 1.3 }
+        ]
+      },
       eyebrow: "UX ·\nResearch & Development",
       heroSubtitle: "AI Support When the Workflow Breaks",
 
@@ -141,56 +160,149 @@ const SITE = {
       tags: ["Usability testing", "Buyer journey", "Triangulation", "Live product"],
       featured: true,
 
-      /* ---- this project uses the "sheet" page design ----
-         Dark photo hero, cream page, yellow Summary ticket,
-         numbered study steps, olive Results ticket.
-         Everything below is the text on that page. */
-      layout: "sheet",
-      hero: "oasis-hero.jpg",
+      /* ---- this project uses the "dark" page design, like Tavendi (12 Dec, her call) ----
+         The findings belong to Oasis and are not public, so the page shows the
+         process and the methods only. The diagrams are drawn in code. */
+      layout: "dark",
+      notes: "tooltip",
+      /* try-out hero (12 Dec): photo + animated tub + giant name + sliding cobalt words */
+      stage: {
+        name: "Oasis",
+        photo: "home/oasis-light.jpg", photoAlt: "Water in a pool, printed in pink",
+        credit: "Photo by Signature June on Unsplash", creditUrl: "https://unsplash.com/photos/iMaawezKnbE",
+        art: "tub",
+        caption: "2026, winter\nHEC Montréal · team of five",
+        /* scattered words: x and y in u (1/1920 of the width), sp = speed */
+        words: [
+          { text: "trust", x: 560, y: 330, sp: 0.8 },
+          { text: "Oasis", x: 120, y: 380, sp: 1.2, tight: true },
+          { text: "hot tub", x: 1300, y: 480, sp: 1 },
+          { text: "buyer journey", x: 380, y: 520, sp: 0.7 },
+          { text: "search", x: 40, y: 640, sp: 1.4 },
+          { text: "filters", x: 1500, y: 600, sp: 0.9 },
+          { text: "usability", x: 1320, y: 780, sp: 1.1 },
+          { text: "16 participants", x: 60, y: 900, sp: 0.6, tight: true },
+          { text: "discovery", x: 1460, y: 980, sp: 1.3 }
+        ]
+      },
       eyebrow: "UX ·\nResearch & Evaluation",
-      heroSubtitle: "Buyer Journey Assessment:\nFrom Discovery to Purchase Decisions",
+      heroSubtitle: "Buyer Journey Assessment: From Discovery to Purchase Decisions",
 
-      /* left column under the hero. Leave k empty for a line with no label. */
       meta: [
-        { k: "Scope",  v: "Client project with an\nearly-stage start-up,\nteam of five" },
-        { k: "Client", v: "Oasis Market,\nHEC Montréal,\nCourse Project" },
-        { k: "",       v: "Winter\n2026" }
+        { k: "Scope", v: "Client project with an early-stage start-up, team of five" },
+        { k: "",      v: "HEC Montréal" },
+        { k: "",      v: "Winter 2026" }
       ],
 
       summary: {
         heading: "Summary",
-        body: "Oasis Market is an early-stage start-up building the first online marketplace dedicated to hot tubs in North America, bringing listings from many independent retailers into a single platform. The site was already live with its first users, and before scaling up traffic, the Oasis team chose to put it in front of real buyers and see where the journey held up. As a team of five from the MSc in User Experience at HEC Montréal, we planned and ran a usability evaluation of the complete buyer journey, from the first visit to the homepage through to contacting a seller."
+        body: "Oasis Market is an early-stage start-up building the first online marketplace dedicated to hot tubs in North America, bringing listings from many independent retailers into a single platform. The site was already live with its first users, and before scaling up traffic, the Oasis team chose to put it in front of real buyers and see where the journey held up.\n\nAs a team of five from the MSc in User Experience at HEC Montréal, we planned and ran a usability evaluation of the complete buyer journey, from the first visit to the homepage through to contacting a seller.",
+        figure: null
       },
 
       problem: {
         heading: "The Problem",
-        body: "Oasis had a working platform and a clear ambition, but little evidence yet of how first-time visitors would experience it. What the team needed to know was whether a visitor would understand what Oasis is, find a product that fit their needs, and feel confident enough to take the next step. That confidence matters more than usual here, because a hot tub costs thousands of dollars and most people would normally want to see one in person, or at least speak to a dealer, before committing to it. Asking someone to make that decision online, from a seller they have never heard of, puts a lot of weight on what the site itself communicates."
+        body: "Oasis had a working platform and a clear ambition, but little evidence yet of how first-time visitors would experience it. What the team needed to know was whether a visitor would understand what Oasis is, find a product that fit their needs, and feel confident enough to take the next step.\n\nThat confidence matters more than usual here, because a hot tub costs thousands of dollars and most people would normally want to see one in person, or at least speak to a dealer, before committing to it. Asking someone to make that decision online, from a seller they have never heard of, puts a lot of weight on what the site itself communicates."
       },
 
-      processHeading: "How did the\nstudy go",
-      process: [
+      study: {
+        heading: "The Study", side: "l",
+        body: "The study ran in six steps, from turning the client's concerns into research questions to handing over a prioritized set of recommendations."
+      },
+
+      steps: [
         {
-          step: "Framing\nthe questions",
-          body: "We translated the client's concerns into six research questions, each paired with a testable hypothesis, and grouped them under the three stages of the journey: value proposition, browsing and discovery, and trust and decision-making."
+          n: "01", title: "Framing the questions", side: "l",
+          body: "We translated the client's concerns into six research questions, each paired with a testable hypothesis, and grouped them under the three stages of the journey: value proposition, browsing and discovery, and trust and decision-making.",
+          note: { term: "testable hypothesis", text: "a prediction stated so the data can support or contradict it, for example that one way of searching will be faster than the other." }
         },
         {
-          step: "Designing\nthe tasks",
-          body: "We built a four-step buyer journey on the live site, made up of six tasks that ran from forming a first impression of the homepage to messaging a seller. Product search was tested twice with the same participants, once using keyword search only and once using filters only, so the two approaches could be compared directly."
+          n: "02", title: "Designing the tasks", side: "r",
+          body: "We built a four-step buyer journey on the live site, made up of six tasks that ran from forming a first impression of the homepage to messaging a seller. Product search was tested twice with the same participants, once using keyword search only and once using filters only, so the two approaches could be compared directly.",
+          figure: {
+            diagram: {
+              alt: "The buyer journey tested: a first impression of the homepage, finding a hot tub with keyword search and with filters, then trust and contacting a seller",
+              legendLabel: "Journey stages",
+              legend: [
+                { k: "vp", label: "Value proposition" },
+                { k: "bd", label: "Browsing and discovery" },
+                { k: "td", label: "Trust and decision-making" }
+              ],
+              flow: [
+                { title: "Land on the homepage", time: "Start", text: "Form a first impression of what Oasis is", k: ["vp"] },
+                { title: "Find a hot tub", time: "Search, twice", pair: ["Keywords", "Filters"], pairNote: "Each person tried both", k: ["bd"] },
+                { title: "Weigh the options", time: "Decide", text: "Judge a listing and the seller behind it", k: ["bd", "td"] },
+                { title: "Message a seller", time: "Finish", text: "Take the next step toward buying", k: ["td"] }
+              ]
+            },
+            caption: "The journey participants went through on the live site. Hover a stage to see where it was tested."
+          }
         },
         {
-          step: "Running\nthe sessions",
-          body: "We recruited sixteen potential hot tub buyers through social media, targeting homeowners over 30, since they are the people most likely to have both the space and the budget for a purchase of this size. Participants' interests matched Oasis's intended market, including athletic training and recovery, home improvement and outdoor living, and hydrotherapy. Each person completed a remote moderated session of 30 to 60 minutes on their own computer, with tasks delivered through a Useberry overlay on the live website and sessions recorded in MS Teams."
+          n: "03", title: "Running the sessions", side: "l",
+          body: "We recruited sixteen potential hot tub buyers through social media, targeting homeowners over 30, since they are the people most likely to have both the space and the budget for a purchase of this size. Participants' interests matched Oasis's intended market, including athletic training and recovery, home improvement and outdoor living, and hydrotherapy.\n\nEach person completed a remote moderated session of 30 to 60 minutes on their own computer, with tasks delivered through a Useberry overlay on the live website and sessions recorded in MS Teams.",
+          note: { term: "remote moderated session", text: "the participant works from home on their own computer while a moderator follows along live, gives the tasks and asks follow-up questions." }
         },
         {
-          step: "Measuring",
-          body: "We combined behavioural and self-report measures so that each finding could be checked through triangulation.\n\nBehavioural: first-click location, time to first click, hesitations (three seconds or more of cursor inactivity), backtracking, irrelevant clicks, query count, elements consulted, and task success, logged on an observation grid.\nSelf-report: SEQ after each task, WebQual, CSAT, confidence in task completion, and post-test SUS, NPS and purchase likelihood, collected in Qualtrics.\nQualitative: think-aloud on four tasks and a five-question semi-structured interview at the end."
+          n: "04", title: "Measuring", side: "r",
+          body: "We combined behavioural, self-report and qualitative measures, so that what people did, what they rated and what they said could be checked against each other through triangulation. Behaviour was logged on an observation grid, questionnaires ran in Qualtrics, and think-aloud and a short interview captured the reasons behind both.",
+          note: { term: "triangulation", text: "checking a finding against more than one kind of evidence, so it does not rest on a single measure." },
+          figure: {
+            diagram: {
+              alt: "How each question about the journey was measured with behavioural, self-report and qualitative measures",
+              map: {
+                goalsLabel: "What we wanted to know",
+                goals: [
+                  { k: "do", label: "What they did", text: "Can people get through it?" },
+                  { k: "feel", label: "How it felt", text: "Was it easy and credible?" },
+                  { k: "buy", label: "Would they buy", text: "Confidence to commit" },
+                  { k: "why", label: "The reasons why" }
+                ],
+                groups: [
+                  { label: "Behavioural", items: [
+                    { label: "First click", k: ["do"] },
+                    { label: "Time to first click", k: ["do"] },
+                    { label: "Hesitations", k: ["do"] },
+                    { label: "Backtracking", k: ["do"] },
+                    { label: "Irrelevant clicks", k: ["do"] },
+                    { label: "Query count", k: ["do"] },
+                    { label: "Task success", k: ["do"] } ] },
+                  { label: "Self-report", items: [
+                    { label: "SEQ", k: ["feel"] },
+                    { label: "WebQual", k: ["feel"] },
+                    { label: "CSAT", k: ["feel"] },
+                    { label: "SUS", k: ["feel"] },
+                    { label: "Confidence", k: ["buy"] },
+                    { label: "NPS", k: ["buy"] },
+                    { label: "Purchase likelihood", k: ["buy"] } ] },
+                  { label: "Qualitative", items: [
+                    { label: "Think-aloud", k: ["why"] },
+                    { label: "Interview", k: ["why", "buy"] } ] }
+                ]
+              }
+            },
+            caption: "What each question was measured with. Hover a question, or a measure, to see how they connect."
+          }
         },
         {
-          step: "Analysing",
-          body: "We used t-tests to compare conditions such as search against filters, checked scale reliability with Cronbach's alpha, and ran a thematic analysis of the think-aloud and interview data, counting how many participants raised each theme unprompted. Issues were then placed on a severity matrix that weighs how often a problem occurred against its likely impact on conversion."
+          n: "05", title: "Analysing", side: "l",
+          body: "We used t-tests to compare conditions such as search against filters, checked scale reliability with Cronbach's alpha, and ran a thematic analysis of the think-aloud and interview data, counting how many participants raised each theme unprompted.\n\nIssues were then placed on a severity matrix that weighs how often a problem occurred against its likely impact on conversion.",
+          note: { term: "Cronbach's alpha", text: "a check that the items of a questionnaire scale measure the same thing, so their scores can be added together." },
+          figure: {
+            below: true,
+            diagram: {
+              alt: "A frequency by impact-on-conversion matrix used to rate the severity of each issue",
+              matrix: {
+                yLabel: "How often", xLabel: "Impact on conversion",
+                y: ["Often", "Sometimes", "Rarely"], x: ["Low", "Medium", "High"],
+                levels: ["Monitor", "Monitor", "Plan", "Next", "Act first"]
+              }
+            },
+            caption: "The severity matrix. Every issue was placed on it before it became a recommendation. Hover a cell to see its priority."
+          }
         },
         {
-          step: "Delivering",
+          n: "06", title: "Delivering", side: "r",
           body: "The findings went to the client as a prioritized set of recommendations across three time horizons (immediate, one to three months, and three to six months), each linked to the evidence behind it and to published usability research. We also included a technical blueprint for search and filtering and a set of SEO recommendations."
         }
       ],
@@ -234,6 +346,24 @@ const SITE = {
          no numbers, findings, quotes, participant data or product screens.
          The three diagrams are drawn in code (figure: { diagram }). */
       layout: "dark",
+      stage: {
+        name: "Tavendi",
+        photo: "home/tavendi-light.jpg", photoAlt: "Banknotes, printed in pink",
+        credit: "Photo by Jonathan Borba on Unsplash", creditUrl: "https://unsplash.com/photos/Qvc9gB06U0w",
+        art: "pay",
+        caption: "2026, winter\nHEC Montréal · team of five",
+        words: [
+          { text: "trust", x: 560, y: 330, sp: 0.8 },
+          { text: "pay", x: 120, y: 380, sp: 1.2, tight: true },
+          { text: "QR code", x: 1300, y: 480, sp: 1 },
+          { text: "in person", x: 380, y: 520, sp: 0.7 },
+          { text: "6-digit code", x: 40, y: 640, sp: 1.4 },
+          { text: "online", x: 1500, y: 600, sp: 0.9 },
+          { text: "think-aloud", x: 1320, y: 780, sp: 1.1 },
+          { text: "second-hand", x: 60, y: 900, sp: 0.6, tight: true },
+          { text: "Montreal", x: 1460, y: 980, sp: 1.3 }
+        ]
+      },
       notes: "tooltip",
       eyebrow: "UX ·\nResearch",
       heroSubtitle: "Evaluating a Peer-to-Peer Payment Experience",
@@ -435,6 +565,7 @@ const SITE = {
     /* ---------------- UX + DESIGN ---------------- */
     {
       slug: "nux",
+      theme: "dark",  // always dark, no light-mode switch (her call, 11 Dec)
       cardPhoto: { src: "home/nux.jpg", credit: "Joseph Pearson", url: "https://unsplash.com/photos/rva30A3HUWI" },
       title: "NUX",
       /* the line on the Projects card */
@@ -454,6 +585,23 @@ const SITE = {
          (side is "l", "r" or "wide"), or a looping video with
          figure: { video, poster, alt, caption }. */
       layout: "dark",
+      stage: {
+        name: "NUX",
+        photo: "home/nux.jpg", photoAlt: "A cinema, colour graded",
+        credit: "Photo by Joseph Pearson on Unsplash", creditUrl: "https://unsplash.com/photos/rva30A3HUWI",
+        art: "screen",
+        phone: true, box: "#abc9db", cta: "Scroll inside\nthe phone to\nexplore it all!",
+        caption: "2025, fall\nHEC Montréal · individual project",
+        words: [
+          { text: "themes", x: 560, y: 330, sp: 0.8 },
+          { text: "streaming", x: 1300, y: 480, sp: 1 },
+          { text: "card sorting", x: 40, y: 760, sp: 1.4, tight: true },
+          { text: "prototype", x: 1500, y: 600, sp: 0.9 },
+          { text: "site map", x: 1320, y: 780, sp: 1.1 },
+          { text: "wireframes", x: 40, y: 825, sp: 0.6, tight: true },
+          { text: "play", x: 1460, y: 1050, sp: 1.3 }
+        ]
+      },
       notes: "tooltip",
       eyebrow: "UX ·\nResearch & Design",
       heroSubtitle: "A Streaming Platform Organized by Theme",
@@ -612,6 +760,24 @@ const SITE = {
          Images come from the final report, the persona and journey map PDFs,
          and the workshop photos in the recorded final presentation. */
       layout: "dark",
+      stage: {
+        name: "Habitooth",
+        photo: "home/habitooth-light.jpg", photoAlt: "A smile, printed in pink",
+        credit: "Photo by Amr Taha on Unsplash", creditUrl: "https://unsplash.com/photos/FMcKJXPQtY0",
+        art: "brush",
+        caption: "2025, winter\nHEC Montréal · team of two",
+        words: [
+          { text: "habits", x: 560, y: 330, sp: 0.8 },
+          { text: "Joe", x: 120, y: 380, sp: 1.2, tight: true },
+          { text: "brushing", x: 1300, y: 480, sp: 1 },
+          { text: "parents", x: 380, y: 520, sp: 0.7 },
+          { text: "rewards", x: 40, y: 640, sp: 1.4 },
+          { text: "workshop", x: 1500, y: 600, sp: 0.9 },
+          { text: "streaks", x: 1320, y: 780, sp: 1.1 },
+          { text: "journey", x: 60, y: 900, sp: 0.6, tight: true },
+          { text: "smile", x: 1460, y: 980, sp: 1.3 }
+        ]
+      },
       notes: "tooltip",
       eyebrow: "UX ·\nResearch & Design",
       heroSubtitle: "A Family Service for Better Dental Habits",

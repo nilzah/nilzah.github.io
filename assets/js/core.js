@@ -49,7 +49,8 @@ window.NZ = (function () {
 
   /* ---------- light / dark (pages that opt in with boot({ themes: true })) ---------- */
   var themes = false;
-  function theme() { try { return localStorage.getItem("nz-theme") === "light" ? "light" : "dark"; } catch (e) { return "dark"; } }
+  /* the site is light only (her call, 12 Dec); NUX opts out with theme: "dark" and stays dark */
+  function theme() { return "light"; }
   function setTheme(t) {
     try { localStorage.setItem("nz-theme", t); } catch (e) {}
     document.documentElement.setAttribute("data-theme", t);
@@ -59,13 +60,11 @@ window.NZ = (function () {
 
   function header(current) {
     return '<header class="hd">' +
-      '<p class="brand"><a href="index.html">Niloofar\nZahirisorouri</a></p>' +
+      '<p class="brand"><a href="index.html">NILZAH</a></p>' +
       '<nav class="nav" aria-label="Main">' +
         NAV.map(function (n) {
           return '<a href="' + n.href + '"' + (n.href === current ? ' aria-current="page"' : "") + ">" + n.label + "</a>";
         }).join("") +
-        (themes ? '<button class="theme-tg" type="button" data-theme-tg aria-label="Switch light or dark mode"><i aria-hidden="true"></i><span>' +
-          (theme() === "light" ? "Dark" : "Light") + "</span></button>" : "") +
       "</nav></header>";
   }
 
@@ -178,12 +177,13 @@ window.NZ = (function () {
   /* ---------- boot ---------- */
   function boot(opts) {
     opts = opts || {};
-    themes = !!opts.themes;
+    themes = opts.themes !== false;
     board = document.querySelector(".board");
     var hHost = document.querySelector("[data-header]");
     var fHost = document.querySelector("[data-footer]");
     if (hHost) hHost.innerHTML = header(opts.current || "");
     if (fHost) fHost.innerHTML = footer();
+    if (!themes) document.documentElement.removeAttribute("data-theme");
     if (themes) {
       document.documentElement.setAttribute("data-theme", theme());
       var tg = document.querySelector("[data-theme-tg]");

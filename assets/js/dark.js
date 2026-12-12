@@ -276,6 +276,8 @@ NZ.dark = function (p, host) {
   }
   function mediaHtml(f) {
     if (f.diagram) return diagramHtml(f.diagram);
+    if (f.pool) return poolHtml(f);
+    if (f.art) return '<div class="dk-art dk-art-' + esc(f.art) + ' rise">' + ((window.NZ_ART || {})[f.art] || "") + "</div>";
     if (f.slides) return f.width
       ? '<div style="width:' + esc(f.width) + ';margin-left:auto">' + carousel(f) + "</div>" : carousel(f);
     if (f.stack) {
@@ -288,7 +290,26 @@ NZ.dark = function (p, host) {
       (f.width ? ' style="width:' + esc(f.width) + ';margin-left:auto"' : "") + ">" + (f.video
       ? '<video src="assets/img/' + esc(f.video) + '"' + (f.poster ? ' poster="assets/img/' + esc(f.poster) + '"' : "") +
         ' autoplay muted loop playsinline preload="metadata" aria-label="' + esc(f.alt || "") + '"></video>'
-      : '<img src="assets/img/' + esc(f.src) + '" alt="' + esc(f.alt || "") + '" loading="lazy">') + "</div>";
+      : '<img src="assets/img/' + esc(f.src) + '" alt="' + esc(f.alt || "") + '" loading="lazy">') +
+      (f.credit ? '<a class="dk-credit" href="' + esc(f.creditUrl || "#") + '" target="_blank" rel="noopener">' + esc(f.credit) + "</a>" : "") + "</div>";
+  }
+
+  /* Oasis: the photo in an arch, like looking out at a pool, with a live water
+     ripple (SVG turbulence) that swells under the pointer, and a handwritten note */
+  function poolHtml(f) {
+    var id = "dk-ripple-" + (++noteCount);
+    return '<figure class="dk-pool rise">' +
+      '<svg class="dk-pool-svg" aria-hidden="true" focusable="false"><filter id="' + id + '" x="0" y="0" width="100%" height="100%">' +
+        '<feTurbulence type="fractalNoise" baseFrequency="0.008 0.03" numOctaves="2" seed="4" result="n">' +
+          '<animate attributeName="baseFrequency" dur="14s" values="0.008 0.03;0.011 0.036;0.008 0.03" repeatCount="indefinite"/></feTurbulence>' +
+        '<feDisplacementMap in="SourceGraphic" in2="n" scale="14" xChannelSelector="R" yChannelSelector="G"/></filter></svg>' +
+      '<span class="dk-pool-ring" aria-hidden="true"></span>' +
+      '<div class="dk-pool-arch"><img src="assets/img/' + esc(f.src) + '" alt="' + esc(f.alt || "") + '" style="filter:url(#' + id + ')" loading="lazy">' +
+        (f.credit ? '<a class="dk-credit" href="' + esc(f.creditUrl || "#") + '" target="_blank" rel="noopener">' + esc(f.credit) + "</a>" : "") + "</div>" +
+      (f.note ? '<figcaption class="dk-pool-note">' + esc(f.note) +
+        '<svg viewBox="0 0 120 70" aria-hidden="true"><path d="M8 8 C 40 8, 70 20, 96 52" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>' +
+        '<path d="M80 50 L97 54 L95 36" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></figcaption>' : "") +
+      "</figure>";
   }
 
   /* the NUX landing hero, live: cards on a turning ring. Pointing at the ring stops it,
@@ -301,6 +322,18 @@ NZ.dark = function (p, host) {
         '<img class="dk-arc-bg" src="assets/img/' + esc(arc.bg) + '" alt="" draggable="false">' +
         '<div class="dk-arc-cards"><div class="dk-arc-ring">' + cards + "</div></div>" +
         (arc.rail ? '<img class="dk-arc-rail" src="assets/img/' + esc(arc.rail) + '" alt="" draggable="false">' : "") +
+      "</div>";
+  }
+
+  /* the sideways NUX phone on its own (used by the stage opening) */
+  function phoneBox(ph, alt) {
+    var screens = (ph.screens || []).map(function (sc) {
+      return '<img src="assets/img/' + esc(sc.src) + '" alt="' + esc(sc.alt || "") + '" loading="lazy" draggable="false">';
+    }).join("");
+    return '<div class="dk-phone">' +
+        '<div class="dk-phone-screen" tabindex="0" aria-label="' + esc(alt || "Scrollable prototype") + '">' +
+          (ph.arc ? arcHtml(ph.arc) : "") + screens + "</div>" +
+        '<i class="dk-phone-b b1"></i><i class="dk-phone-b b2"></i><i class="dk-phone-b b3"></i><i class="dk-phone-b b4"></i>' +
       "</div>";
   }
 
@@ -398,6 +431,57 @@ NZ.dark = function (p, host) {
       '<span class="sh-rule dk-meta-rule draw" aria-hidden="true"></span>' +
     "</header>";
 
+  /* ---------- stage hero (try-out, 12 Dec): the project's photo, its animated
+     graphic over it, the short name very large, and rows of words that slide
+     sideways as you scroll ---------- */
+  if (p.stage) {
+    var sg = p.stage;
+    /* preview switch: ?look=textures shows the texture field instead of the drifting words */
+    var look = (new URLSearchParams(location.search).get("look")) || sg.look || "words";
+    /* scattered letters: each word is spread out over a line, letters at uneven gaps,
+       some smeared as if moving. Lines drift sideways and scrolling pushes them. */
+    var seed = 7; function rnd() { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; }
+    var lines = (sg.words || []).map(function (ln, i) {
+      var x = ln.x, spans = "";
+      ln.text.split("").forEach(function (ch) {
+        if (ch === " ") { x += 30 + rnd() * 60; return; }
+        var smear = rnd() < 0.28 ? " is-smear" : "";
+        spans += '<span class="stg-l' + smear + '" style="left:calc(' + x.toFixed(0) + ' * var(--u))">' + esc(ch) + "</span>";
+        x += ln.tight ? 22 : 30 + rnd() * 70;
+      });
+      return '<div class="stg-line" data-dir="' + (i % 2 ? 1 : -1) + '" data-sp="' + (ln.sp || 1) + '" style="top:calc(' + ln.y + ' * var(--u))">' + spans + "</div>";
+    }).join("");
+    hero =
+      '<header class="dk-stage">' +
+        '<nav class="sh-crumb sh-in stg-crumb" aria-label="Breadcrumb">' +
+          '<a href="index.html">Home</a>' + CHEV + '<a href="work.html">Projects</a>' + CHEV +
+          '<span aria-current="page">' + esc(p.title) + "</span></nav>" +
+        (sg.phone && look === "textures" ? "" : '<div class="stg-field" aria-hidden="true">' + lines + "</div>") +
+        (sg.phone && p.summary && p.summary.figure && p.summary.figure.phone
+          ? '<div class="stg-set stg-set-hold look-' + look + '">' +
+              (look === "textures" ? '<div class="nh-texwrap">' + ((window.NZ_ART || {}).nuxTex || "") + "</div>" : "") +
+              '<div class="nh-texwrap nh-iconwrap">' + ((window.NZ_ART || {}).nuxIcons || "") + "</div>" +
+              '<div class="stg-phone3 sh-in" style="--d:.2s">' + phoneBox(p.summary.figure.phone, p.summary.figure.alt) +
+                '<div class="nh-handswrap">' + ((window.NZ_ART || {}).nuxHands || "") + "</div>" +
+                '<h1 class="stg-name"><sup>&deg;</sup>' + esc(sg.name || p.title) + "</h1>" +
+                (sg.cta ? '<p class="stg-cta">' + String(sg.cta).split("\n").map(esc).join("<br>") + "</p>" : "") + (sg.cta && sg.phone ? '<svg class="stg-cta-arrow" viewBox="0 0 260 160" aria-hidden="true"><path class="stg-arrow-line" d="M23 19 C 28 96, 112 140, 238 131" /><path d="M219 114 L240 131 L216 146" /></svg>' : "") +
+                '<p class="stg-cap">' + esc(sg.caption || "").replace(/\n/g, "<br>") + "</p>" +
+              "</div>" +
+            "</div>"
+          :
+        '<div class="stg-set">' +
+          '<div class="stg-tile sh-in" style="--d:.15s">' +
+            (sg.art ? '<div class="dk-art stg-art rise">' + ((window.NZ_ART || {})[sg.art] || "") + "</div>" : "") +
+            '<p class="stg-cap">' + esc(sg.caption || "").replace(/\n/g, "<br>") + "</p>" +
+          "</div>" +
+          '<figure class="stg-photo sh-in" style="--d:.3s"><img src="assets/img/' + esc(sg.photo) + '" alt="' + esc(sg.photoAlt || "") + '">' +
+            (sg.credit ? '<a class="dk-credit" href="' + esc(sg.creditUrl || "#") + '" target="_blank" rel="noopener">' + esc(sg.credit) + "</a>" : "") + "</figure>" +
+          '<h1 class="stg-name sh-in" style="--d:.45s"><sup>&deg;</sup>' + esc(sg.name || p.title) + "</h1>" +
+        "</div>") +
+        '<p class="stg-sub sh-in" style="--d:.55s">' + esc(p.heroSubtitle || p.subtitle) + "</p>" +
+      "</header>";
+  }
+
   /* ---------- the photo between the problem and the study ---------- */
   var photo = p.photo
     ? '<figure class="dk-row dk-photo"><div class="dk-col dk-r">' +
@@ -414,7 +498,8 @@ NZ.dark = function (p, host) {
 
   host.innerHTML = '<div class="sh dk">' +
     hero +
-    section(p.summary, "r", { key: "summary" }) +
+    section(p.stage && p.stage.phone && p.summary && p.summary.figure && p.summary.figure.phone
+      ? Object.assign({}, p.summary, { figure: null }) : p.summary, "r", { key: "summary" }) +
     section(p.problem, "l", { key: "problem", rule: true }) +
     photo +
     section(p.study, p.study && p.study.side || "r", { key: "study" }) +
@@ -425,6 +510,22 @@ NZ.dark = function (p, host) {
     reflection +
   "</div>";
   document.querySelector(".board").classList.add("is-dark");
+
+  /* stage letters: a slow drift, plus a push from scrolling, each line its own way */
+  var stLines = host.querySelectorAll(".stg-line");
+  if (stLines.length) {
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var t0 = performance.now();
+    (function tick(now) {
+      var y = window.scrollY || 0, t = (now - t0) / 1000, W = window.innerWidth;
+      stLines.forEach(function (ln, i) {
+        var dir = +ln.getAttribute("data-dir"), sp = +ln.getAttribute("data-sp");
+        var x = (reduce ? 0 : Math.sin(t * 0.3 * sp + i) * 40) + y * (0.6 + 0.25 * sp);
+        ln.style.transform = "translate3d(" + (dir * x) + "px,0,0)";
+      });
+      requestAnimationFrame(tick);
+    })(t0);
+  }
 
   /* tooltips: keep them on screen, and let a tap open one on touch screens */
   host.querySelectorAll(".dk-tipterm").forEach(function (term) {
@@ -543,7 +644,7 @@ NZ.dark = function (p, host) {
     host.querySelectorAll(".dk-fig video").forEach(function (v) { v.removeAttribute("autoplay"); v.pause(); v.controls = true; });
   }
 
-  NZ.boot({ current: "work.html", accent: "research" });
+  NZ.boot({ current: "work.html", accent: "research", themes: p.theme !== "dark" });
   NZ.observeAll();
 
   /* diagrams: hovering or focusing an element lights everything that shares a key with it */

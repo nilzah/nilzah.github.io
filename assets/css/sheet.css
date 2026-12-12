@@ -78,8 +78,8 @@
 @keyframes sh-settle { from { scale: 1.07; filter: brightness(.55); } to { scale: 1; filter: none; } }
 
 .sh-crumb {
-  display: flex; flex-wrap: wrap; align-items: center; gap: calc(34 * var(--u));
-  font-size: calc(33 * var(--u)); line-height: calc(34 * var(--u));
+  display: flex; flex-wrap: wrap; align-items: center; gap: calc(20 * var(--u));
+  font-size: calc(21 * var(--u)); line-height: calc(24 * var(--u));
 }
 .sh-crumb a { position: relative; transition: color .25s var(--ease); }
 .sh-crumb a::after {
@@ -89,7 +89,7 @@
 }
 .sh-crumb a:hover { color: var(--yellow); }
 .sh-crumb a:hover::after { transform: scaleX(1); }
-.sh-crumb svg { width: calc(12 * var(--u)); height: calc(20 * var(--u)); flex: none; }
+.sh-crumb svg { width: calc(8 * var(--u)); height: calc(13 * var(--u)); flex: none; }
 .sh-crumb [aria-current] { color: var(--yellow); font-weight: 500; }
 
 .sh-eyebrow {
