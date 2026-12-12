@@ -44,7 +44,6 @@ window.NZ = (function () {
   var NAV = [
     { href: "work.html",    label: "Projects" },
     { href: "about.html",   label: "About" },
-    { href: "resume.html",  label: "Resume" },
     { href: "contact.html", label: "Contact" }
   ];
 
