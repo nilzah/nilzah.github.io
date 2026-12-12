@@ -11,6 +11,53 @@
 <script>document.documentElement.setAttribute("data-theme","light")</script>
 <link rel="stylesheet" href="assets/css/core.css?v=20261281">
 <link rel="stylesheet" href="assets/css/light.css?v=20261281">
+<style>
+  /* HOME on the case-study grid (12 Dec): column 1 = 374 to 774u (labels,
+     filters), column 2 = 796 to 1636u (text). Cards start at column 1. */
+  .hg { margin-left: calc(374 * var(--u)); width: calc(1262 * var(--u)); display: grid;
+        grid-template-columns: calc(400 * var(--u)) calc(840 * var(--u)); column-gap: calc(22 * var(--u)); }
+  .hg-k { grid-column: 1; margin: 0; font-weight: 700; font-size: calc(17 * var(--u)); line-height: calc(24 * var(--u));
+          text-transform: uppercase; letter-spacing: calc(.8 * var(--u)); }
+  .hg-main, .hg-body { grid-column: 2; }
+  .hg-hero { margin-top: calc(260 * var(--u)); }
+  .hg-hero .hg-k { padding-top: calc(18 * var(--u)); }
+  .hg-hero .statement { margin: 0; font-size: calc(50 * var(--u)); line-height: calc(58 * var(--u)); letter-spacing: calc(-1 * var(--u)); max-width: none; }
+  /* the intro runs exactly as wide as the title above it (her note) */
+  .hg-hero .hg-main { width: fit-content; }
+  .hg-hero .lead { width: 0; min-width: 100%; max-width: none; margin: calc(50 * var(--u)) 0 0;
+                   font-size: calc(19 * var(--u)); line-height: calc(29 * var(--u)); text-align: left; hyphens: manual; }
+  /* meta: label in column 1, value in column 2 */
+  .hg-meta { margin: calc(120 * var(--u)) 0 0 calc(374 * var(--u)); width: calc(1262 * var(--u)); }
+  .hg-meta > div { display: grid; grid-template-columns: calc(400 * var(--u)) calc(840 * var(--u)); column-gap: calc(22 * var(--u));
+                   align-items: baseline; padding: calc(10 * var(--u)) 0; }
+  .hg-meta .meta-k { margin: 0; font-size: calc(14 * var(--u)); line-height: calc(24 * var(--u)); text-transform: uppercase; letter-spacing: calc(.8 * var(--u)); }
+  .hg-meta .meta-v { font-size: calc(19 * var(--u)); line-height: calc(24 * var(--u)); }
+  /* selected work: label and stacked filters in column 1, arrows at the right */
+  .hg.pc { padding-top: 0; margin-top: calc(260 * var(--u)); align-items: end; }
+  .hg-side .pc-filter, .hg-side .pc-opts { flex-direction: column; align-items: flex-start; gap: calc(14 * var(--u)); }
+  .hg-side .pc-filter { margin-top: calc(40 * var(--u)); }
+  .hg-side .pc-k { margin-bottom: calc(6 * var(--u)); }
+  .hg.pc .pc-nav { grid-column: 2; justify-content: flex-end; margin: 0; }
+  .pc-rail { margin-top: calc(20 * var(--u)); }
+  .pc-track { padding-left: calc(374 * var(--u)); scroll-padding-left: calc(374 * var(--u)); }
+  /* about */
+  .hg-about { margin-top: calc(20 * var(--u)); } /* the rail already keeps room for the open card */
+  .hg-body p { margin: 0 0 calc(20 * var(--u)); max-width: calc(600 * var(--u)); font-size: calc(19 * var(--u)); line-height: calc(29 * var(--u)); }
+  .hg-end { height: calc(260 * var(--u)); }
+  @media (max-width: 999px) {
+    .hg, .hg-meta { margin-left: 0; width: auto; padding: 0; display: block; }
+    .hg-k { display: block; font-size: 11px; line-height: 1.4; margin-bottom: 10px; }
+    .hg-hero { margin-top: 60px; } .hg-hero .hg-k { padding-top: 0; }
+    .hg-hero .statement { font-size: 32px; line-height: 1.1; }
+    .hg-hero .hg-main { width: auto; } .hg-hero .lead { width: auto; min-width: 0; font-size: 15px; line-height: 1.5; margin-top: 22px; max-width: none; }
+    .hg-meta { margin-top: 40px; } .hg-meta > div { grid-template-columns: 110px 1fr; column-gap: 12px; padding: 4px 0; }
+    .hg-meta .meta-k { font-size: 11px; } .hg-meta .meta-v { font-size: 14px; }
+    .hg.pc { margin-top: 70px; } .hg-side .pc-filter { margin-top: 14px; flex-direction: row; } .hg-side .pc-opts { flex-direction: row; gap: 16px; }
+    .pc-track { padding-left: 20px; scroll-padding-left: 20px; }
+    .hg-about { margin-top: 70px; } .hg-body p { font-size: 15px; line-height: 1.5; max-width: none; }
+    .hg-end { height: 70px; }
+  }
+</style>
 </head>
 <body class="grain">
 <a class="skip" href="#main">Skip to content</a>
@@ -18,18 +65,20 @@
 <div class="board" id="main">
   <div data-header></div>
 
-  <!-- ============ hero ============ -->
-  <section class="wrap">
-    <p class="eyebrow" data-role></p>
-    <h1 class="statement" data-statement></h1>
-    <p class="lead" data-intro></p>
-    <dl class="meta-row rise" data-meta></dl>
+  <!-- ============ hero (case-study grid, 12 Dec) ============ -->
+  <section class="hg hg-hero">
+    <p class="hg-k" data-role></p>
+    <div class="hg-main">
+      <h1 class="statement" data-statement></h1>
+      <p class="lead" data-intro></p>
+    </div>
   </section>
+  <dl class="hg-meta rise" data-meta></dl>
 
   <!-- ============ selected work ============ -->
-  <section class="wrap pc" aria-labelledby="h-work">
-    <h2 class="pc-h rise" id="h-work">Selected work</h2>
-    <div class="pc-bar">
+  <section class="hg pc" aria-labelledby="h-work">
+    <div class="hg-side">
+      <h2 class="hg-k" id="h-work">Selected work</h2>
       <div class="pc-filter">
         <p class="pc-k">Showing</p>
         <div class="pc-opts" data-filter role="group" aria-label="Filter projects">
@@ -38,11 +87,11 @@
           <button class="pc-opt" type="button" data-val="design" aria-pressed="false">Design</button>
         </div>
       </div>
-      <div class="pc-nav">
-        <button class="pc-arr prev" type="button" data-prev aria-label="Previous projects">&#8592;</button>
-        <button class="pc-arr next" type="button" data-next aria-label="More projects">&#8594;</button>
-        <a class="pc-all" href="work.html">See all projects &#8594;</a>
-      </div>
+    </div>
+    <div class="pc-nav">
+      <button class="pc-arr prev" type="button" data-prev aria-label="Previous projects">&#8592;</button>
+      <button class="pc-arr next" type="button" data-next aria-label="More projects">&#8594;</button>
+      <a class="pc-all" href="work.html">See all projects &#8594;</a>
     </div>
   </section>
   <div class="pc-rail at-start" data-rail>
@@ -53,14 +102,11 @@
   <a class="pc-all-m" href="work.html">See all projects &#8594;</a>
 
   <!-- ============ about ============ -->
-  <section class="wrap sec" aria-labelledby="h-about">
-    <h2 class="sec-h rise" id="h-about">About</h2>
-    <div class="sec-col">
-      <span class="sec-rule draw-r" aria-hidden="true"></span>
-      <div class="sec-body" data-about></div>
-    </div>
+  <section class="hg hg-about" aria-labelledby="h-about">
+    <h2 class="hg-k" id="h-about">About</h2>
+    <div class="hg-body" data-about></div>
   </section>
-
+  <div class="hg-end"></div>
 
   <div data-footer></div>
 </div>
@@ -69,7 +115,8 @@
 <script src="assets/js/core.js?v=20261281"></script>
 <script>
 (function () {
-  document.querySelector("[data-role]").textContent = SITE.roleLong;
+  // two lines on the grid label: "UX Researcher" / "Human-AI Interaction"
+  document.querySelector("[data-role]").innerHTML = SITE.roleLong.split(/\s*\|\s*/).map(NZ.esc).join("<br>");
   document.querySelector("[data-statement]").innerHTML =
     "Research that drives decisions,<br><em>not decorates them.</em>";
   document.querySelector("[data-intro]").textContent = SITE.introShort;
