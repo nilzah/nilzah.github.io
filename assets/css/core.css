@@ -577,3 +577,20 @@ html[data-theme="light"] .foot-big {
 .foot-mail:hover, .foot-big:hover, .foot-soc:hover, .foot a:hover { color: #e296c4 !important; }
 .foot-big, html[data-theme="light"] .foot-big, .board .foot-big { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='46' height='46' viewBox='0 0 46 46'%3E%3Ccircle cx='23' cy='23' r='20' fill='%23fbf190' stroke='%230c0706' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='19' r='2.7' fill='%230c0706'/%3E%3Ccircle cx='30' cy='19' r='2.7' fill='%230c0706'/%3E%3Cpath d='M14 27a10 10 0 0 0 18 0' fill='none' stroke='%230c0706' stroke-width='2.8' stroke-linecap='round'/%3E%3C/svg%3E") 23 23, pointer !important; }
 @media (max-width: 599px) { .foot-big, html[data-theme="light"] .foot-big, .board .foot-big { cursor: pointer !important; } }
+
+/* footer on the case-study grid (12 Dec): contacts in column 1 (374 to 774u),
+   "Get in touch!" and "Let's Talk" in column 2 (796u on), desktop only */
+@media (min-width: 600px) {
+  html body .board .foot.foot-g { display: grid; grid-template-columns: calc(400 * var(--u)) minmax(0, 1fr); column-gap: calc(22 * var(--u));
+    padding: calc(70 * var(--u)) calc(52 * var(--u)) calc(110 * var(--u)) calc(374 * var(--u)); }
+  html body .board .foot .foot-socs { grid-column: 1; grid-row: 1; align-self: end; display: flex; flex-direction: column; gap: calc(14 * var(--u)); padding: 0 0 calc(18 * var(--u)); } /* bottom line sits on the baseline of "Let's Talk" */
+  html body .board .foot .foot-main { grid-column: 2; grid-row: 1; }
+  html body .board .foot .foot-k, html body .board .foot .foot-soc { font-size: calc(24 * var(--u)); line-height: calc(31 * var(--u)); }
+  html body .board .foot .foot-k { font-weight: 700; margin: 0 0 calc(10 * var(--u)); }
+  html body .board .foot .foot-soc { font-weight: 400; align-self: flex-start; }
+  html body .board .foot .foot-big { font-size: calc(176 * var(--u)); line-height: calc(176 * var(--u)); letter-spacing: calc(-2 * var(--u)); margin: 0; }
+}
+@media (max-width: 599px) {
+  .foot.foot-g { display: flex; flex-direction: column; }
+  .foot-g .foot-main { order: 1; } .foot-g .foot-socs { order: 2; margin-top: 18px; }
+}

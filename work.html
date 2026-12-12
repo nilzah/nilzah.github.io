@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
 <script>document.documentElement.setAttribute("data-theme","light")</script>
-<link rel="stylesheet" href="assets/css/core.css?v=20261282">
+<link rel="stylesheet" href="assets/css/core.css?v=20261285">
 <style>
   /* PROJECTS (12 Dec redesign): the case-study grid. Column 1 = 374 to 774u
      (cards), column 2 = 796 to 1636u (names, text). Lots of empty space. */
@@ -50,15 +50,15 @@
   .pj-more { max-width: calc(440 * var(--u)); opacity: 0; transform: translateY(calc(-8 * var(--u)));
              transition: opacity .35s var(--ease), transform .45s var(--ease); }
   .pj-item:hover .pj-more, .pj-item:focus-within .pj-more { opacity: 1; transform: none; }
-  .pj-item:hover .pj-name { transform: translateX(calc(10 * var(--u))); }
+
   .pj-sum { margin: calc(26 * var(--u)) 0 0; font-size: calc(17 * var(--u)); line-height: 1.45; }
   .pj-go { margin: calc(12 * var(--u)) 0 0; font-weight: 500; font-size: calc(16 * var(--u)); }
   .pj-cred { position: relative; z-index: 2; margin: calc(10 * var(--u)) 0 0; font-size: calc(13 * var(--u)); color: var(--mute); }
   .pj-cred a { text-decoration: underline; text-underline-offset: .15em; }
   .pj-list + .pj-empty { margin-top: calc(20 * var(--u)); }
-  .pj-end { height: calc(260 * var(--u)); }
+  .pj-end { height: calc(40 * var(--u)); }
   @media (max-width: 999px) {
-    .pj { margin: 0; width: auto; padding: 0 20px; display: block; }
+    .pj { margin: 0; width: auto; padding: 0; display: block; }
     .pj .pj-k { display: block; margin-bottom: 8px; font-size: 11px; }
     .pj-head { margin-top: 70px; } .pj-title { font-size: 30px; line-height: 1.1; }
     .pj-bar { font-size: 13px; gap: 16px; margin-top: 18px; }
@@ -71,8 +71,37 @@
     .pj-go { display: none; } .pj-cred { font-size: 11px; }
     .pj-end { height: 80px; }
   }
+
+  /* 12 Dec: type matches the case-study pages (labels 24u, text 25u/33u) */
+  .pj .pj-k, .pj-note .pj-k { font-size: calc(24 * var(--u)); line-height: calc(31 * var(--u)); letter-spacing: calc(.6 * var(--u)); }
+  .pj-head .pj-k { padding-top: 0; }
+  .pj-note p.pj-t, .pj-anti p { font-size: calc(25 * var(--u)); line-height: calc(33 * var(--u)); max-width: none; }
+  .pj-bar, .pj-bar .pc-filter { font-size: calc(21 * var(--u)); }
+  .pj-name { font-size: calc(32 * var(--u)); }
+  .pj-type, .pj-yr { font-size: calc(18 * var(--u)); }
+  .pj-sum { font-size: calc(21 * var(--u)); } .pj-go { font-size: calc(19 * var(--u)); } .pj-cred { font-size: calc(15 * var(--u)); }
+  /* anti-portfolio note at the end of the list */
+  .pj-anti { margin-top: calc(260 * var(--u)); scroll-margin-top: calc(160 * var(--u)); }
+  .pj-anti .pj-txt2 { grid-column: 2; }
+  .pj-anti p { margin: 0 0 calc(20 * var(--u)); }
+  .pj-anti .pj-alink { display: inline-block; margin-top: calc(14 * var(--u)); font-weight: 700; color: #1e34c4; border-bottom: calc(2 * var(--u)) solid currentColor; padding-bottom: calc(4 * var(--u)); transition: color .25s var(--ease); }
+  .pj-anti .pj-alink:hover { color: #e296c4; }
+  @media (max-width: 999px) {
+    .pj .pj-k, .pj-note .pj-k { font-size: 11px; line-height: 1.4; }
+    .pj-note p.pj-t, .pj-anti p { font-size: 14px; line-height: 1.55; }
+    .pj-bar { font-size: 13px; } .pj-name { font-size: 18px; } .pj-type, .pj-yr { font-size: 11px; } .pj-sum { font-size: 14px; } .pj-cred { font-size: 11px; }
+    .pj-anti { margin-top: 70px; scroll-margin-top: 30px; }
+  }
+
+  /* credit on the photo, low opacity; "Open case study" removed (her note) */
+  .pj-item > .pj-cred { position: absolute; z-index: 2; left: calc(26 * var(--u)); top: calc(228 * var(--u)); margin: 0;
+    font-size: calc(15 * var(--u)); color: #fff; opacity: 0; transition: opacity .35s var(--ease); }
+  .pj-item:hover > .pj-cred, .pj-item:focus-within > .pj-cred { opacity: .6; }
+  .pj-item > .pj-cred:hover { opacity: 1; }
+  .pj-item > .pj-cred a { color: inherit; }
+  @media (max-width: 999px) { .pj-item > .pj-cred { left: 10px; top: calc(58vw - 26px); opacity: .6; font-size: 11px; } }
 </style>
-<link rel="stylesheet" href="assets/css/light.css?v=20261282">
+<link rel="stylesheet" href="assets/css/light.css?v=20261285">
 </head>
 <body class="grain">
 <a class="skip" href="#main">Skip to content</a>
@@ -103,13 +132,17 @@
     <div class="pj-list" data-cards></div>
     <p class="pc-k pj-empty" data-empty hidden>Nothing matches that filter yet.</p>
   </section>
+  <section class="pj pj-anti" id="anti" aria-labelledby="h-anti">
+    <h2 class="pj-k" id="h-anti">Anti-portfolio</h2>
+    <div class="pj-txt2" data-anti></div>
+  </section>
   <div class="pj-end"></div>
 
   <div data-footer></div>
 </div>
 
-<script src="assets/js/content.js?v=20261282"></script>
-<script src="assets/js/core.js?v=20261282"></script>
+<script src="assets/js/content.js?v=20261285"></script>
+<script src="assets/js/core.js?v=20261285"></script>
 <script>
 (function () {
   var state = NZ.getView();
@@ -140,9 +173,10 @@
         '<p class="pj-type">' + NZ.esc(NZ.catLabel(p).replace(/\n/g, " ")) + '</p>' +
         '<p class="pj-yr">' + NZ.esc(p.year || "") + '</p>' +
         '<div class="pj-more"><p class="pj-sum">' + NZ.esc(p.subtitle) + '</p>' +
-          '<p class="pj-go" aria-hidden="true">Open case study &#8594;</p>' +
-          (ph.credit ? '<p class="pj-cred">Photo by <a href="' + ph.url + '" target="_blank" rel="noopener">' + NZ.esc(ph.credit) + '</a> on Unsplash</p>' : "") +
-        '</div></div></article>';
+        '</div></div>' +
+      // photo credit sits on the photo, faint, shown on hover (her note)
+      (ph.credit ? '<p class="pj-cred">Photo by <a href="' + ph.url + '" target="_blank" rel="noopener">' + NZ.esc(ph.credit) + '</a> on Unsplash</p>' : "") +
+      '</article>';
   }
 
   function render() {
@@ -167,6 +201,11 @@
     NZ.setView(state);
     pressed(); render();
   });
+
+  // anti-portfolio note: its text lives in content.js (SITE.anti.intro)
+  document.querySelector("[data-anti]").innerHTML =
+    SITE.anti.intro.map(function (t) { return "<p>" + NZ.esc(t) + "</p>"; }).join("") +
+    '<a class="pj-alink" href="anti.html">Open the anti-portfolio &#8594;</a>';
 
   pressed(); render();
   NZ.boot({ current: "work.html", accent: state.interest });

@@ -9,8 +9,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
 <script>document.documentElement.setAttribute("data-theme","light")</script>
-<link rel="stylesheet" href="assets/css/core.css?v=20261282">
-<link rel="stylesheet" href="assets/css/light.css?v=20261282">
+<link rel="stylesheet" href="assets/css/core.css?v=20261285">
+<link rel="stylesheet" href="assets/css/light.css?v=20261285">
 <style>
   /* HOME on the case-study grid (12 Dec): column 1 = 374 to 774u (labels,
      filters), column 2 = 796 to 1636u (text). Cards start at column 1. */
@@ -56,6 +56,20 @@
     .pc-track { padding-left: 20px; scroll-padding-left: 20px; }
     .hg-about { margin-top: 70px; } .hg-body p { font-size: 15px; line-height: 1.5; max-width: none; }
     .hg-end { height: 70px; }
+  }
+
+  /* 12 Dec: type matches the case-study pages (labels 24u, text 25u/33u) */
+  .hg-k, .hg-meta .meta-k { font-size: calc(24 * var(--u)); line-height: calc(31 * var(--u)); letter-spacing: calc(.6 * var(--u)); }
+  .hg-hero .hg-k { padding-top: calc(12 * var(--u)); }
+  .hg-hero .lead, .hg-body p { font-size: calc(25 * var(--u)); line-height: calc(33 * var(--u)); }
+  .hg-body p { max-width: calc(840 * var(--u)); }
+  .hg-meta .meta-v { font-size: calc(25 * var(--u)); line-height: calc(31 * var(--u)); }
+  .hg .pc-filter, .hg .pc-nav { font-size: calc(21 * var(--u)); }
+  .pc-sum { font-size: calc(21 * var(--u)); } .pc-go { font-size: calc(19 * var(--u)); } .pc-cred { font-size: calc(15 * var(--u)); }
+  @media (max-width: 999px) {
+    .hg-k, .hg-meta .meta-k { font-size: 11px; line-height: 1.4; }
+    .hg-hero .lead, .hg-body p { font-size: 15px; line-height: 1.5; }
+    .hg-meta .meta-v { font-size: 14px; } .hg .pc-filter { font-size: 13px; } .pc-sum { font-size: 14px; } .pc-cred { font-size: 11px; }
   }
 </style>
 </head>
@@ -111,8 +125,8 @@
   <div data-footer></div>
 </div>
 
-<script src="assets/js/content.js?v=20261282"></script>
-<script src="assets/js/core.js?v=20261282"></script>
+<script src="assets/js/content.js?v=20261285"></script>
+<script src="assets/js/core.js?v=20261285"></script>
 <script>
 (function () {
   // two lines on the grid label: "UX Researcher" / "Human-AI Interaction"

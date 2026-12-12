@@ -149,6 +149,7 @@
   transition: opacity .28s var(--ease), transform .28s var(--ease), visibility 0s linear .28s;
 }
 .dk-tip strong { font-weight: 700; }
+.dk-body .dk-tipterm .dk-tip strong { color: inherit; } /* the Study section colours bold text; keep the term readable in its tooltip */
 .dk-tipterm.tip-below .dk-tip { bottom: auto; top: calc(100% + 12px); transform: translateY(-6px); }
 .dk-tipterm:hover .dk-tip, .dk-tipterm:focus-visible .dk-tip, .dk-tipterm.is-open .dk-tip {
   opacity: 1; visibility: visible; transform: none; transition-delay: 0s;
