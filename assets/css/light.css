@@ -70,3 +70,10 @@ html[data-theme="light"] .pb-paper .dg-tag.is-on { background: #1e34c4; border-c
 html[data-theme="light"] .pb-paper .dg-item.is-on { border-color: #1e34c4; color: #1e34c4; }
 
 html[data-theme="light"] .pb-note.pb-name { color: #1e34c4; }
+/* severity matrix, monochrome (12 Dec): one ink, tints by level */
+html[data-theme="light"] .dg-matrix { --mx: 30,52,196; }
+html[data-theme="light"] .dg-matrix.mx-pink { --mx: 212,111,171; }
+html[data-theme="light"] .dg-cell { background: rgba(var(--mx), calc(var(--a) * 1.1)); border: 1px solid rgba(var(--mx), .28); }
+html[data-theme="light"] .dg-cell:hover, html[data-theme="light"] .dg-cell:focus-visible { background: rgb(var(--mx)); }
+html[data-theme="light"] .dg-cell .dg-cell-t { color: #fff; }
+html[data-theme="light"] .dg-yk, html[data-theme="light"] .dg-xk { color: rgb(var(--mx)); }

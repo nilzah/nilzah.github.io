@@ -196,13 +196,13 @@ const SITE = {
 
       summary: {
         heading: "Summary",
-        body: "Oasis Market is an early-stage start-up building the first online marketplace dedicated to hot tubs in North America, bringing listings from many independent retailers into a single platform. The site was already live with its first users, and before scaling up traffic, the Oasis team chose to put it in front of real buyers and see where the journey held up.\n\nAs a team of five from the MSc in User Experience at HEC Montréal, we planned and ran a usability evaluation of the complete buyer journey, from the first visit to the homepage through to contacting a seller.",
+        body: "Oasis Market is building the first online marketplace for hot tubs in North America. The site was already live, and before scaling up, the team wanted to see where real buyers got stuck.\n\nAs a team of five from the MSc in User Experience at HEC Montréal, we evaluated the full buyer journey, from the homepage to contacting a seller.",
         figure: null
       },
 
       problem: {
         heading: "The Problem",
-        body: "Oasis had a working platform and a clear ambition, but little evidence yet of how first-time visitors would experience it. What the team needed to know was whether a visitor would understand what Oasis is, find a product that fit their needs, and feel confident enough to take the next step.\n\nThat confidence matters more than usual here, because a hot tub costs thousands of dollars and most people would normally want to see one in person, or at least speak to a dealer, before committing to it. Asking someone to make that decision online, from a seller they have never heard of, puts a lot of weight on what the site itself communicates."
+        body: "Oasis needed to know whether first-time visitors would understand what it is, find a hot tub that fits, and feel confident enough to act.\n\nA hot tub costs thousands of dollars, and most people want to see one or talk to a dealer first. Buying online from an unknown seller puts a lot of weight on what the site communicates."
       },
 
       study: {
@@ -213,12 +213,12 @@ const SITE = {
       steps: [
         {
           n: "01", title: "Framing the questions", side: "l",
-          body: "We translated the client's concerns into six research questions, each paired with a testable hypothesis, and grouped them under the three stages of the journey: value proposition, browsing and discovery, and trust and decision-making.",
+          body: "We turned the client's concerns into six research questions, each paired with a testable hypothesis, grouped under the three stages of the journey: value proposition, browsing and discovery, and trust and decision-making.",
           note: { term: "testable hypothesis", text: "a prediction stated so the data can support or contradict it, for example that one way of searching will be faster than the other." }
         },
         {
           n: "02", title: "Designing the tasks", side: "r",
-          body: "We built a four-step buyer journey on the live site, made up of six tasks that ran from forming a first impression of the homepage to messaging a seller. Product search was tested twice with the same participants, once using keyword search only and once using filters only, so the two approaches could be compared directly.",
+          body: "We built a four-step buyer journey on the live site, with six tasks from a first look at the homepage to messaging a seller. Search was tested twice, once with keywords only and once with filters only, so the two could be compared.",
           figure: {
             diagram: {
               alt: "The buyer journey tested: a first impression of the homepage, finding a hot tub with keyword search and with filters, then trust and contacting a seller",
@@ -240,12 +240,12 @@ const SITE = {
         },
         {
           n: "03", title: "Running the sessions", side: "l",
-          body: "We recruited sixteen potential hot tub buyers through social media, targeting homeowners over 30, since they are the people most likely to have both the space and the budget for a purchase of this size. Participants' interests matched Oasis's intended market, including athletic training and recovery, home improvement and outdoor living, and hydrotherapy.\n\nEach person completed a remote moderated session of 30 to 60 minutes on their own computer, with tasks delivered through a Useberry overlay on the live website and sessions recorded in MS Teams.",
+          body: "- Sixteen potential hot tub buyers, recruited through social media\n- Homeowners over 30, with interests that matched Oasis's market\n- One remote moderated session each, 30 to 60 minutes\n- Tasks delivered through Useberry on the live site, recorded in MS Teams",
           note: { term: "remote moderated session", text: "the participant works from home on their own computer while a moderator follows along live, gives the tasks and asks follow-up questions." }
         },
         {
           n: "04", title: "Measuring", side: "r",
-          body: "We combined behavioural, self-report and qualitative measures, so that what people did, what they rated and what they said could be checked against each other through triangulation. Behaviour was logged on an observation grid, questionnaires ran in Qualtrics, and think-aloud and a short interview captured the reasons behind both.",
+          body: "We combined three kinds of measures, so that what people did, rated and said could be checked against each other through triangulation:\n\n- Behaviour, logged on an observation grid\n- Self-report, through questionnaires in Qualtrics\n- Qualitative, through think-aloud and a short interview",
           note: { term: "triangulation", text: "checking a finding against more than one kind of evidence, so it does not rest on a single measure." },
           figure: {
             diagram: {
@@ -286,7 +286,7 @@ const SITE = {
         },
         {
           n: "05", title: "Analysing", side: "l",
-          body: "We used t-tests to compare conditions such as search against filters, checked scale reliability with Cronbach's alpha, and ran a thematic analysis of the think-aloud and interview data, counting how many participants raised each theme unprompted.\n\nIssues were then placed on a severity matrix that weighs how often a problem occurred against its likely impact on conversion.",
+          body: "- t-tests to compare conditions, such as search against filters\n- Cronbach's alpha to check scale reliability\n- Thematic analysis of the think-aloud and interviews\n\nEach issue was then placed on a severity matrix: how often it occurred against its likely impact on conversion.",
           note: { term: "Cronbach's alpha", text: "a check that the items of a questionnaire scale measure the same thing, so their scores can be added together." },
           figure: {
             below: true,
@@ -303,25 +303,25 @@ const SITE = {
         },
         {
           n: "06", title: "Delivering", side: "r",
-          body: "The findings went to the client as a prioritized set of recommendations across three time horizons (immediate, one to three months, and three to six months), each linked to the evidence behind it and to published usability research. We also included a technical blueprint for search and filtering and a set of SEO recommendations."
+          body: "The client received prioritized recommendations across three time horizons (now, one to three months, three to six months), each linked to its evidence, plus a technical blueprint for search and filtering and SEO recommendations."
         }
       ],
 
       results: {
         heading: "Results",
-        body: "The evaluation was presented to the Oasis team in April 2026. The findings and recommendations belong to the client and are not public, so they are not included here.\n\nIf you are interested in how the study was run or what kind of evidence it produced, I’ll be happy to connect on LinkedIn."
+        body: "The study was presented to Oasis in April 2026. The findings belong to the client, so they are not shared here.\n\nIf you want to know how the study was run, I’ll be happy to connect on LinkedIn."
       },
       /* any phrase listed here becomes a link wherever it appears on the page */
       links: { "LinkedIn": "https://linkedin.com/in/nilooz" },
 
       setsUp: {
         heading: "What The Work\nSets Up",
-        body: "The report was written to be acted on. Every recommendation carries a priority level, a type (strategic or technical), and the area of the site it affects. The recommendations are organized across three time horizons, so the team can hand technical fixes to developers right away while planning the larger strategic changes that shape how the platform grows."
+        body: "Every recommendation has a priority, a type (strategic or technical) and the area of the site it affects. Developers can pick up the technical fixes right away, while the team plans the bigger strategic changes."
       },
 
       reflectionHeading: "What I took from it",
       reflection:
-        "I was involved in every stage of the study, and my main focus was turning the results into recommendations the company could act on. That meant separating what could be fixed within weeks from what needed longer-term thinking, so the report would help Oasis now and still be useful as the platform grows.\n\nThe study was designed around specific tasks and pages, but some of what we observed went beyond any single screen. It touched on what the site communicated about the company's values and identity, and on the distance between how Oasis sees its brand and how participants actually perceived it. This is what I find most interesting about user experience. You can zoom in on one process and measure it carefully, but each person experiences the product as a whole, shaped by their previous experiences and their own values. Finding the common ground across those individual perceptions is where the most useful insights come from."
+        "My main focus was turning the results into recommendations Oasis could act on, separating quick fixes from longer-term thinking.\n\nSome of what we saw went beyond any single screen: the gap between how Oasis sees its brand and how participants perceived it. That is what I find most interesting in UX. You can measure one process carefully, but people experience the product as a whole."
     },
 
     {
@@ -376,12 +376,12 @@ const SITE = {
 
       summary: {
         heading: "Summary",
-        body: "Tavendi is a Montreal-based startup that helps people sell second-hand items on marketplaces such as Facebook Marketplace, with its own payment system for the moment the buyer pays. Tavendi asked our team to evaluate that payment experience, both online and in person, and to find out what stands between a first-time buyer and using it.\n\nWe designed and ran the full study ourselves, from the research questions and the protocol to recruiting participants, moderating the sessions, the analysis and the final report presentation to the company.\n\n**A note on confidentiality:** Tavendi asked that the data and results stay private, so this page walks through how the study was built and run, and the kinds of insight it produced, without the findings themselves."
+        body: "Tavendi is a Montreal startup that helps people sell second-hand items on marketplaces like Facebook Marketplace, with its own payment system. Our team evaluated that payment experience, online and in person, for first-time buyers, and ran the whole study, from research questions to the final presentation.\n\n**A note on confidentiality:** Tavendi asked that the data and results stay private, so this page shows how the study was built, not its findings."
       },
 
       problem: {
         heading: "The Problem",
-        body: "When two strangers meet to hand over a used jacket, most of them pay the way they always have, in cash or with a bank transfer. A payment system built into the selling platform asks both of them to change a habit, and to trust a newer company with their money in the middle of a deal.\n\nSo the question was not only whether people could get through the payment flow, but whether they would choose to. Our mandate was to evaluate the effectiveness and satisfaction of Tavendi's online and in-person payment flows in a mid-fidelity mobile prototype, including two ways of confirming an in-person handover: scanning a QR code or entering a six-digit code.",
+        body: "Most people pay strangers for used items in cash or by bank transfer. A built-in payment system asks them to change a habit and trust a newer company mid-deal.\n\nSo the question was not only whether people could pay, but whether they would choose to. We evaluated the effectiveness and satisfaction of the online and in-person flows in a mobile prototype, including two ways to confirm a handover: a QR code or a six-digit code.",
         note: { term: "effectiveness and satisfaction", text: "two of the three parts of usability in the ISO 9241-11 standard. Effectiveness asks whether people can complete the task; satisfaction asks how they feel about doing it." }
       },
 
@@ -393,15 +393,15 @@ const SITE = {
       steps: [
         {
           n: "01", title: "Scoping the mandate", side: "l",
-          body: "We bounded the evaluation to what a first-time buyer meets at the moment of paying: the mobile prototype, and only its payment flows. Creating a listing and everything after the sale were left out, and so were professional resellers, so that the study could go deep on one moment rather than skim the whole product.\n\nFrom the client's brief we set five objectives, each tied to effectiveness, satisfaction or the choice to adopt: whether people complete a payment, where they meet friction, how confident and safe they feel, why they would abandon, and whether any of that explains how people choose to pay."
+          body: "We focused on one moment: a first-time buyer paying, in the mobile prototype. Listings, after-sale and professional resellers were left out.\n\nFive objectives followed from the brief: whether people complete a payment, where they meet friction, how safe they feel, why they would abandon, and how they choose to pay."
         },
         {
           n: "02", title: "Five research questions", side: "r",
-          body: "The objectives became five research questions: whether first-time buyers can complete an in-person payment, what friction gets in their way, whether one verification method is more satisfying than the other, how well the flow conveys trust, security and anonymity, and how all of this affects which payment option people pick when they have a choice.\n\nFor the comparison between the two verification methods we also wrote a formal hypothesis, so that a preference could be tested statistically instead of only described."
+          body: "- Can first-time buyers complete an in-person payment?\n- What friction gets in their way?\n- Is one verification method more satisfying than the other?\n- Does the flow convey trust, security and anonymity?\n- How does all this affect which payment option they pick?\n\nA formal hypothesis let us test the comparison between the two methods statistically."
         },
         {
           n: "03", title: "A protocol that compares fairly", side: "l",
-          body: "Every participant tried both verification methods, in a counterbalanced order, and the order of the online and in-person tasks was randomized, so that whatever someone saw first could not pass for a preference. Each moderated session took about an hour.",
+          body: "Each participant tried both verification methods in a counterbalanced order, and the online and in-person tasks were randomized, so order could not pass for preference. Each moderated session took about an hour.",
           note: { term: "counterbalanced", text: "half the participants meet method A first and half meet method B first, so learning and fatigue spread evenly across both methods." },
           figure: {
             diagram: {
@@ -430,7 +430,7 @@ const SITE = {
         },
         {
           n: "04", title: "Four kinds of evidence", side: "r",
-          body: "Each goal of the study was measured with more than one kind of evidence, so that what people did, what they rated and what they said could be checked against each other. Think-aloud captured reasoning in the moment, an observation grid recorded hesitations, errors and backtracking, surveys after each task measured perceived security, ease of use and social comfort, and a semi-structured interview at the end got at the reasons behind them.",
+          body: "Every goal had more than one kind of evidence:\n\n- Think-aloud, for reasoning in the moment\n- An observation grid, for hesitations, errors and backtracking\n- Surveys after each task, for security, ease and social comfort\n- A closing interview, for the reasons behind them",
           note: { term: "observation grid", text: "a coding sheet the observer fills in live, marking each hesitation, error or step back against the task it happened in." },
           figure: {
             diagram: {
@@ -468,11 +468,11 @@ const SITE = {
         },
         {
           n: "05", title: "Recruiting and running the sessions", side: "l",
-          body: "We recruited the participants ourselves, against criteria that matched the people Tavendi is built for: adults in Montreal who use a smartphone daily, already pay digitally, sell second-hand casually rather than professionally, and had never used Tavendi's payment system.\n\nThe sessions were moderated and recorded, with screen and audio, while the participant worked through the tasks in the prototype, built in Uizard, and thought aloud."
+          body: "We recruited adults in Montreal who use a smartphone daily, already pay digitally, sell second-hand casually, and had never used Tavendi's payments.\n\nSessions were moderated and recorded while participants used the Uizard prototype and thought aloud."
         },
         {
           n: "06", title: "Analysis and recommendations", side: "r",
-          body: "We analysed the think-aloud and interview recordings with an inductive thematic analysis, letting the themes come from what participants said, and compared the survey scores of the two verification methods with independent-samples t-tests.\n\nEach issue was then rated for severity and weighed against how much it could affect adoption, which decided its priority. The recommendations were grouped into immediate actions, short-term design changes and a longer-term adoption strategy.",
+          body: "- An inductive thematic analysis of the think-aloud and interviews\n- Independent-samples t-tests comparing the two verification methods\n- Each issue rated for severity and its effect on adoption\n\nRecommendations were grouped into immediate actions, short-term design changes and a longer-term adoption strategy.",
           note: { term: "inductive thematic analysis", text: "coding the transcripts without a fixed list of categories, and grouping the codes into themes as patterns appear." },
           figure: {
             below: true,
@@ -491,12 +491,12 @@ const SITE = {
 
       results: {
         heading: "Results",
-        body: "The findings and the data behind them belong to Tavendi and stay confidential at the company's request.\n\nWhat I can share is their shape. They were organized around the five research questions and covered whether people could complete each flow, where they hesitated, how the two verification methods compared, how well the flow communicated trust and security, and how it held up against the ways people already pay. We presented them to the founder and the development team as a report and a presentation, with every recommendation tied to the evidence behind it."
+        body: "The findings belong to Tavendi and stay confidential.\n\nThey were organized around the five research questions, from task completion and hesitation to trust, and how the flow compared with the ways people already pay. We presented them to the founder and the development team, each recommendation tied to its evidence."
       },
 
       reflectionHeading: "What I took from it",
       reflection:
-        "This was a group project, and most of the work was shared across the five of us, from the protocol to the sessions and the report.\n\nThe biggest lesson was how different two questions can be: can people complete a task, and would they choose to. A clean completion rate says nothing about whether someone will trust a new company with their money, so the study had to hear people think and talk, not only watch what they did. Designing the measures so that each goal had more than one kind of evidence is what made the two questions answerable side by side."
+        "This was a group project, and most of the work was shared across the five of us.\n\nThe biggest lesson: whether people can complete a task and whether they would choose to are different questions. A clean completion rate says nothing about trust, so we had to hear people think and talk, not only watch them."
     },
 
     {
@@ -614,7 +614,7 @@ const SITE = {
 
       summary: {
         heading: "Summary",
-        body: "NUX is a concept for a mobile streaming platform that groups movies, series, games and learning content into thematic worlds, so that someone who finishes an indie game can move on to a documentary or a series set in the same kind of world. I took it from the information architecture through to a high-fidelity prototype, and tested the structure at each stage with card sorting, tree testing and a first-click test.",
+        body: "NUX is a concept for a mobile streaming platform that groups movies, series, games and learning content into thematic worlds. I took it from information architecture to a high-fidelity prototype, testing the structure along the way with card sorting, tree testing and a first-click test.",
         figure: {
           side: "wide",
           alt: "The NUX prototype inside a phone held sideways. Scroll inside the screen to go from the landing page through every screen.",
@@ -642,7 +642,7 @@ const SITE = {
 
       problem: {
         heading: "The Problem",
-        body: "Most streaming services organize their catalogue by format and genre, which keeps a game, a film and a design talk about the same idea in three separate places. NUX starts from the opposite premise, that discovery should follow the feel of a world rather than the type of media.\n\nThe design was built around Sam Frances, a photographer in her mid-twenties whose real passion is video games. She holds stories to a high standard of world-building and craft, and a typical session starts on her phone when she wants something meaningful but compact. The risk in the premise was clear from the start: if people do not actually think in themes, a theme-first structure would only add friction.",
+        body: "Streaming services sort their catalogue by format and genre. NUX asks whether discovery could follow the feel of a world instead.\n\nThe design was built around Sam Frances, a photographer and keen gamer who wants something meaningful but compact on her phone. The risk was clear: if people don't think in themes, a theme-first structure only adds friction.",
         note: { term: "Sam Frances", text: "the persona selected for this project, a gamer who follows a story across formats once it has her attention." }
       },
 
@@ -652,7 +652,7 @@ const SITE = {
 
       study: {
         heading: "The Process",
-        body: "The project started with a heuristic evaluation of an existing platform, then moved through five rounds of design and testing. Each round tested an assumption from the one before it, and changed the structure or the screens before I moved on."
+        body: "I started with a heuristic evaluation of an existing platform, then went through five rounds of design and testing, each one testing an assumption from the last."
       },
 
       /* the numbered steps under The Process. side is the column the text sits in.
@@ -661,7 +661,7 @@ const SITE = {
       steps: [
         {
           n: "01", title: "Heuristic evaluation of Coursera", side: "l",
-          body: "Before designing anything, I ran a heuristic evaluation of Coursera against Nielsen's ten usability heuristics, using Capian. Coursera is not a streaming service, but its courses are delivered in a streaming format, and people browse, preview, choose and resume them much as they would a film or a series. That made it a useful stand-in for the behaviours NUX would have to support.\n\nI found more than five usability issues and documented the five that best represented broader patterns, each with a severity rating and a recommendation. The two critical ones were unclear pricing at checkout and a repeated \u201cUp next\u201d section that left people unsure of their progress. Two others, no way to save a course for later and no way back out of checkout, became things I wanted NUX to handle from its first wireframes.",
+          body: "I evaluated Coursera against Nielsen's ten heuristics using Capian. Its courses are browsed, previewed and resumed much like films, which made it a good stand-in.\n\n- Five issues documented, each with a severity and a recommendation\n- Critical: unclear pricing at checkout, and a repeated “Up next” section\n- No way to save for later or back out of checkout, which NUX handles from its first wireframes",
           note: { term: "Capian", text: "a UX audit tool that captures screens as you browse, so each issue can be tagged with the heuristic it breaks and its severity." },
           figure: {
             beside: true, dots: true, zoom: true, ratio: "1600/900", fit: "contain", bg: "#1d2122",
@@ -680,11 +680,11 @@ const SITE = {
         },
         {
           n: "02", title: "Card sorting and the first site map", side: "l",
-          body: "In an open card sort with 10 participants, 9 grouped the content by format even when asked to group it by theme. Cross-media titles, such as a story that exists as both a game and a series, were placed inconsistently, and the few theme labels people did create were personal and hard to compare.\n\nSo the first site map became a hybrid. The Mood Worlds stayed at the core of discovery, format-based browsing moved into Search for people who think in formats, and each world got a fixed, recognizable name with light format filters inside it."
+          body: "In an open card sort, 9 of 10 participants grouped content by format, even when asked to sort by theme.\n\nSo the first site map became a hybrid: Mood Worlds at the core, format browsing in Search, and each world with a fixed name and light format filters."
         },
         {
           n: "03", title: "Tree testing and the final site map", side: "r",
-          body: "A TreeJack test of that structure showed two breakdowns. On the personal landing page, 0% of participants completed the task of finding something new directly. They looped between Your Mix, Explore, Mood Worlds and Search, because the pathways I had offered for different mental models were not different enough from each other. In the follow-up task, most people started in the Mood Worlds but were quickly drawn into individual titles instead of the theme page.\n\nIn the final site map, Your Mix became the signed-in Home with two clear zones, Continue and Discover New. The Mood Worlds got short descriptions and format filters, and Explore was narrowed to community and new releases so it no longer overlapped with discovery.",
+          body: "A TreeJack test showed two breakdowns:\n\n- 0% found something new directly from the landing page; people looped between pathways that felt too alike\n- People started in the Mood Worlds but drifted into single titles\n\nIn the final map, Your Mix became the Home with Continue and Discover New, the worlds got descriptions and filters, and Explore was narrowed to community and new releases.",
           note: { term: "TreeJack", text: "a tree testing tool by Optimal Workshop. Participants look for items in a bare text version of the site's structure, with no visual design to lean on." },
           figure: {
             ratio: "1809/1066", fit: "contain", bg: "#f5f5f5",
@@ -696,16 +696,16 @@ const SITE = {
           }
         },
         {
-          n: "04", title: "Three grids for three kinds of screens", side: "l",
-          body: "Before drawing screens, I set up a grid for each kind of page. Task screens such as Your Mix and Search use an eight-column grid with 24 px margins and 16 px gutters, which keeps scanning quick and even. The Mood Worlds use a modular matrix of five columns and three rows, so no world looks more important than another. The world pages use a hierarchical grid with a 440 px hero column, which gives the artwork and the story the most weight on the page.",
+          n: "04", title: "Three grids for three kinds of screens", side: "l", split: true,
+          body: "I set up a grid for each kind of page:\n\n- Task screens: eight columns, 24 px margins, 16 px gutters\n- Mood Worlds: a five-by-three modular matrix, so no world dominates\n- World pages: a hierarchical grid with a 440 px hero column",
           figure: { beside: true, width: "82%", stack: [
             { src: "nux-grid-1.png", alt: "Grid 1, multicolumn: eight columns with 24 px margins and 16 px gutters" },
             { src: "nux-grid-2.png", alt: "Grid 2, modular matrix: five columns and three rows of 72 px modules with 20 px gutters" },
             { src: "nux-grid-3.png", alt: "Grid 3, hierarchical: three uneven columns with a wide hero column and 24 px gutters" } ] }
         },
         {
-          n: "05", title: "From wireframe to prototype", side: "r",
-          body: "The wireframes focused on the two personal landing pages and the catalogue page, since that is where the personalization happens. Each recommendation carries a \"Why you may like it\" section and removable \"considered criteria\" tags, so people can see the logic and change it. An optional mood survey offers lighter suggestions on days when someone's mood does not match their usual interests, without overwriting those interests.\n\nOn the catalogue page, the community section sits right after the content ends, because that is when people most want to see how others reacted, and only then does the page suggest what to watch next. In the prototype these structures stayed the same, while the screens took on a dark theme suited to evening viewing and a single typeface, Montserrat, with hierarchy set through weight and size.",
+          n: "05", title: "From wireframe to prototype", side: "r", split: true,
+          body: "The wireframes covered the personal Home and the catalogue page, where the personalization happens. Each recommendation says why it was picked, with tags people can remove, and the community section comes right after the content ends. The prototype kept this structure and added a dark theme for evening viewing.",
           figure: {
             duo: [
               { ratio: "1000/1200", start: 1, slides: [
@@ -719,25 +719,25 @@ const SITE = {
           }
         },
         {
-          n: "06", title: "First-click test", side: "l",
-          body: "I tested the onboarding and personal landing screens with a first-click test of eleven tasks. Ten people were recruited and six completed every task. The click maps and heat maps showed where people clicked first, and which actions they had to search for before finding them.",
+          n: "06", title: "First-click test", side: "l", split: true,
+          body: "A first-click test of eleven tasks on the onboarding and landing screens: ten people recruited, six completed every task. Click maps and heat maps showed where people clicked first, and what they had to hunt for.",
           figure: { src: "nux-heatmap.jpg", beside: true, alt: "Click map and heat map for one task of the first-click test", caption: "Click map and heat map for the task of finding out why something was recommended." }
         }
       ],
 
       results: {
         heading: "Results",
-        body: "Every one of the eleven tasks reached a 100% completion rate. Primary actions such as signing in or exploring by world took 3.2 to 5.1 seconds on average. Secondary actions such as skipping onboarding, returning to something recently started or saving something for later took 22 to 26 seconds, and the heat maps showed people scanning the screen before they found them.\n\nWhen asked why something had been recommended to them, participants went straight to \"Why you may like it\", which suggested the explainable recommendations read the way they were meant to."
+        body: "- All eleven tasks reached a 100% completion rate\n- Primary actions took 3.2 to 5.1 seconds on average\n- Secondary actions, like skipping onboarding or saving for later, took 22 to 26 seconds\n\nAsked why something was recommended, people went straight to \"Why you may like it\"."
       },
 
       setsUp: {
         heading: "What I Would\nChange Next",
-        body: "The next iteration would give secondary actions like Skip and Save a clearer place in the visual hierarchy, make the save icon less ambiguous, and separate optional paths more clearly from primary ones.\n\nI would also change the test itself. Some of the early hesitation came from the concept rather than the layout, because thematic worlds and explainable recommendations were new to participants, so future tests would open with a short, neutral introduction to the platform."
+        body: "Next, I would give secondary actions like Skip and Save a clearer place, make the save icon less ambiguous, and separate optional paths from primary ones.\n\nI would also open future tests with a short introduction, since some hesitation came from the new concept rather than the layout."
       },
 
       reflectionHeading: "What I took from it",
       reflection:
-        "The card sort was the most useful surprise of the project. I had asked participants to sort by theme and most of them sorted by format anyway, which said more about how strong the existing mental model is than any amount of desk research would have. It turned the project from designing a purely thematic platform into designing a bridge between the way people already browse and the way NUX wants them to.\n\nTree testing did something similar to my own assumptions, since the extra pathways I had added for flexibility turned out to be the source of the confusion."
+        "The card sort was the best surprise. Asked to sort by theme, most people sorted by format, which showed how strong the existing mental model is. It turned NUX into a bridge between how people already browse and how NUX wants them to.\n\nTree testing did the same to my own assumptions: the extra pathways I added for flexibility were the source of the confusion."
     },
 
     {
@@ -790,12 +790,12 @@ const SITE = {
 
       summary: {
         heading: "Summary",
-        body: "Habitooth is a service concept for Docter & Gambit, a dental care brand that wanted to move beyond physical products toward a technology-driven approach to oral health for customers under 40, built around preventive dentistry.\n\nWith one teammate, I went from user interviews and personas to a design thinking workshop with eight participants, a convergent session, and customer journey maps for a child and his parent. The result is Habitooth, an app, potentially paired with physical products, that turns daily brushing into a game for kids and takes the nagging out of it for their parents."
+        body: "Habitooth is a service concept for Docter & Gambit, a dental care brand moving toward technology-driven, preventive oral health for customers under 40.\n\nWith one teammate, I went from interviews and personas to a design thinking workshop and customer journey maps. The result is an app that turns brushing into a game for kids and takes the nagging out of it for parents."
       },
 
       problem: {
         heading: "The Problem",
-        body: "The brief asked: **how might we support and delight Docter & Gambit's customers through an improved dental hygiene routine?**\n\nNobody needs to be told that they should brush their teeth. The interviews pointed to a different problem: brushing is a chore people rush through on autopilot, and for children it is a chore someone else makes them do. An app that only reminds people to brush would just add one more voice telling them what to do.",
+        body: "The brief asked: **how might we support and delight Docter & Gambit's customers through an improved dental hygiene routine?**\n\nEveryone knows they should brush. The real problem is that brushing is a chore people rush through, and for kids, one that someone else makes them do. A reminder app would just add one more nagging voice.",
         note: { term: "how might we", text: "a design thinking format for turning a problem into an open question, broad enough to allow many answers and narrow enough to act on." }
       },
 
@@ -807,12 +807,12 @@ const SITE = {
       steps: [
         {
           n: "01", title: "User interviews", side: "l", mt: 83,
-          body: "My teammate and I wrote the interview guide together, thirteen questions about routines, motivation, products, dentist visits and the gap between the routine people have and the one they would like. We interviewed two participants who fit the target audience, and added the interview videos provided in the course.\n\nWe recorded and analysed the answers to find the moments where intention and habit come apart: when people are tired, rushed or bored, and how they decide they are done.",
+          body: "We wrote a thirteen-question interview guide on routines, motivation, products and dentist visits, interviewed two people from the target audience, and added the course's interview videos.\n\nWe looked for the moments where intention and habit come apart: when people are tired, rushed or bored.",
           note: { term: "interview guide", text: "questions included “How do you know when you are done?”, “What is preventing you from achieving your ideal routine?” and “If you're lazy or busy, describe your dental routine.”" }
         },
         {
           n: "02", title: "Joe, a persona who would rather not", side: "r",
-          body: "From the interviews we developed two personas. My primary persona was Joe, a ten-year-old who sees brushing as homework. He brushes because his parents make him and because he is afraid of the dentist, zones out halfway, forgets which teeth he has already done, and hides a toothache because telling anyone could mean a dentist visit.\n\nJoe made the problem sharper. A solution that works for him has to be engaging enough that he wants to do it, without anyone standing over him.",
+          body: "Our primary persona was Joe, a ten-year-old who sees brushing as homework:\n\n- He brushes because his parents make him\n- He zones out and forgets which teeth he has done\n- He hides a toothache to avoid the dentist\n\nA solution for Joe has to make him want to brush, with no one standing over him.",
           figure: {
             diagram: {
               alt: "Joe's persona: his objectives, motivations, behaviours, pain points and needs, linked to the Habitooth features that answer them",
@@ -879,17 +879,17 @@ const SITE = {
         },
         {
           n: "03", title: "Design thinking workshop", side: "r", mt: 122,
-          body: "We ran a workshop with eight participants: the two of us and three people each of us recruited. The first ideation round used the Value Proposition Canvas to map Joe's jobs, pains and gains against what a product could offer. The second used the Alter Ego method, asking how Steve Jobs or Snoop Dogg would solve the problem, to push the group past the obvious answers. A Power of Ten round was planned but dropped for time.",
+          body: "We ran a workshop with eight participants, in two ideation rounds:\n\n- The Value Proposition Canvas, to map Joe's jobs, pains and gains\n- The Alter Ego method, asking how Steve Jobs or Snoop Dogg would solve it, to get past the obvious answers",
           note: { term: "Alter Ego method", text: "participants take on the mindset of a well-known person and generate ideas as that person would. It loosens up a group that keeps returning to safe answers." },
           figure: { src: "habitooth-workshop-wide.jpg", mt: 45, alt: "Participants around the table during the design thinking workshop, faces hidden", caption: "The workshop. Faces are hidden to protect the participants." }
         },
         {
           n: "04", title: "Convergent thinking", side: "r", mt: 173,
-          body: "After the workshop, my teammate and I sorted through everything it produced. We prioritized the ideas with a mix of frameworks, including a 2×2 matrix, and our own judgment of what would actually change Joe's routine, which narrowed a wall of sticky notes down to one direction: make brushing social and rewarding, and give parents a role that is not nagging."
+          body: "We prioritized the workshop ideas with a 2×2 matrix and our own judgment, down to one direction: make brushing social and rewarding, and give parents a role that is not nagging."
         },
         {
           n: "05", title: "Two journeys, one routine", side: "l",
-          body: "Joe is the user, but his parents decide whether the app is downloaded at all, help with onboarding and keep encouraging him. So I mapped two customer journeys side by side: one for Joe and one for his mother, Emilia, a busy working parent tired of bedtime battles.\n\nEach map follows five steps, from the struggle before the app to the habit after it, with the actions, the cognitive and emotional load, and the opportunities at each one. Joe's journey runs from resistance through a playful “Cool Kids Questionnaire” and a digital oath to streaks and guild challenges. Emilia's runs from frustration to passive monitoring, and ends with her recommending the app to other parents.",
+          body: "Joe uses the app, but his mother Emilia decides whether it gets downloaded. So I mapped both journeys side by side, five steps each:\n\n- Joe: from resistance, through a playful questionnaire and a digital oath, to streaks and guild challenges\n- Emilia: from bedtime battles to passive monitoring, to recommending the app to other parents",
           note: { term: "guild", text: "a gaming term for a group of players who team up for shared goals. In Habitooth, a group of friends who keep their streaks together." },
           figure: {
             diagram: {
@@ -940,7 +940,7 @@ const SITE = {
 
       results: {
         heading: "The Concept",
-        body: "Habitooth is a service built for a long-term relationship rather than a one-time purchase, promoting awareness, education and prevention. The app, potentially paired with physical products, tailors its recommendations to a short questionnaire and offers three approaches.",
+        body: "Habitooth is built for a long-term relationship, not a one-time purchase. The app, possibly paired with physical products, tailors itself to a short questionnaire and offers three approaches.",
         approaches: {
           items: [
             { icon: "family", title: "Kids and Family", pick: "Joe's pick", for: "Turns dental care into a game the whole family plays.",
@@ -952,17 +952,17 @@ const SITE = {
           ],
           shared: "Each approach can add optional products that make dental care more engaging, and some features carry across approaches."
         },
-        after: "For Joe, the Kids and Family approach does the work. He forms a guild with his friends, keeps a streak, and has a companion character, not an AI chatbot, with him while he brushes. His parents set the milestones instead of the reminders, and he can earn rewards such as a custom 3D model of his teeth. Schools could use the same service to reach more children."
+        after: "For Joe, Kids and Family does the work: a guild with his friends, a streak, and a companion character while he brushes. His parents set milestones instead of reminders, and he can earn rewards like a 3D model of his teeth."
       },
 
       setsUp: {
         heading: "What Comes Next",
-        body: "The concept has not been tested yet, so the next step is user testing: whether it engages children, whether it eases parents' worries, and whether that engagement lasts long enough to change habits.\n\nThe social side needs its own research, especially guilds and group tracking among children, and what the service would do to peer dynamics if schools adopted it. The concept could also grow into physical products, such as customizable or interactive toothbrushes and health monitoring devices."
+        body: "The concept has not been tested yet. Next is user testing: does it engage kids, ease parents' worries, and last long enough to change habits?\n\nThe social side, guilds and group tracking among children, needs its own research."
       },
 
       reflectionHeading: "What I took from it",
       reflection:
-        "Designing for a ten-year-old meant designing for two people at once. Joe is the one who brushes, but his mother is the one who downloads the app, so a concept that only delighted him would never reach him. Mapping both journeys is what turned a game for kids into a service for families.\n\nI also wrote in the report that we hoped it works, but would not know until we tested it. That is still true, and it is the part of the project I would most like to go back to."
+        "Designing for a ten-year-old meant designing for two people. Joe brushes, but his mother downloads the app, so mapping both journeys turned a kids' game into a family service.\n\nWe wrote that we hoped it works but would not know until we tested it. That is the part I would most like to go back to."
     },
 
     {

@@ -1,0 +1,107 @@
+/* ==========================================================
+   NEW GRID (12 Dec, Niloofar's mark-up on Habitooth).
+   Two columns taken from the opening: the graphic tile
+   (374 to 774) and the photo (796 to 1636).
+   Column 1 holds the small uppercase labels (section names,
+   step numbers, notes); column 2 holds the text and figures.
+   Wide figures span both columns. Desktop only.
+   ========================================================== */
+@media (min-width: 1000px) {
+  .dk > .dk-row { margin-left: calc(33 * var(--u)); margin-right: calc(32 * var(--u)); }
+
+  .dk-row { grid-template-columns: calc(400 * var(--u)) calc(840 * var(--u)); column-gap: calc(22 * var(--u)); }
+  .dk-row > .dk-l, .dk-row > .dk-r { display: contents; }
+  .dk-row > .dk-l > *, .dk-row > .dk-r > * { grid-column: 2; max-width: none !important; }
+  .dk-row > .dk-col > .dk-h { grid-column: 1; grid-row: 1; }
+  /* step numbers sit on top of the step title in column 2, like before */
+  .dk-row > .dk-wide, .dk-row > .dk-col.dk-wide { grid-column: 1 / -1; }
+  .dk-row > .dk-col.dk-wide > * { grid-column: auto; }
+
+  /* labels: small, bold, uppercase */
+  .dk-h, .dk .dk-h { font-size: calc(24 * var(--u)); line-height: calc(31 * var(--u)); font-weight: 700;
+    text-transform: uppercase; letter-spacing: calc(.6 * var(--u)); margin: 0; color: #0d0d0d; }
+  .dk-step-h { margin: calc(6 * var(--u)) 0 calc(20 * var(--u)); font-size: calc(32 * var(--u)); line-height: calc(38 * var(--u)); }
+
+  /* text */
+  .dk-body { margin-top: 0; }
+  .dk-step-h + .dk-body { margin-top: 0; }
+  .dk .sh-text { font-size: calc(25 * var(--u)); line-height: calc(33 * var(--u)); }
+  .dk .sh-text p + p { margin-top: calc(20 * var(--u)); }
+
+  /* margin notes (Barstow) sit under the label in column 1 */
+  .dk-row > .dk-side { display: block; grid-column: 1; grid-row: 1 / span 3; padding-top: calc(70 * var(--u)); }
+  .dk-row > .dk-side > * { grid-column: auto; }
+  .dk-side .dk-rule { display: none; }
+  .dk-side .dk-note { max-width: none; }
+
+  /* figures in a section's text column stay in column 2; captions too */
+  .dk-cap { max-width: none; } /* captions run to the right edge of their image */
+  .dk-below, .dk-beside { margin-top: calc(40 * var(--u)); padding: 0 !important; }
+  .dk-col.dk-after { grid-row: auto; }
+
+  /* the big title under the opening starts at column 2, uppercase */
+  .stg-sub { width: calc(840 * var(--u)); margin-left: calc(455 * var(--u)); margin-right: 0;
+    font-size: calc(48 * var(--u)); line-height: calc(64 * var(--u)); font-weight: 800; text-transform: uppercase; letter-spacing: 0; }
+
+  /* rhythm between sections */
+  .dk-summary { margin-top: calc(150 * var(--u)); }
+  .dk-row + .dk-row { margin-top: calc(120 * var(--u)); }
+  .dk-fig { margin-top: calc(70 * var(--u)) !important; }
+}
+/* NUX is dark: labels white */
+html:not([data-theme="light"]) .dk .dk-h { color: #fff; }
+@media (min-width: 1000px) { .dk-row > .dk-after > .dk-body { margin-top: calc(48 * var(--u)); } }
+html[data-theme="light"] .dg-jtab.is-on { color: #fff; }
+@media (min-width: 1000px) {
+  .dk-row > .dk-col > .dk-body ~ *:not(.dk-body):not(.dk-h):not(.dk-step-n):not(.dk-step-h) { margin-top: calc(40 * var(--u)); }
+  .stg-set-hold { height: calc(800 * var(--u)); }
+}
+@media (min-width: 1000px) { .dk-stage:has(.stg-set-hold) .stg-sub { margin-top: calc(60 * var(--u)); } }
+/* captions start from the left (her note, 12 Dec) */
+.ap-shared { text-align: left; }
+.ap-shared p { margin-left: 0; }
+/* figures placed beside a step (dk-beside is display:contents here) need their own gap under the text */
+@media (min-width: 1000px) { .dk-row > .dk-beside > :first-child { margin-top: calc(56 * var(--u)) !important; } }
+/* split step (NUX grids): text in column 1, figure in column 2, tops aligned */
+@media (min-width: 1000px) {
+  .dk-split > .dk-col:not(.dk-beside) > * { grid-column: 1; }
+  .dk-split > .dk-beside > :first-child { grid-column: 2; grid-row: 1 / span 3; margin-top: 0 !important; align-self: start; }
+  .dk-split > .dk-beside > .dk-cap { grid-column: 2; grid-row: 4; }
+  .dk-split .dk-step-h { max-width: none; }
+}
+@media (min-width: 1000px) {
+  .dk-split { grid-template-rows: auto auto auto 1fr; }
+  .dk-split > .dk-beside > :first-child { grid-row: 1 / -1; margin-left: 0 !important; }
+}
+@media (min-width: 1000px) {
+  .dk-split { grid-template-rows: auto auto 1fr auto; }
+  .dk-split > .dk-beside > :first-child { grid-row: 1 / 4; }
+  .dk-split > .dk-col:not(.dk-beside) > .dk-body { align-self: start; }
+  .dk-split > .dk-beside > .dk-cap { grid-row: 4; }
+}
+/* more air after a full-width figure before the next section (her note on NUX) */
+@media (min-width: 1000px) { .dk-row.dk-fig + .dk-row { margin-top: calc(200 * var(--u)); } }
+/* NUX grids: right edge on the right edge of column 2 */
+@media (min-width: 1000px) { .dk-split > .dk-beside > .dk-stack { margin-left: auto !important; } }
+/* after a code-drawn diagram the gap is tighter than after photos (her note on Oasis) */
+@media (min-width: 1000px) { .dk-row.dk-fig:has(.dg) + .dk-row { margin-top: calc(130 * var(--u)); } }
+/* ===== CONSISTENT RHYTHM (her note, 12 Dec) =====
+   Every gap between sections = Summary to Problem (120u).
+   Pictures and diagrams inside a section get 85u of air above. */
+@media (min-width: 1000px) {
+  .dk > .dk-row + .dk-row,
+  .dk > .dk-row.dk-fig + .dk-row,
+  .dk > .dk-row.dk-fig:has(.dg) + .dk-row,
+  .dk > .dk-row[style*="--mt"] { margin-top: calc(120 * var(--u)) !important; }
+  .dk > .dk-row.dk-fig { margin-top: calc(85 * var(--u)) !important; }
+  .dk-row > .dk-beside > :first-child, .dk-below { margin-top: calc(85 * var(--u)) !important; }
+  .dk-split > .dk-beside > :first-child { margin-top: 0 !important; }
+  .dk-row > .dk-col > .dk-body ~ *:not(.dk-body):not(.dk-h):not(.dk-step-n):not(.dk-step-h) { margin-top: calc(85 * var(--u)); }
+}
+/* bullet lists in body text */
+.dk-list { margin: 0; padding-left: 1.1em; }
+.dk-list li { margin: 0 0 .35em; }
+.dk-list li::marker { color: var(--blue); }
+.sh-text p + .dk-list, .sh-text .dk-list + p { margin-top: calc(20 * var(--u)); }
+/* after the NUX photo pairs (full-width images, not drawn diagrams) the next step needs more air */
+@media (min-width: 1000px) { .dk > .dk-row.dk-fig:not(:has(.dg)) + .dk-row { margin-top: calc(180 * var(--u)) !important; } }

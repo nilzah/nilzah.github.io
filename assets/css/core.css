@@ -572,3 +572,8 @@ html[data-theme="light"] .foot-big {
   cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='46' height='46' viewBox='0 0 46 46'%3E%3Ccircle cx='23' cy='23' r='20' fill='%231e34c4' stroke='%23ffffff' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='19' r='2.7' fill='%23ffffff'/%3E%3Ccircle cx='30' cy='19' r='2.7' fill='%23ffffff'/%3E%3Cpath d='M14 27a10 10 0 0 0 18 0' fill='none' stroke='%23ffffff' stroke-width='2.8' stroke-linecap='round'/%3E%3C/svg%3E") 23 23, pointer;
 }
 @media (max-width: 599px) { html[data-theme="light"] .foot-big { cursor: pointer; } }
+
+/* footer, every page (12 Dec): everything turns pink on hover, yellow smiley on "Let's Talk" (NUX is the reference) */
+.foot-mail:hover, .foot-big:hover, .foot-soc:hover, .foot a:hover { color: #e296c4 !important; }
+.foot-big, html[data-theme="light"] .foot-big, .board .foot-big { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='46' height='46' viewBox='0 0 46 46'%3E%3Ccircle cx='23' cy='23' r='20' fill='%23fbf190' stroke='%230c0706' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='19' r='2.7' fill='%230c0706'/%3E%3Ccircle cx='30' cy='19' r='2.7' fill='%230c0706'/%3E%3Cpath d='M14 27a10 10 0 0 0 18 0' fill='none' stroke='%230c0706' stroke-width='2.8' stroke-linecap='round'/%3E%3C/svg%3E") 23 23, pointer !important; }
+@media (max-width: 599px) { .foot-big, html[data-theme="light"] .foot-big, .board .foot-big { cursor: pointer !important; } }

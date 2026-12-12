@@ -46,9 +46,18 @@ NZ.dark = function (p, host) {
   function paras(t, note, noteId) {
     var used = false;
     return String(t || "").split(/\n\n+/).map(function (chunk) {
-      var html = inline(chunk, used ? null : note, noteId);
-      if (html.indexOf("dk-term") > -1) used = true;
-      return "<p>" + html.replace(/\n/g, "<br>") + "</p>";
+      var lines = chunk.split("\n");
+      if (!lines.every(function (l) { return /^- /.test(l); })) {
+        var html = inline(chunk, used ? null : note, noteId);
+        if (html.indexOf("dk-term") > -1) used = true;
+        return "<p>" + html.replace(/\n/g, "<br>") + "</p>";
+      }
+      {
+        return '<ul class="dk-list">' + lines.map(function (l) {
+          var li = inline(l.slice(2), used ? null : note, noteId);
+          if (li.indexOf("dk-term") > -1) used = true;
+          return "<li>" + li + "</li>"; }).join("") + "</ul>";
+      }
     }).join("");
   }
 
@@ -400,7 +409,7 @@ NZ.dark = function (p, host) {
       ? '<div class="dk-col dk-' + other + ' dk-beside">' + mediaHtml(f) +
           (f.caption ? '<p class="dk-cap rise">' + esc(f.caption) + "</p>" : "") + "</div>"
       : "";
-    return '<section class="dk-row dk-step"' + mt(st.mt) + ' aria-labelledby="dk-s-' + i + '">' +
+    return '<section class="dk-row dk-step' + (st.split ? ' dk-split' : '') + '"' + mt(st.mt) + ' aria-labelledby="dk-s-' + i + '">' +
         '<div class="dk-col dk-' + side + '">' +
           '<p class="dk-step-n rise">' + esc(st.n) + "</p>" +
           '<h3 class="dk-step-h rise" id="dk-s-' + i + '">' + esc(st.title) + "</h3>" +
