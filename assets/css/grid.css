@@ -105,3 +105,4 @@ html[data-theme="light"] .dg-jtab.is-on { color: #fff; }
 .sh-text p + .dk-list, .sh-text .dk-list + p { margin-top: calc(20 * var(--u)); }
 /* after the NUX photo pairs (full-width images, not drawn diagrams) the next step needs more air */
 @media (min-width: 1000px) { .dk > .dk-row.dk-fig:not(:has(.dg)) + .dk-row { margin-top: calc(180 * var(--u)) !important; } }
+.sh.dk .dk-row.dk-polls-cards { margin-top: calc(40 * var(--u)) !important; } .dk-polls-cards .dk-poll-grid { margin-top: 0; }

@@ -108,7 +108,8 @@ NZ.dark = function (p, host) {
           "</div>"
         : "") +
     "</section>" +
-    (s.figure && s.figure.beside ? "" : figure(s.figure));
+    (s.figure && s.figure.beside ? "" : figure(s.figure)) +
+    (s.flips ? flipsHtml(s.flips) : "");
   }
 
   /* an image or a looping video after a section.
@@ -297,7 +298,155 @@ NZ.dark = function (p, host) {
       (a.shared ? '<div class="ap-shared"><span class="ap-bracket" aria-hidden="true"></span><p>' + esc(a.shared) + "</p></div>" : "") +
     "</div>";
   }
+  /* a row of app screens in rounded windows. Pointing at one lifts it, dims
+     the others and scrolls the full screen through its window. */
+  function screensHtml(f) {
+    return '<div class="dk-screens rise" style="--n:' + f.screens.length + '">' + f.screens.map(function (sc) {
+      return '<figure class="dk-scr"><div class="dk-scr-win"><img src="assets/img/' + esc(sc.src) + '" alt="' + esc(sc.alt || "") + '" loading="lazy" draggable="false"></div>' +
+        (sc.label ? '<figcaption class="dk-scr-label">' + esc(sc.label) + "</figcaption>" : "") + "</figure>";
+    }).join("") + "</div>";
+  }
+  /* ---------- devices (MRreserve, 14 Dec): every image sits in a phone or a laptop ---------- */
+  /* phones: [{ label, screens: [{ src, tab, alt }] }]. Each phone scrolls inside; with several
+     screens, tabs under it switch the screen. */
+  function phonesHtml(f) {
+    return '<div class="dk-phones rise" style="--n:' + f.phones.length + '">' + f.phones.map(function (ph, k) {
+      var tabs = ph.screens.length > 1
+        ? '<div class="dk-ph-tabs" role="tablist">' + ph.screens.map(function (sc, j) {
+            return '<button type="button" class="dk-ph-tab' + (j ? "" : " is-on") + '" data-j="' + j + '">' + esc(sc.tab || "") + "</button>";
+          }).join("") + "</div>" : "";
+      return '<figure class="dk-ph" style="--k:' + k + '">' +
+        '<div class="dk-ph-body"><div class="dk-ph-scr" tabindex="0" aria-label="' + esc(ph.screens[0].alt || "Scrollable screen") + '">' +
+          ph.screens.map(function (sc, j) {
+            return '<img class="dk-ph-img' + (j ? "" : " is-on") + '" src="assets/img/' + esc(sc.src) + '" alt="' + esc(sc.alt || "") + '" loading="lazy" draggable="false">';
+          }).join("") +
+        '</div><i class="dk-ph-island" aria-hidden="true"></i><i class="dk-ph-b b1"></i><i class="dk-ph-b b2"></i><i class="dk-ph-b b3"></i>' +
+        '<span class="dk-ph-hint" aria-hidden="true">scroll</span></div>' +
+        (ph.label ? '<figcaption class="dk-ph-label">' + esc(ph.label) + "</figcaption>" : "") + tabs + "</figure>";
+    }).join("") + "</div>";
+  }
+  /* a hand-drawn laptop around any media: figure.laptop = true, figure.laptopNote = a handwritten note under it */
+  var LAP_LID = '<svg class="dk-lap-svg" viewBox="0 0 1000 600" preserveAspectRatio="none" aria-hidden="true">' +
+    '<path d="M24 598 L22 30 Q22 4 50 3 L950 2 Q977 3 978 30 L979 598"/>' +
+    '<path class="j" d="M27 596 L25 33 Q26 7 52 6 L948 5 Q975 7 975 33 L976 597"/></svg>';
+  var LAP_BASE = '<svg class="dk-lap-svg" viewBox="0 0 1000 60" preserveAspectRatio="none" aria-hidden="true">' +
+    '<path d="M2 6 L998 4 L996 34 Q994 46 978 47 L22 48 Q5 47 3 34 Z"/>' +
+    '<path class="j" d="M4 9 L996 7 M995 36 Q990 50 975 50 L24 51 Q8 50 5 37"/>' +
+    '<path d="M420 6 Q422 18 440 18 L560 18 Q578 18 580 5"/>' +
+    '<path class="h" d="M40 56 l14 -6 M80 57 l14 -6 M120 57 l14 -6 M860 57 l14 -6 M900 57 l14 -6 M940 56 l14 -6"/></svg>';
+  function laptopHtml(inner, note, side) {
+    return '<div class="dk-lap rise"><div class="dk-lap-lid"><i class="dk-lap-cam" aria-hidden="true"></i>' +
+      '<div class="dk-lap-scr">' + inner + '</div></div><div class="dk-lap-base" aria-hidden="true"><i></i></div>' +
+      (note ? '<p class="dk-lap-note' + (side === "l" ? " is-left" : "") + '">' + (side === "l" ? "" : '<svg viewBox="0 0 90 70" aria-hidden="true"><path d="M80 64 C 60 60, 30 50, 16 10"/><path d="M6 24 L15 8 L28 20"/></svg>') +
+        '<span>' + String(note).split("\n").map(esc).join("<br>") + "</span>" +
+        (side === "l" ? '<svg viewBox="0 0 110 60" aria-hidden="true"><path d="M6 10 C 40 6, 76 18, 100 44"/><path d="M84 44 L101 46 L100 28"/></svg>' : "") + "</p>" : "") +
+      "</div>";
+  }
+  /* flip cards: [{ front, back }]: a mistake on the front, what I'd do now on the back */
+  function flipsHtml(list) {
+    return '<div class="dk-row dk-flips-row"><div class="dk-col dk-wide"><div class="dk-flips">' + list.map(function (c, i) {
+      return '<button type="button" class="dk-flip rise" style="--i:' + i + '" aria-pressed="false">' +
+        '<span class="dk-flip-in"><span class="dk-flip-f"><span class="dk-flip-k">mistake 0' + (i + 1) + '</span><span class="dk-flip-t">' + esc(c.front) + '</span><span class="dk-flip-cta">flip it ↻</span></span>' +
+        '<span class="dk-flip-b"><span class="dk-flip-k">now I’d</span><span class="dk-flip-t">' + esc(c.back) + "</span></span></span></button>";
+    }).join("") + "</div></div></div>";
+  }
+  /* the curve's reaction characters, drawn here (originals, not memes) */
+  var FACE = '<ellipse cx="60" cy="66" rx="40" ry="38" class="ch-skin"/>';
+  var CHARS = {
+    smug: FACE + '<path d="M26 54h68" class="ch-ln"/><rect x="28" y="52" width="27" height="15" rx="6" class="ch-ink"/><rect x="65" y="52" width="27" height="15" rx="6" class="ch-ink"/>' +
+      '<path d="M48 84 q14 8 26 -4" class="ch-ln"/><path d="M98 20 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3z" class="ch-spark"/><path d="M14 30 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2z" class="ch-spark"/>',
+    confused: FACE + '<circle cx="45" cy="60" r="7" class="ch-white"/><circle cx="46" cy="61" r="3" class="ch-ink"/><circle cx="76" cy="60" r="10" class="ch-white"/><circle cx="77" cy="62" r="4" class="ch-ink"/>' +
+      '<path d="M36 46 l16 -4" class="ch-ln"/><path d="M66 40 q10 -6 20 0" class="ch-ln"/><path d="M46 86 q6 -5 12 0 t12 0 t10 -2" class="ch-ln"/>' +
+      '<text x="96" y="30" class="ch-q">?</text><text x="10" y="34" class="ch-q s">?</text>',
+    fire: '<path d="M8 106 q6 -26 14 -14 q2 -22 14 -30 q-2 16 8 22 q8 -26 22 -34 q-4 20 6 28 q8 -18 20 -20 q-6 14 2 26 q6 -6 12 -4 q-2 14 2 26z" class="ch-fire"/>' +
+      FACE + '<path d="M38 60 h14 M68 60 h14" class="ch-ln"/><path d="M48 84 q12 6 24 0" class="ch-ln"/>' +
+      '<path d="M86 40 q4 8 0 12 q-4 -4 0 -12z" class="ch-sweat"/><rect x="74" y="80" width="22" height="20" rx="4" class="ch-mug"/><path d="M96 85 q8 0 8 6 t-8 6" class="ch-ln"/><path d="M80 74 q-3 -5 0 -9 M88 74 q-3 -5 0 -9" class="ch-steam"/>' +
+      '<g class="ch-bub"><rect x="70" y="0" width="50" height="22" rx="11"/><text x="95" y="15">it’s fine</text></g>',
+    tired: FACE + '<path d="M36 62 q8 4 16 0 M68 62 q8 4 16 0" class="ch-ln"/><path d="M38 69 q6 3 12 0 M70 69 q6 3 12 0" class="ch-bag"/><path d="M50 86 h20" class="ch-ln"/>' +
+      '<circle cx="102" cy="26" r="15" class="ch-white"/><path d="M102 17 v9 l6 4" class="ch-ln"/><text x="88" y="54" class="ch-t">2 a.m.</text>' +
+      '<rect x="4" y="84" width="16" height="18" rx="3" class="ch-mug"/><rect x="2" y="64" width="16" height="18" rx="3" class="ch-mug"/>',
+    zen: '<circle cx="60" cy="66" r="52" class="ch-halo"/>' + FACE + '<path d="M38 62 q7 -7 14 0 M68 62 q7 -7 14 0" class="ch-ln"/><path d="M46 80 q14 12 28 0" class="ch-ln"/>' +
+      '<circle cx="36" cy="76" r="6" class="ch-blush"/><circle cx="84" cy="76" r="6" class="ch-blush"/><path d="M100 20 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3z" class="ch-spark"/>'
+  };
+  function charHtml(kind) {
+    return CHARS[kind] ? '<svg class="dk-ch" viewBox="-4 -4 128 120" aria-hidden="true">' + CHARS[kind] + "</svg>" : "";
+  }
+  /* ---------- Anti-portfolio pieces (MRreserve, 14 Dec) ---------- */
+  var BULB = '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="ab-l" d="M3 18 L4.5 8 L9 12 L12 5 L11 9 L13 11 L11.5 14 L12.5 18 Z"/><path class="ab-r" d="M12 5 L15 12 L19.5 8 L21 18 L12.5 18 L11.5 14 L13 11 L11 9 Z"/><path d="M4 21h16"/></svg>';  /* a cracked crown: ego, breaking */
+  function antiBadge() {
+    return '<a class="dk-antibadge" href="anti.html" aria-label="Also an Anti-portfolio story">' + BULB +
+      '<span class="dk-antitip">Also an Anti-portfolio story</span></a>';
+  }
+  /* drag to compare two images: { compare: { before, after, labels: [a, b], alt } } */
+  function compareHtml(f) {
+    var c = f.compare;
+    return '<div class="dk-cmp rise" style="--p:50%" role="group" aria-label="' + esc(c.alt || "") + '">' +
+      '<img src="assets/img/' + esc(c.after) + '" alt="' + esc((c.labels || [])[1] || "") + '" draggable="false">' +
+      '<div class="dk-cmp-top"><img src="assets/img/' + esc(c.before) + '" alt="' + esc((c.labels || [])[0] || "") + '" draggable="false"></div>' +
+      '<span class="dk-cmp-l a">' + esc((c.labels || [])[0] || "Before") + '</span><span class="dk-cmp-l b">' + esc((c.labels || [])[1] || "After") + "</span>" +
+      '<input class="dk-cmp-range" type="range" min="0" max="100" value="50" aria-label="Drag to compare">' +
+      '<span class="dk-cmp-bar" aria-hidden="true"><i>&#8596;</i></span></div>';
+  }
+  /* a curve of points: { curve: { yLabel, xLabel, points: [{ x, y, label, note }] } } (x, y from 0 to 100) */
+  function curveHtml(f) {
+    var c = f.curve, W = 1000, H = 420, pad = 40;
+    var pts = c.points.map(function (q) { return [pad + q.x / 100 * (W - 2 * pad), H - pad - q.y / 100 * (H - 2 * pad)]; });
+    var d = "M" + pts[0][0] + "," + pts[0][1];
+    for (var i = 1; i < pts.length; i++) {
+      var a = pts[i - 1], b = pts[i], mx = (a[0] + b[0]) / 2;
+      d += " C" + mx + "," + a[1] + " " + mx + "," + b[1] + " " + b[0] + "," + b[1];
+    }
+    var dots = c.points.map(function (q, i) {
+      var x = pts[i][0] / W * 100, y = pts[i][1] / H * 100;
+      return '<button class="dk-cv-pt' + (q.y < 35 ? " is-low" : "") + '" style="left:' + x.toFixed(2) + "%;top:" + y.toFixed(2) + '%;--i:' + i + '" type="button">' +
+        '<span class="dk-cv-dot"></span><span class="dk-cv-lab">' + esc(q.label) + '</span>' +
+        (q.note ? '<span class="dk-cv-note">' + esc(q.note) + "</span>" : "") +
+        (q.char ? '<span class="dk-cv-ch">' + charHtml(q.char) + "</span>" : "") + "</button>";
+    }).join("");
+    return '<div class="dk-curve rise">' +
+      '<svg viewBox="0 0 ' + W + " " + H + '" preserveAspectRatio="none" aria-hidden="true">' +
+        '<line x1="' + pad + '" y1="' + (H - pad) + '" x2="' + (W - pad / 2) + '" y2="' + (H - pad) + '" class="dk-cv-ax"/>' +
+        '<line x1="' + pad + '" y1="' + (H - pad) + '" x2="' + pad + '" y2="' + pad / 2 + '" class="dk-cv-ax"/>' +
+        '<path class="dk-cv-line" pathLength="1" d="' + d + '"/></svg>' +
+      '<span class="dk-cv-y">' + esc(c.yLabel || "") + '</span><span class="dk-cv-x">' + esc(c.xLabel || "") + "</span>" +
+      dots + "</div>";
+  }
+  function curveBlock(f) {
+    if (!f.curve.scroll) return curveHtml(f);
+    return '<div class="dk-cvpin" style="--n:' + f.curve.points.length + '"><div class="dk-cvstick">' + curveHtml(f) +
+      '<p class="dk-cv-stage" aria-live="polite"><span class="dk-cv-sn"></span><span class="dk-cv-st"></span></p>' +
+      '<p class="dk-cv-hint">keep scrolling</p></div></div>';
+  }
+  /* polls: [{ id, q, options: [{ icon, text, reply }] }]. After a vote, every option
+     shows its share as a bar. Counts come from NZ.pollStore (set in core or below);
+     without one, only the visitor's own vote is shown. */
+  function pollsHtml(ps) {
+    if (!ps) return "";
+    return '<section class="dk-row dk-polls" aria-labelledby="dk-h-polls">' +
+      '<div class="dk-col dk-l"><h2 class="sh-h dk-h rise" id="dk-h-polls">' + esc(ps.heading || "Your Turn") + "</h2>" +
+      "</div>" +
+      (ps.intro ? '<div class="dk-col dk-r"><div class="sh-text dk-body rise">' + paras(ps.intro) + "</div></div>" : "") +
+      "</section>" +
+      '<section class="dk-row dk-polls-cards"><div class="dk-col dk-wide dk-poll-grid">' + ps.items.map(function (pl, k) {
+        return '<div class="dk-poll rise" data-poll="' + k + '">' +
+          '<p class="dk-poll-n">Poll 0' + (k + 1) + '</p><p class="dk-poll-q">' + esc(pl.q) + "</p>" +
+          '<div class="dk-poll-opts">' + pl.options.map(function (o, j) {
+            return '<button type="button" class="dk-poll-o" data-j="' + j + '">' +
+              '<span class="dk-poll-fill" aria-hidden="true"></span>' +
+              '<span class="dk-poll-e" aria-hidden="true">' + esc(o.icon || "") + "</span>" +
+              '<span class="dk-poll-t">' + esc(o.text) + "</span>" +
+              '<span class="dk-poll-pc"></span></button>';
+          }).join("") + "</div>" +
+          '<div class="dk-poll-foot"><p class="dk-poll-r" aria-live="polite"></p><p class="dk-poll-tot"></p></div></div>';
+      }).join("") + "</div></section>";
+  }
+
   function mediaHtml(f) {
+    if (f.laptop) return laptopHtml(mediaHtml(Object.assign({}, f, { laptop: false, caption: null, credit: null })), f.laptopNote, f.laptopNoteSide);
+    if (f.phones) return phonesHtml(f);
+    if (f.compare) return compareHtml(f);
+    if (f.curve) return curveBlock(f);
+    if (f.screens) return screensHtml(f);
     if (f.diagram) return diagramHtml(f.diagram);
     if (f.pool) return poolHtml(f);
     if (f.art) return '<div class="dk-art dk-art-' + esc(f.art) + ' rise">' + ((window.NZ_ART || {})[f.art] || "") + "</div>";
@@ -379,6 +528,11 @@ NZ.dark = function (p, host) {
           (ph.cta ? '<p class="dk-phone-cta rise"><span class="dk-cta-t">' + String(ph.cta).split("\n").map(esc).join("<br>") + '</span>' +
             '<svg class="dk-cta-swash" viewBox="0 0 300 30" aria-hidden="true"><path d="M4 20 C 60 8, 150 6, 236 12 S 290 22, 252 24 C 220 26, 170 24, 150 22" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>' +
             '<svg class="dk-phone-arrow" viewBox="0 0 120 90" aria-hidden="true"><path d="M8 6 C 14 44, 46 74, 104 70" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><path d="M88 56 L106 70 L88 84" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>' + "</p>" : "") +
+          (f.caption ? '<figcaption class="dk-cap rise">' + esc(f.caption) + "</figcaption>" : "") +
+        "</div></figure>";
+    }
+    if (f.screens || f.compare || f.curve || f.phones || f.laptop) {
+      return '<figure class="dk-row dk-fig"><div class="dk-col dk-wide">' + mediaHtml(f) +
           (f.caption ? '<figcaption class="dk-cap rise">' + esc(f.caption) + "</figcaption>" : "") +
         "</div></figure>";
     }
@@ -499,7 +653,7 @@ NZ.dark = function (p, host) {
           "</div>" +
           '<figure class="stg-photo sh-in" style="--d:.3s"><img src="assets/img/' + esc(sg.photo) + '" alt="' + esc(sg.photoAlt || "") + '">' +
             (sg.credit ? '<a class="dk-credit" href="' + esc(sg.creditUrl || "#") + '" target="_blank" rel="noopener">' + esc(sg.credit) + "</a>" : "") + "</figure>" +
-          '<h1 class="stg-name sh-in" style="--d:.45s"><sup>&deg;</sup>' + esc(sg.name || p.title) + "</h1>" +
+          '<h1 class="stg-name sh-in" style="--d:.45s"><sup>&deg;</sup>' + esc(sg.name || p.title) + (p.anti ? antiBadge() : "") + "</h1>" +
         "</div>") +
         '<p class="stg-sub sh-in" style="--d:.55s">' + esc(p.heroSubtitle || p.subtitle) + "</p>" +
       "</header>";
@@ -531,8 +685,138 @@ NZ.dark = function (p, host) {
     section(p.results, "l", { key: "results" }) +
     section(p.setsUp, "l", { key: "sets" }) +
     reflection +
+    pollsHtml(p.polls) +
   "</div>";
   document.querySelector(".board").classList.add("is-dark");
+
+  /* compare sliders: the range input moves the split */
+  Array.prototype.forEach.call(host.querySelectorAll(".dk-cmp"), function (c) {
+    var r = c.querySelector(".dk-cmp-range");
+    r.addEventListener("input", function () { c.style.setProperty("--p", r.value + "%"); });
+  });
+  /* ---------- devices, flips, the scrolling curve and canvas frames (MRreserve, 14 Dec) ---------- */
+  host.querySelectorAll(".dk-ph").forEach(function (ph) {
+    var scr = ph.querySelector(".dk-ph-scr"), imgs = ph.querySelectorAll(".dk-ph-img");
+    scr.addEventListener("scroll", function () { if (scr.scrollTop > 20) ph.classList.add("scrolled"); }, { passive: true });
+    ph.querySelectorAll(".dk-ph-tab").forEach(function (t) {
+      t.addEventListener("click", function () {
+        var j = +t.getAttribute("data-j");
+        ph.querySelectorAll(".dk-ph-tab").forEach(function (o) { o.classList.toggle("is-on", o === t); });
+        imgs.forEach(function (im, k) { im.classList.toggle("is-on", k === j); });
+        scr.scrollTop = 0; scr.setAttribute("aria-label", imgs[j].alt);
+      });
+    });
+  });
+  host.querySelectorAll(".dk-flip").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var on = b.classList.toggle("is-flipped"); b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+  });
+  var motionOK = !(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  /* the compare slider tidies itself once: from all-messy to the middle */
+  if ("IntersectionObserver" in window) {
+    var cmpIO = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        cmpIO.unobserve(e.target);
+        if (!motionOK) return;
+        var c = e.target, r = c.querySelector(".dk-cmp-range"), t0 = null;
+        (function sweep(t) {
+          if (t0 === null) t0 = t;
+          var k = Math.min(1, (t - t0) / 2200), v = 100 - 50 * (1 - Math.pow(1 - k, 3));
+          if (c.classList.contains("touched")) return;
+          c.style.setProperty("--p", v + "%"); r.value = v;
+          if (k < 1) requestAnimationFrame(sweep);
+        })(performance.now());
+      });
+    }, { threshold: 0.6 });
+    host.querySelectorAll(".dk-cmp").forEach(function (c) {
+      cmpIO.observe(c);
+      c.querySelector(".dk-cmp-range").addEventListener("pointerdown", function () { c.classList.add("touched"); });
+    });
+  }
+  /* the curve draws itself as you scroll through its pinned box */
+  host.querySelectorAll(".dk-cvpin").forEach(function (pin) {
+    var path = pin.querySelector(".dk-cv-line"), pts = pin.querySelectorAll(".dk-cv-pt");
+    var data = ((p.study && p.study.figure && p.study.figure.curve) || {}).points || [];
+    var sn = pin.querySelector(".dk-cv-sn"), st = pin.querySelector(".dk-cv-st"), last = -2;
+    pin.classList.add("is-live");
+    function upd() {
+      var r = pin.getBoundingClientRect(), span = r.height - window.innerHeight;
+      var k = motionOK ? Math.max(0, Math.min(1, -r.top / (span || 1))) : 1;
+      var d = Math.min(1, k * 1.08);
+      path.style.strokeDashoffset = String(1 - d);
+      var now = -1;
+      data.forEach(function (q, i) { if (d * 100 >= q.x - 1) now = i; });
+      pts.forEach(function (el, i) { el.classList.toggle("is-on", i <= now); el.classList.toggle("is-now", i === now); });
+      pin.classList.toggle("is-done", k > 0.97);
+      if (now !== last) {
+        last = now;
+        sn.textContent = now < 0 ? "" : "0" + (now + 1) + " / 0" + data.length;
+        st.textContent = now < 0 ? "" : data[now].note || "";
+      }
+    }
+    window.addEventListener("scroll", upd, { passive: true });
+    window.addEventListener("resize", upd);
+    upd();
+  });
+  /* canvas frames: every section wears a Figma frame name; messy at the top, tidy by the end */
+  if (p.frames) {
+    var steps = host.querySelectorAll(".dk-step");
+    Object.keys(p.frames).forEach(function (key) {
+      var fr = p.frames[key], m = /^step(\d)$/.exec(key);
+      var el = m ? steps[+m[1]] : host.querySelector(".dk-" + key);
+      if (!el) return;
+      el.classList.add("dk-fr");
+      el.style.setProperty("--m", fr.mess || 0);
+      var lab = document.createElement("span");
+      lab.className = "dk-frlab" + (fr.mess ? " is-messy" : " is-tidy");
+      lab.setAttribute("aria-hidden", "true");
+      lab.innerHTML = (fr.mess ? "" : '<i class="dk-fr-al">⫶</i>') + esc(fr.name) + (fr.warn ? '<b class="dk-fr-warn">' + esc(fr.warn) + "</b>" : "");
+      el.insertBefore(lab, el.firstChild);
+    });
+    host.querySelector(".sh").classList.add("dk-canvas");
+  }
+  /* polls: one vote per poll per browser; then the shares show as bars */
+  var store = window.NZ_POLLS || null;
+  Array.prototype.forEach.call(host.querySelectorAll(".dk-poll"), function (el) {
+    var pl = p.polls.items[+el.getAttribute("data-poll")];
+    var key = "nz-poll-" + p.slug + "-" + (pl.id || el.getAttribute("data-poll"));
+    var opts = el.querySelectorAll(".dk-poll-o");
+    function show(pick, counts) {
+      counts = (counts || pl.options.map(function () { return 0; })).slice();
+      var total = counts.reduce(function (a, b) { return a + b; }, 0) || 1;
+      Array.prototype.forEach.call(opts, function (o, j) {
+        var pc = Math.round(counts[j] / total * 100);
+        o.classList.toggle("is-on", j === pick);
+        o.style.setProperty("--pc", pc + "%");
+        o.querySelector(".dk-poll-pc").textContent = pc + "%";
+        o.setAttribute("aria-pressed", j === pick ? "true" : "false");
+      });
+      el.querySelector(".dk-poll-r").textContent = pl.options[pick].reply || "";
+      el.querySelector(".dk-poll-tot").textContent = total + (total === 1 ? " vote" : " votes");
+      el.classList.add("is-done");
+    }
+    var done = null; try { done = localStorage.getItem(key); } catch (e) {}
+    if (done !== null) {
+      var j0 = +done;
+      (store ? store.get(key, pl.options.length) : Promise.resolve(null)).then(function (c) {
+        if (!c) { c = pl.options.map(function (_, j) { return j === j0 ? 1 : 0; }); }
+        show(j0, c);
+      });
+    }
+    Array.prototype.forEach.call(opts, function (b) {
+      b.addEventListener("click", function () {
+        if (el.classList.contains("is-done")) return;
+        var j = +b.getAttribute("data-j");
+        try { localStorage.setItem(key, j); } catch (e) {}
+        (store ? store.vote(key, j, pl.options.length) : Promise.resolve(null)).then(function (c) {
+          if (!c) { c = pl.options.map(function (_, i) { return i === j ? 1 : 0; }); }
+          show(j, c);
+        }, function () { show(j, null); });
+      });
+    });
+  });
 
   /* stage letters: a slow drift, plus a push from scrolling, each line its own way */
   var stLines = host.querySelectorAll(".stg-line");

@@ -981,57 +981,171 @@ const SITE = {
 
     {
       slug: "mrreserve",
+      anti: true,  // also an Anti-portfolio story: pink bulb badge on the card and the title
+      cardPhoto: { src: "home/mrreserve.jpg", credit: "Danny Howe", url: "https://unsplash.com/photos/bn-D2bCvpik" },
       title: "MRreserve and To The Event",
-      subtitle: "Two booking apps, one interaction system",
+      /* the line on the Projects card */
+      subtitle: "My first full app, a Figma meltdown, and a second chance with the same client",
       discipline: "ux",
       lens: ["design"],
       year: "2023",
-      role: "Product designer",
-      scope: "Hospitality and event discovery",
-      context: "Client work",
+      role: "Product designer, freelance",
+      scope: "Freelance",
+      context: "Two mobile apps, one client",
       tools: ["Figma", "Interactive prototyping"],
-      tags: ["Mobile design", "Booking flows", "Design systems", "Information architecture"],
+      tags: ["Mobile design", "Booking flows", "Component libraries", "Anti-portfolio"],
       featured: false,
-      hero: "mrreserve-hero.jpg",
 
-      problem: {
-        heading: "The problem",
-        body:
-          "Two related products in hospitality and event discovery, both needing end-to-end mobile design: search, comparison, reservation, confirmation.\n\nBooking flows are deceptively hard. Every state has an edge case, and the failure states matter more than the happy path because that is where people abandon."
+      layout: "dark",
+      stage: {
+        name: "MRreserve",
+        photo: "home/mrreserve-light.jpg", photoAlt: "A concert crowd under falling confetti, printed in pink",
+        credit: "Photo by Danny Howe on Unsplash", creditUrl: "https://unsplash.com/photos/bn-D2bCvpik",
+        art: "meltdown",
+        caption: "2023\nfreelance · two apps, one client",
+        words: [
+          { text: "venues", x: 560, y: 330, sp: 0.8 },
+          { text: "auto layout?", x: 1300, y: 480, sp: 1 },
+          { text: "2 a.m.", x: 120, y: 400, sp: 1.2, tight: true },
+          { text: "deadline", x: 40, y: 640, sp: 1.4 },
+          { text: "handoff", x: 1500, y: 600, sp: 0.9 },
+          { text: "round two", x: 1320, y: 780, sp: 1.1 },
+          { text: "components", x: 60, y: 900, sp: 0.6, tight: true },
+          { text: "catering", x: 1460, y: 980, sp: 1.3 }
+        ]
+      },
+      notes: "tooltip",
+      eyebrow: "UX ·\nDesign",
+      heroSubtitle: "My Figma Meltdown: Fake It Till You Break It",
+
+      meta: [
+        { k: "Scope", v: "Freelance" },
+        { k: "",      v: "Two mobile apps, one client" },
+        { k: "",      v: "2023" }
+      ],
+
+      summary: {
+        heading: "Summary",
+        body: "**MRreserve** was my first full product: an app to find and book venues and catering for events. I said yes with more confidence than skill. It was late, messy, and the developers noticed.\n\nThen the same client asked for **To The Event**, an app for guests during the event. This time I started from components. Both apps were built.",
+        figure: {
+          phones: [
+            { label: "MRreserve", screens: [
+              { src: "mrr-ph-mr-home.jpg", tab: "home", alt: "MRreserve home page: Start Planning search, past events, services, testimonials" },
+              { src: "mrr-ph-mr-search.jpg", tab: "search", alt: "MRreserve search results with filters and a Create a List prompt" },
+              { src: "mrr-ph-mr-start.jpg", tab: "start", alt: "MRreserve start screen: Discover, Plan, Reserve with MRreserve, over sparklers" } ] },
+            { label: "To The Event", screens: [
+              { src: "mrr-ph-tte-home.jpg", tab: "my events", alt: "To The Event: My Events, upcoming event card, speakers, updates and top rated events" },
+              { src: "mrr-ph-tte-agenda.jpg", tab: "agenda", alt: "To The Event: agenda with a month calendar and sessions by day" } ] }
+          ],
+          caption: "Scroll inside the phones, or switch screens with the tabs."
+        }
       },
 
-      process: [
+      problem: {
+        heading: "What I Thought",
+        body: "A client in the event and venue space needed a full app. Not a few screens: a complete, interactive product. I had made mockups before. I was good at design. I could figure it out.\n\nI said yes. Back then, I didn't even know what a mandate was."
+      },
+
+      study: {
+        heading: "What Happened",
+        body: "I misjudged the scope completely. I knew in theory that every page, button and settings menu had to be designed, but my brain refused to accept it. I thought I knew Figma; it turned out I knew how to make rectangles.\n\nSo: YouTube tutorials at 2 a.m., prototype glitches, whole flows redrawn because they didn't scale, deadlines renegotiated. Scroll to watch my confidence do this.",
+        figure: { curve: {
+          scroll: true,
+          yLabel: "confidence", xLabel: "time →",
+          points: [
+            { x: 4, y: 92, label: "I've totally got this", char: "smug", note: "First full app, first client in events. I said yes." },
+            { x: 27, y: 40, label: "Wait… what's auto layout?", char: "confused", note: "Every page, button and settings menu, all to design. Rectangles were not enough." },
+            { x: 48, y: 6, label: "everything is breaking", char: "fire", note: "Deadline close, flows that didn't scale, prototype glitches." },
+            { x: 72, y: 34, label: "renegotiating, learning, fixing", char: "tired", note: "2 a.m. tutorials, plans cancelled, deadlines moved. Late anyway." },
+            { x: 97, y: 74, label: "so this is product design", char: "zen", note: "Logic, behaviour, documentation and handoff, not just screens. Then came round two." }
+          ] } }
+      },
+
+      steps: [
         {
-          step: "Information architecture first",
-          body: "Started from structure rather than screens for both products, defining how content and actions were organized before designing any interface.",
-          image: ""
+          n: "01", title: "What went wrong", side: "l",
+          body: "**I was too proud, and too afraid, to ask questions early and get the help I needed.** The stress was real.\n\nThe file shows it. Watch my first MRreserve file tidy up into the final one, then drag across to compare.",
+          figure: { laptop: true, laptopNote: "drag the pink\nhandle left and right\nto compare", laptopNoteSide: "l", compare: { before: "mrr-canvas-messy.jpg", after: "mrr-canvas-clean.jpg", labels: ["first file", "final file"], alt: "My first MRreserve Figma file, scattered frames and loose components, compared with the final file, organised into labelled sections" } }
         },
         {
-          step: "Mapping the complete booking flow",
-          body: "Defined the full flow across search, comparison, reservation, and confirmation, including the states that are easy to skip: no results, partial availability, failed confirmation.",
-          image: ""
+          n: "02", title: "What the client got", side: "r",
+          body: "In the end MRreserve covered the whole journey: search by date, place, guests, event type and services, then book one venue or caterer, or add several to **My List** and book them together, ending in a confirmation with the full price.",
+          figure: { phones: [
+            { label: "search results", screens: [{ src: "mrr-ph-mr-search.jpg", alt: "MRreserve search results with filter tags" }] },
+            { label: "my list", screens: [{ src: "mrr-mr-list.jpg", alt: "MRreserve My List: several services for one event" }] },
+            { label: "booking confirmation", screens: [{ src: "mrr-mr-confirm.jpg", alt: "MRreserve booking confirmation with price breakdown" }] }
+          ] }
         },
         {
-          step: "High-fidelity UI",
-          body: "Designed both applications through to high-fidelity interface and interactive prototypes.",
-          image: ""
+          n: "03", title: "Round two: To The Event", side: "l",
+          body: "The same client came back for an app for the event itself: your events, agenda, speakers, live feed, and meetings with other guests. This time the file started from a component page: navigation, search, calendars, buttons, cards and an icon set, before a single screen.",
+          figure: { laptop: true, laptopNote: "sorry for the unrealistically long laptop :)", src: "mrr-tte-components.jpg", alt: "The To The Event component page: navigation, search, calendar and button components on a violet canvas", caption: "Part of the To The Event component page, made before the screens." }
         },
         {
-          step: "A shared component system",
-          body: "Built consistent component and interaction systems applied across both products, so that two apps for one client behaved like siblings rather than strangers.",
-          image: ""
+          n: "04", title: "Built on parts that already worked", side: "r",
+          body: "With the parts ready, every screen was built from the same system: one event in one place, a week strip and agenda, and a way to **request a meeting** with any attendee or speaker.",
+          figure: { phones: [
+            { label: "agenda", screens: [{ src: "mrr-ph-tte-agenda.jpg", alt: "To The Event: personal agenda with a month calendar" }] },
+            { label: "speaker", screens: [{ src: "mrr-tte-speaker.jpg", alt: "To The Event: a speaker's page with sessions" }] },
+            { label: "request a meeting", screens: [{ src: "mrr-tte-request.jpg", alt: "To The Event: request a meeting with date, subject and duration" }] }
+          ] }
         }
       ],
 
       results: {
-        heading: "Results",
-        body: "Two complete end-to-end mobile applications with interactive prototypes and a shared component system.\n\n[ Niloofar: this one needs images more than words. Which screens do you want here? ]",
-        metrics: []
+        heading: "What I Learned",
+        body: "- A few screens and a real product are very different things\n- Figma looks simple; real fluency takes time\n- Developers need structure, clarity and logic, not just pretty layouts\n- It's okay to learn as you go, not to pretend you already know\n- Overconfidence isn't confidence. It's often fear wearing a mask"
       },
 
-      recommendations: { heading: "", body: "" },
-      reflection: ""
+      setsUp: {
+        heading: "What I'd Do\nDifferently",
+        body: "Each card is a mistake I made. Flip it to see what I'd do now. And above all: say when I'm learning, and take myself a little less seriously.",
+        flips: [
+          { front: "I said yes to a project I didn't fully understand", back: "Break a big scope into phases before saying yes" },
+          { front: "I didn't ask for help, feedback or technical support early", back: "Ask early. There are no stupid questions, and when better than the start of the project?" },
+          { front: "I focused on visuals, not on handoff, logic or scale", back: "Think in components and scalable systems from the start (round two did)" },
+          { front: "I was designing for a presentation, not a product", back: "Share messy early drafts with developers and mentors" }
+        ]
+      },
+
+      reflectionHeading: "What I took from it",
+      reflection: "The lesson I carry everywhere: ask early. Pride and fear kept me quiet, and the stress was real.\n\nI came out with a grounded idea of what product design means: not just visuals, but behaviour, communication, scale and handoff.\n\nIt made me a better researcher too. I don't assume anymore. I investigate, even when I think I know.",
+
+      /* Figma frame names over each section: messy at the top, tidy by the end */
+      frames: {
+        summary: { name: "Frame 47", mess: 3, warn: "missing font" },
+        problem: { name: "Copy of Frame 47", mess: 2 },
+        study: { name: "final FINAL v3 (use this one)", mess: 2, warn: "detached instance" },
+        step0: { name: "Rectangle 212", mess: 1 },
+        step1: { name: "MRreserve / flows", mess: 0 },
+        step2: { name: "TTE / components", mess: 0 },
+        step3: { name: "TTE / screens", mess: 0 },
+        results: { name: "Learnings", mess: 0 },
+        sets: { name: "Next time", mess: 0 },
+        took: { name: "Takeaway", mess: 0 }
+      },
+
+      polls: {
+        heading: "Your Turn",
+        intro: "Just out of curiosity.",
+        items: [
+          { q: "You said yes to a project you weren't ready for. Your post-fake-it coping strategy?",
+            options: [
+              { icon: "🧃", text: "Cry a little, then open Figma again", reply: "Honestly, the healthiest option." },
+              { icon: "🎓", text: "Watch 37 tutorials and become a new person overnight", reply: "Been there. 2 a.m. tutorials are a genre." },
+              { icon: "🫣", text: "Push through quietly and hope no one notices", reply: "The developers always notice." },
+              { icon: "🤖", text: "Dear Claude…", reply: "Wait, this project was kind of pre-AI age, so you don't get to use AI either." }
+            ] },
+          { q: "You're the developer who opens my file. It's… chaotic. What do you do?",
+            options: [
+              { icon: "🧘", text: "Breathe. You've seen worse.", reply: "Thank you for your service." },
+              { icon: "🧨", text: "Cry inside, then message the designer", reply: "Fair. I'd message me too." },
+              { icon: "🧼", text: "Clean it up and pretend it never happened", reply: "A true hero. Also: sorry." }
+            ] }
+        ]
+      }
     },
+
 
     /* ---------------- BRAND + RESEARCH / DESIGN ---------------- */
     {

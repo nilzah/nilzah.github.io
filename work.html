@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
 <script>document.documentElement.setAttribute("data-theme","light")</script>
-<link rel="stylesheet" href="assets/css/core.css?v=20261287">
+<link rel="stylesheet" href="assets/css/core.css?v=20261288">
 <style>
   /* PROJECTS (12 Dec redesign): the case-study grid. Column 1 = 374 to 774u
      (cards), column 2 = 796 to 1636u (names, text). Lots of empty space. */
@@ -80,6 +80,13 @@
   .pj-name { font-size: calc(32 * var(--u)); }
   .pj-type, .pj-yr { font-size: calc(18 * var(--u)); }
   .pj-sum { font-size: calc(21 * var(--u)); } .pj-go { font-size: calc(19 * var(--u)); } .pj-cred { font-size: calc(15 * var(--u)); }
+  .pj-antib { position: relative; display: inline-block; width: calc(26 * var(--u)); height: calc(26 * var(--u)); margin-left: calc(10 * var(--u)); vertical-align: middle; color: #e296c4; }
+  .pj-antib svg { width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .pj-antit { position: absolute; left: 50%; bottom: calc(100% + 6 * var(--u)); transform: translateX(-50%); white-space: nowrap; font-family: "IBM Plex Mono", ui-monospace, monospace; font-weight: 400; font-size: calc(14 * var(--u)); color: #0d0d0d; background: #f3d0e4; padding: calc(4 * var(--u)) calc(8 * var(--u)); border-radius: calc(5 * var(--u)); opacity: 0; pointer-events: none; transition: opacity .25s ease; }
+  .pj-antib:hover .pj-antit { opacity: 1; }
+  .pj-antib .ab-l, .pj-antib .ab-r { transform-box: fill-box; transition: transform .3s ease; }
+  .pj-antib .ab-l { transform-origin: 100% 100%; } .pj-antib .ab-r { transform-origin: 0 100%; }
+  .pj-antib:hover .ab-l { transform: translateX(-1.5px) rotate(-10deg); } .pj-antib:hover .ab-r { transform: translateX(1.5px) rotate(10deg); }
   /* anti-portfolio note at the end of the list */
   .pj-anti { margin-top: calc(260 * var(--u)); scroll-margin-top: calc(160 * var(--u)); }
   .pj-anti .pj-txt2 { grid-column: 2; }
@@ -101,7 +108,7 @@
   .pj-item > .pj-cred a { color: inherit; }
   @media (max-width: 999px) { .pj-item > .pj-cred { left: 10px; top: calc(58vw - 26px); opacity: .6; font-size: 11px; } }
 </style>
-<link rel="stylesheet" href="assets/css/light.css?v=20261287">
+<link rel="stylesheet" href="assets/css/light.css?v=20261288">
 </head>
 <body class="grain">
 <a class="skip" href="#main">Skip to content</a>
@@ -141,8 +148,8 @@
   <div data-footer></div>
 </div>
 
-<script src="assets/js/content.js?v=20261287"></script>
-<script src="assets/js/core.js?v=20261287"></script>
+<script src="assets/js/content.js?v=20261288"></script>
+<script src="assets/js/core.js?v=20261288"></script>
 <script>
 (function () {
   var state = NZ.getView();
@@ -169,7 +176,7 @@
         (ph.src ? '<img src="assets/img/' + photo(ph.src) + '" alt="" ' + (i > 2 ? 'loading="lazy" ' : "") + 'decoding="async">'
                 : '<span class="pj-blank">Image coming</span>') +
       '</div>' +
-      '<div class="pj-txt"><h2 class="pj-name">' + NZ.esc(p.title) + '</h2>' +
+      '<div class="pj-txt"><h2 class="pj-name">' + NZ.esc(p.title) + (p.anti ? '<span class="pj-antib" title="Also an Anti-portfolio story" aria-label="Also an Anti-portfolio story"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="ab-l" d="M3 18 L4.5 8 L9 12 L12 5 L11 9 L13 11 L11.5 14 L12.5 18 Z"/><path class="ab-r" d="M12 5 L15 12 L19.5 8 L21 18 L12.5 18 L11.5 14 L13 11 L11 9 Z"/><path d="M4 21h16"/></svg><span class="pj-antit">Also an Anti-portfolio story</span></span>' : '') + '</h2>' +
         '<p class="pj-type">' + NZ.esc(NZ.catLabel(p).replace(/\n/g, " ")) + '</p>' +
         '<p class="pj-yr">' + NZ.esc(p.year || "") + '</p>' +
         '<div class="pj-more"><p class="pj-sum">' + NZ.esc(p.subtitle) + '</p>' +
