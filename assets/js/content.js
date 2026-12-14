@@ -1037,7 +1037,7 @@ const SITE = {
               { src: "mrr-ph-tte-home.jpg", tab: "my events", alt: "To The Event: My Events, upcoming event card, speakers, updates and top rated events" },
               { src: "mrr-ph-tte-agenda.jpg", tab: "agenda", alt: "To The Event: agenda with a month calendar and sessions by day" } ] }
           ],
-          caption: "Scroll inside the phones, or switch screens with the tabs."
+          note: "scroll inside\nthe phones, or switch\nscreens with the tabs"
         }
       },
 
@@ -1069,11 +1069,11 @@ const SITE = {
         },
         {
           n: "02", title: "What the client got", side: "r",
-          body: "In the end MRreserve covered the whole journey: search by date, place, guests, event type and services, then book one venue or caterer, or add several to **My List** and book them together, ending in a confirmation with the full price.",
+          body: "In the end MRreserve covered the whole journey: search by date, place, guests, event type and services, then book one venue or caterer, or add several to **My List** and book them together, ending in a review page with the full price.",
           figure: { phones: [
             { label: "search results", screens: [{ src: "mrr-ph-mr-search.jpg", alt: "MRreserve search results with filter tags" }] },
-            { label: "my list", screens: [{ src: "mrr-mr-list.jpg", alt: "MRreserve My List: several services for one event" }] },
-            { label: "booking confirmation", screens: [{ src: "mrr-mr-confirm.jpg", alt: "MRreserve booking confirmation with price breakdown" }] }
+            { label: "my list", screens: [{ src: "mrr-ph-mr-list.jpg", alt: "MRreserve My List: several services for one event, with suggestions by venue, catering and decoration" }] },
+            { label: "review and book", screens: [{ src: "mrr-ph-mr-review.jpg", alt: "MRreserve Review Details: price breakdown, total and Confirm Booking, then additional services" }] }
           ] }
         },
         {
@@ -1086,8 +1086,8 @@ const SITE = {
           body: "With the parts ready, every screen was built from the same system: one event in one place, a week strip and agenda, and a way to **request a meeting** with any attendee or speaker.",
           figure: { phones: [
             { label: "agenda", screens: [{ src: "mrr-ph-tte-agenda.jpg", alt: "To The Event: personal agenda with a month calendar" }] },
-            { label: "speaker", screens: [{ src: "mrr-tte-speaker.jpg", alt: "To The Event: a speaker's page with sessions" }] },
-            { label: "request a meeting", screens: [{ src: "mrr-tte-request.jpg", alt: "To The Event: request a meeting with date, subject and duration" }] }
+            { label: "speaker", screens: [{ src: "mrr-ph-tte-speaker.jpg", alt: "To The Event: a speaker's page with sessions, links, request a meeting and a message form" }] },
+            { label: "request a meeting", screens: [{ src: "mrr-ph-tte-request.jpg", alt: "To The Event: request a meeting with date, subject, duration, time, type, location and members" }] }
           ] }
         }
       ],
@@ -1491,11 +1491,47 @@ const SITE = {
     /* Niloofar's own About copy, used as written. */
     story: [
       "I have two sides that took me a while to stop seeing as a contradiction.",
-      "One is the designer in me: trained in architecture, visual systems, spatial thinking, how people move through and experience the world. The other is the strategist: four years consulting across food, pharma, and retail, framing problems, building business models, translating messy realities into recommendations that actually get used.",
+      "One is the designer in me: trained in architecture, visual systems, spatial thinking, how people move through and experience the world. The other is the **strategist**: four years consulting across food, pharma, and retail, framing problems, building business models, translating messy realities into recommendations that actually get used.",
       "UX research is where those two sides finally made sense together.",
       "I'm drawn to the kind of work where the impact is invisible but significant. Not the interface everyone compliments, but the decision architecture that quietly makes things work better. The insight that reframes the whole problem.",
       "The brands I keep coming back to as references are Pixar, Apple, and Duolingo. Not because they're famous, but because their design goes all the way down. The values are in the details. That's the standard I'm working toward.",
       "Right now I'm a student researcher at Tech3Lab, finishing my MSc in UX at HEC Montréal, and looking for opportunities where research actually drives decisions, not just decorates them."
+    ],
+
+    /* 14 Dec About redesign: her story cut down (her words, trimmed). */
+    storyShort: [
+      "I have two sides that took me a while to stop seeing as a contradiction.",
+      "One is the **designer**: trained in architecture, visual systems and how people move through the world. The other is the **strategist**: four years consulting across food, pharma and retail, turning messy realities into recommendations that actually get used.",
+      "UX research is where the two finally made sense together. I'm drawn to work where the impact is invisible but significant: not the interface everyone compliments, but the decision architecture that quietly makes things work better.",
+      "Right now I'm a student researcher at Tech3Lab, finishing my MSc in UX at HEC Montréal."
+    ],
+
+    /* "On my mind" (14 Dec, her pick: open tabs). x/y/w in u inside the
+       1262u area under the intro; later tabs sit on top. */
+    mindIntro: "This is what's on my mind. It's chaotic in there, so I'm not cleaning it up here either.",
+    tabs: [
+      { tab: "another life", url: "search: what if I'd been a photographer", x: 0, y: 0, w: 430,
+        text: "How I could have had a completely different life as a photographer. Still not over it." },
+      { tab: "native fluency", url: "search: chip that closes the language barrier", x: 470, y: 40, w: 440,
+        text: "When the chip that closes the language barrier becomes real. Not translation, actual native fluency." },
+      { tab: "not shipped yet", url: "search: what's already built", x: 880, y: 0, w: 380,
+        text: "What's already built that we haven't seen yet." },
+      { tab: "bent reality", url: "search: how did they do it", x: 70, y: 250, w: 400,
+        text: "How they did it. Jobs, Musk, the people who bent reality." },
+      { tab: "manipulation", url: "search: manipulated without noticing", x: 890, y: 240, w: 372,
+        text: "How people get manipulated without ever noticing. Myself included." },
+      { tab: "the black box", url: "search: what is actually inside the black box", x: 400, y: 330, w: 450,
+        text: "What's actually inside the black box. Not metaphorically. Literally, what is happening in there." },
+      { tab: "disrupted next", url: "search: which industry gets disrupted next", x: 20, y: 520, w: 420,
+        text: "Which industry gets disrupted next and who will be the last to see it coming." },
+      { tab: "black mirror ep. ?", url: "search: which episode are we living in", x: 920, y: 520, w: 342,
+        text: "What episode of Black Mirror we're currently living in." },
+      { tab: "my footprint", url: "search: my digital footprint", x: 480, y: 610, w: 430,
+        text: "What my digital footprint actually looks like to someone who can see all of it." },
+      { tab: "dog forever (urgent)", url: "search: medicine to keep my dog alive forever", x: 120, y: 770, w: 440,
+        text: "When someone will finally make a medicine to keep my dog alive forever. Asking for urgent personal reasons." },
+      { tab: "new tab", url: "personal projects and aspirations", x: 760, y: 800, w: 380, tbd: true,
+        text: "TBD." }
     ],
 
     portrait: "portrait.jpg",

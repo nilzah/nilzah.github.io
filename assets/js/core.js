@@ -45,7 +45,7 @@ window.NZ = (function () {
     { href: "work.html",    label: "Projects" },
     { href: "about.html",   label: "About" },
     { href: "contact.html", label: "Contact" },
-    { href: "work.html#anti", label: "Anti-portfolio" }
+    { href: "anti.html", label: "Anti-portfolio" }
   ];
 
   /* ---------- light / dark (pages that opt in with boot({ themes: true })) ---------- */

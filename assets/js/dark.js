@@ -310,7 +310,9 @@ NZ.dark = function (p, host) {
   /* phones: [{ label, screens: [{ src, tab, alt }] }]. Each phone scrolls inside; with several
      screens, tabs under it switch the screen. */
   function phonesHtml(f) {
-    return '<div class="dk-phones rise" style="--n:' + f.phones.length + '">' + f.phones.map(function (ph, k) {
+    var note = f.note ? '<p class="dk-lap-note is-left dk-ph-note"><span>' + String(f.note).split("\n").map(esc).join("<br>") + "</span>" +
+      '<svg viewBox="0 0 110 60" aria-hidden="true"><path d="M6 10 C 40 6, 76 18, 100 44"/><path d="M84 44 L101 46 L100 28"/></svg></p>' : "";
+    return '<div class="dk-phones rise" style="--n:' + f.phones.length + '">' + note + f.phones.map(function (ph, k) {
       var tabs = ph.screens.length > 1
         ? '<div class="dk-ph-tabs" role="tablist">' + ph.screens.map(function (sc, j) {
             return '<button type="button" class="dk-ph-tab' + (j ? "" : " is-on") + '" data-j="' + j + '">' + esc(sc.tab || "") + "</button>";
@@ -698,6 +700,11 @@ NZ.dark = function (p, host) {
   host.querySelectorAll(".dk-ph").forEach(function (ph) {
     var scr = ph.querySelector(".dk-ph-scr"), imgs = ph.querySelectorAll(".dk-ph-img");
     scr.addEventListener("scroll", function () { if (scr.scrollTop > 20) ph.classList.add("scrolled"); }, { passive: true });
+    /* no "scroll" hint on a screen that fits */
+    function fit() { ph.classList.toggle("fits", scr.scrollHeight <= scr.clientHeight + 4); }
+    imgs.forEach(function (im) { im.addEventListener("load", fit); });
+    window.addEventListener("resize", fit); setTimeout(fit, 300);
+    ph.addEventListener("click", function () { setTimeout(fit, 30); });
     ph.querySelectorAll(".dk-ph-tab").forEach(function (t) {
       t.addEventListener("click", function () {
         var j = +t.getAttribute("data-j");

@@ -4,87 +4,133 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>About — NILZAH</title>
-<meta name="description" content="Two sides that took a while to stop seeing as a contradiction: the designer trained in architecture and visual systems, and the strategist.">
+<meta name="description" content="Niloofar is a Persian name for the water lily. A UX researcher with a designer's training and a strategist's habits, in Montreal.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
 <script>document.documentElement.setAttribute("data-theme","light")</script>
-<link rel="stylesheet" href="assets/css/core.css?v=20261288">
+<link rel="stylesheet" href="assets/css/core.css?v=20261290">
+<link rel="stylesheet" href="assets/css/light.css?v=20261290">
 <style>
-  .story { width: calc(829 * var(--u)); margin-top: calc(80 * var(--u)); }
-  .story p { font-size: calc(29 * var(--u)); line-height: calc(32 * var(--u));
-             text-align: justify; hyphens: auto; margin: 0 0 calc(30 * var(--u)); }
-  .portrait { width: calc(560 * var(--u)); aspect-ratio: 4/5; background: #1a1613;
-              overflow: hidden; margin-top: calc(90 * var(--u)); }
-  .portrait img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .think { margin-left: auto; width: calc(880 * var(--u)); }
-  @media (max-width: 599px) {
-    .story { width: auto; margin-top: 36px; }
-    .story p { font-size: 15px; line-height: 1.55; margin-bottom: 16px; }
-    .portrait { width: 100%; margin-top: 36px; }
-    .think { width: auto; }
+  /* ABOUT, column version (14 Dec, her reference "4 aventures de Reinette et
+     Mirabelle"): one narrow column in the middle of the page. A B&W water lily,
+     then the text, every line stretched edge to edge. It starts in full cobalt
+     and fades as it goes down. */
+  .col { font-family: "IBM Plex Mono", ui-monospace, monospace; width: calc(660 * var(--u)); margin: calc(220 * var(--u)) auto calc(220 * var(--u)); color: #1e34c4; }
+  .col-fig { position: relative; margin: 0 0 calc(70 * var(--u)); }
+  .col-fig img { display: block; width: 100%; aspect-ratio: 1600 / 520; object-fit: cover; }
+  .col-fig figcaption { position: absolute; right: 0; top: 100%; margin-top: calc(8 * var(--u)); font-size: calc(14 * var(--u)); color: #1e34c4; opacity: 0; transition: opacity .3s ease; }
+  .col-fig figcaption a { color: inherit; }
+  .col-fig:hover figcaption { opacity: .75; }
+  .col-h { margin: 0 auto calc(70 * var(--u)); width: calc(400 * var(--u)); font-size: calc(26 * var(--u)); line-height: 1.4; font-weight: 400; letter-spacing: 0; }
+  .col-h { display: flex; justify-content: space-between; align-items: flex-start; width: auto; }
+  .col-h-r { text-align: right; }
+  .col-p { margin: 0 0 calc(44 * var(--u)); font-size: calc(22 * var(--u)); line-height: 1.45; font-weight: 400; letter-spacing: 0;
+           text-align: justify; text-align-last: justify; }
+  .col-k { display: block; margin: calc(90 * var(--u)) 0 calc(26 * var(--u)); font-size: calc(17 * var(--u)); font-weight: 500; text-transform: uppercase; letter-spacing: .14em;
+           text-align: justify; text-align-last: justify; }
+  .col-list { list-style: none; margin: 0; padding: 0; }
+  .col-list li { margin: 0 0 calc(22 * var(--u)); font-size: calc(22 * var(--u)); line-height: 1.45; font-weight: 400; letter-spacing: 0; text-align: justify; text-align-last: justify; }
+  .col-p a { color: inherit; text-decoration: underline; text-decoration-color: #e296c4; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+  /* the fade: each block gets a little lighter than the one before (set in JS),
+     and a block lights back up to full colour while you hover it */
+  .fd { opacity: var(--o, 1); transition: opacity .5s ease; }
+  .fd:hover { opacity: 1; }
+  /* appear on scroll */
+  .col .fd { translate: 0 calc(24 * var(--u)); transition: opacity .9s ease, translate .9s var(--ease); }
+  .col .fd:not(.is-in) { opacity: 0; }
+  .col .fd.is-in { translate: 0 0; }
+  /* drifting letters behind the column: roles she has had (from her CV) */
+  body:has(.col) { overflow-x: clip; }
+  .board { position: relative; }
+  .col-field { position: absolute; left: calc(50% - 50vw); width: 100vw; top: calc(140 * var(--u)); height: calc(1100 * var(--u)); pointer-events: none; z-index: 0; }
+  .col-row { position: absolute; left: 0; right: 0; height: calc(40 * var(--u)); will-change: transform; }
+  .col-l { position: absolute; top: 0; font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: calc(30 * var(--u)); line-height: 1; color: #1e34c4; }
+  .col-l.is-smear { color: rgba(30,52,196,.55); filter: blur(calc(.6 * var(--u)));
+    text-shadow: calc(-14 * var(--u)) 0 calc(6 * var(--u)) rgba(30,52,196,.35), calc(-28 * var(--u)) 0 calc(10 * var(--u)) rgba(30,52,196,.18); }
+  .col { position: relative; z-index: 1; }
+  @media (max-width: 999px) {
+    .col-l { font-size: 15px; }
+    .col { width: auto; margin: 70px 22px 80px; }
+    .col-h { width: auto; font-size: 18px; margin-bottom: 36px; } .col-fig { margin-bottom: 36px; } .col-fig figcaption { font-size: 11px; opacity: .75; }
+    .col-p, .col-list li { font-size: 16px; text-align-last: left; } .col-k { font-size: 12px; margin-top: 50px; }
   }
+  @media (prefers-reduced-motion: reduce) { .col .fd { translate: none; transition: none; } .col .fd:not(.is-in) { opacity: var(--o, 1); } }
 </style>
-<link rel="stylesheet" href="assets/css/light.css?v=20261288">
 </head>
-<body>
+<body class="grain">
 <a class="skip" href="#main">Skip to content</a>
-
 <div class="board" id="main">
   <div data-header></div>
 
-  <section class="wrap">
-    <h1 class="page-title">About me</h1>
-    <dl class="meta-row rise" data-meta></dl>
-    <div class="story" data-story></div>
-    <div class="portrait rise" data-portrait></div>
-  </section>
-
-  <section class="wrap sec" aria-labelledby="h-think">
-    <h2 class="sec-h rise" id="h-think" data-think-title></h2>
-    <div class="sec-col">
-      <span class="sec-rule draw-r" aria-hidden="true"></span>
-      <ol class="numbered think rise" data-think></ol>
-    </div>
-  </section>
-
-  <section class="wrap sec" aria-labelledby="h-next">
-    <h2 class="sec-h rise" id="h-next">The rest</h2>
-    <div class="sec-col">
-      <span class="sec-rule draw-r" aria-hidden="true"></span>
-      <div class="sec-body">
-        <p class="rise">The <a class="ilink" href="work.html">projects</a> show the process in detail. The <a class="ilink" href="anti.html">Anti-Portfolio</a> is where the things that did not work go.</p>
-      </div>
-    </div>
-  </section>
+  <div class="col-field" aria-hidden="true"></div>
+  <article class="col" aria-label="About">
+    <figure class="col-fig fd">
+      <img src="assets/img/about/lily-pink-nada.jpg" alt="Water lilies on a dark pond, printed in pink and plum">
+      <figcaption>photo: <a href="https://unsplash.com/photos/4flLC4_YBrs" target="_blank" rel="noopener">Nada</a></figcaption>
+    </figure>
+    <h1 class="col-h fd"><span>Niloofar</span><span class="col-h-r">water lily<br>/ni&middot;loo&middot;far/</span></h1>
+    <div data-col></div>
+  </article>
 
   <div data-footer></div>
 </div>
 
-<script src="assets/js/content.js?v=20261288"></script>
-<script src="assets/js/core.js?v=20261288"></script>
+<script src="assets/js/content.js?v=20261290"></script>
+<script src="assets/js/core.js?v=20261290"></script>
 <script>
 (function () {
   var A = SITE.about;
+  function md(t) { return NZ.esc(t).replace(/\*\*(.+?)\*\*/g, "$1"); }
+  var h = A.storyShort.map(function (t) { return '<p class="col-p fd">' + md(t) + "</p>"; }).join("");
+  h += '<p class="col-k fd">On my mind, in no order</p>';
+  h += A.tabs.filter(function (t) { return !t.tbd; }).map(function (t) { return '<p class="col-p fd" style="margin-bottom:calc(22 * var(--u))">' + NZ.esc(t.text) + "</p>"; }).join("");
+  h += '<p class="col-p fd">Personal projects and aspirations: to be continued.</p>';
+  h += '<p class="col-k fd">The rest</p>';
+  h += '<p class="col-p fd">The <a href="work.html">projects</a> show the process in detail. The <a href="anti.html">Anti-portfolio</a> is where the things that didn’t work go. Or just <a href="contact.html">say hi</a>.</p>';
+  document.querySelector("[data-col]").innerHTML = h;
 
-  document.querySelector("[data-meta]").innerHTML =
-    [["Based in", SITE.location], ["Currently", SITE.currently], ["Languages", SITE.languages]]
-    .map(function (r) {
-      return "<div><dt class='meta-k'>" + r[0] + "</dt><dd class='meta-v'>" + NZ.esc(r[1]) + "</dd></div>";
-    }).join("");
+  /* full colour at the top, fading toward the bottom */
+  var blocks = document.querySelectorAll(".col .fd"), n = blocks.length;
+  blocks.forEach(function (b, i) { b.style.setProperty("--o", (1 - 0.82 * Math.pow(i / (n - 1), 0.9)).toFixed(2)); });
 
-  document.querySelector("[data-story]").innerHTML =
-    A.story.map(function (t) { return '<p class="rise">' + NZ.esc(t) + "</p>"; }).join("");
-
-  var pt = document.querySelector("[data-portrait]");
-  if (A.portrait) {
-    pt.innerHTML = '<img src="assets/img/' + NZ.esc(A.portrait) +
-      '" alt="Niloofar Zahirisorouri" onerror="this.closest(\'.portrait\').remove()">';
-  } else { pt.remove(); }
-
-  document.querySelector("[data-think-title]").textContent = A.thinkAboutTitle;
-  document.querySelector("[data-think]").innerHTML =
-    A.thinkAbout.map(function (t) { return "<li>" + NZ.esc(t) + "</li>"; }).join("");
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduce || !("IntersectionObserver" in window)) blocks.forEach(function (b) { b.classList.add("is-in"); });
+  else {
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); } }); }, { rootMargin: "0px 0px -8% 0px" });
+    blocks.forEach(function (b) { io.observe(b); });
+  }
+  /* scattered roles, drifting sideways and with scroll, as on the case-study openings */
+  var roles = [
+    { text: "researcher", x: 120, y: 40, sp: 0.8, dir: -1 },
+    { text: "product designer", x: 1340, y: 10, sp: 1.1, dir: 1 },
+    { text: "UX consultant", x: 1400, y: 250, sp: 0.9, dir: 1 },
+    { text: "co-founder", x: 140, y: 330, sp: 1.3, dir: -1 },
+    { text: "visual designer", x: 1400, y: 610, sp: 0.7, dir: 1 },
+    { text: "marketing associate", x: 40, y: 620, sp: 1.2, dir: -1, tight: true },
+    { text: "R&D team member", x: 1400, y: 820, sp: 1, dir: 1 },
+    { text: "student", x: 200, y: 900, sp: 0.6, dir: -1, tight: true }
+  ];
+  var seed = 13; function rnd() { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; }
+  document.querySelector(".col-field").innerHTML = roles.map(function (ln, i) {
+    var x = ln.x, o = "";
+    ln.text.split("").forEach(function (ch) {
+      if (ch === " ") { x += 30 + rnd() * 50; return; }
+      o += '<span class="col-l' + (rnd() < 0.28 ? " is-smear" : "") + '" style="left:calc(' + x.toFixed(0) + ' * var(--u))">' + NZ.esc(ch) + "</span>";
+      x += ln.tight ? 24 : 24 + rnd() * 26;
+    });
+    return '<div class="col-row" data-dir="' + ln.dir + '" data-sp="' + ln.sp + '" style="top:calc(' + ln.y + ' * var(--u))">' + o + "</div>";
+  }).join("");
+  var rows = document.querySelectorAll(".col-row"), t0 = performance.now();
+  var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  (function tick(now) {
+    var y = window.scrollY || 0, t = (now - t0) / 1000;
+    rows.forEach(function (r, i) {
+      var sp = +r.getAttribute("data-sp"), x = (still ? 0 : Math.sin(t * 0.3 * sp + i) * 40) + y * (0.6 + 0.25 * sp);
+      r.style.transform = "translate3d(" + (+r.getAttribute("data-dir") * x) + "px,0,0)";
+    });
+    requestAnimationFrame(tick);
+  })(t0);
 
   NZ.boot({ current: "about.html" });
 })();
