@@ -153,6 +153,183 @@ const SITE = {
     },
 
     {
+      slug: "nux",
+      theme: "dark",  // always dark, no light-mode switch (her call, 11 Dec)
+      cardPhoto: { src: "home/nux.jpg", credit: "Joseph Pearson", url: "https://unsplash.com/photos/rva30A3HUWI" },
+      title: "NUX",
+      /* the line on the Projects card */
+      subtitle: "A mobile streaming concept where content is grouped by theme instead of format",
+      discipline: "ux",
+      lens: ["research", "design"],
+      year: "2025",
+      role: "UX researcher and designer",
+      scope: "Course project",
+      context: "HEC Montréal",
+      tools: ["Card sorting", "TreeJack tree testing", "First-click testing", "Figma"],
+      tags: ["Information architecture", "Card sorting", "Tree testing", "Prototyping"],
+      featured: true,
+
+      /* ---- this project uses the "dark" page design, like Barstow ----
+         A section can carry a  figure: { src, alt, caption, side }
+         (side is "l", "r" or "wide"), or a looping video with
+         figure: { video, poster, alt, caption }. */
+      layout: "dark",
+      stage: {
+        name: "NUX",
+        photo: "home/nux.jpg", photoAlt: "A cinema, colour graded",
+        credit: "Photo by Joseph Pearson on Unsplash", creditUrl: "https://unsplash.com/photos/rva30A3HUWI",
+        art: "screen",
+        phone: true, box: "#abc9db", cta: "Scroll inside\nthe phone to\nexplore it all!",
+        caption: "2025, fall\nHEC Montréal · individual project",
+        words: [
+          { text: "themes", x: 560, y: 330, sp: 0.8 },
+          { text: "streaming", x: 1300, y: 480, sp: 1 },
+          { text: "card sorting", x: 40, y: 760, sp: 1.4, tight: true },
+          { text: "prototype", x: 1500, y: 600, sp: 0.9 },
+          { text: "site map", x: 1320, y: 780, sp: 1.1 },
+          { text: "wireframes", x: 40, y: 825, sp: 0.6, tight: true },
+          { text: "play", x: 1460, y: 1050, sp: 1.3 }
+        ]
+      },
+      notes: "tooltip",
+      eyebrow: "UX ·\nResearch & Design",
+      heroSubtitle: "A Streaming Platform Organized by Theme",
+
+      meta: [
+        { k: "Scope", v: "Individual course project" },
+        { k: "",      v: "HEC Montréal" },
+        { k: "",      v: "Fall 2025" }
+      ],
+
+      summary: {
+        heading: "Summary",
+        body: "NUX is a concept for a mobile streaming platform that groups movies, series, games and learning content into thematic worlds. I took it from information architecture to a high-fidelity prototype, testing the structure along the way with card sorting, tree testing and a first-click test.",
+        figure: {
+          side: "wide",
+          alt: "The NUX prototype inside a phone held sideways. Scroll inside the screen to go from the landing page through every screen.",
+          phone: {
+            arc: {
+              bg: "nux-arc-bg.jpg", rail: "nux-arc-rail.png",
+              alt: "The NUX landing page: poster cards for films, series, games and talks orbit along an arc around the headline",
+              cards: ["nux-arc-card-01.jpg", "nux-arc-card-02.jpg", "nux-arc-card-03.jpg", "nux-arc-card-04.jpg", "nux-arc-card-05.jpg", "nux-arc-card-06.jpg", "nux-arc-card-07.jpg", "nux-arc-card-08.jpg", "nux-arc-card-09.jpg", "nux-arc-card-10.jpg", "nux-arc-card-11.jpg", "nux-arc-card-12.jpg"]
+            },
+            cta: "Scroll inside\nthe phone to\nexplore it all!",
+            screens: [
+              { src: "nux-proto-01-landing.jpg", alt: "The rest of the general landing page" },
+              { src: "nux-proto-02-sign-in.jpg", alt: "Sign in" },
+              { src: "nux-proto-03-sign-up.jpg", alt: "Sign up" },
+              { src: "nux-proto-04-get-to-know-you.jpg", alt: "Onboarding: getting to know you" },
+              { src: "nux-proto-05-plans.jpg", alt: "Plans and testimonials" },
+              { src: "nux-proto-06-home.jpg", alt: "Personal Home" },
+              { src: "nux-proto-07-home-2.jpg", alt: "Personal Home, continued" },
+              { src: "nux-proto-08-catalogue.jpg", alt: "A catalogue page" },
+              { src: "nux-proto-09-player.jpg", alt: "The streaming page" }
+            ]
+          }
+        }
+      },
+
+      problem: {
+        heading: "The Problem",
+        body: "Streaming services sort their catalogue by format and genre. NUX asks whether discovery could follow the feel of a world instead.\n\nThe design was built around Sam Frances, a photographer and keen gamer who wants something meaningful but compact on her phone. The risk was clear: if people don't think in themes, a theme-first structure only adds friction.",
+        note: { term: "Sam Frances", text: "the persona selected for this project, a gamer who follows a story across formats once it has her attention." }
+      },
+
+      /* the photo in the right column between The Problem and The Process */
+      photo: { src: "nux-cinema.jpg", alt: "A person sitting alone in a cinema of blue seats",
+               credit: "Photo by Marius Gire on Unsplash", creditUrl: "https://unsplash.com/photos/f5Ft_POZelA" },
+
+      study: {
+        heading: "The Process",
+        body: "I started with a heuristic evaluation of an existing platform, then went through five rounds of design and testing, each one testing an assumption from the last."
+      },
+
+      /* the numbered steps under The Process. side is the column the text sits in.
+         figure: { src, beside: true } sits in the other column;
+         figure: { slides: [...] } is a carousel; figure: { duo: [...] } is two side by side. */
+      steps: [
+        {
+          n: "01", title: "Heuristic evaluation of Coursera", side: "l",
+          body: "I evaluated Coursera against Nielsen's ten heuristics using Capian. Its courses are browsed, previewed and resumed much like films, which made it a good stand-in.\n\n- Five issues documented, each with a severity and a recommendation\n- Critical: unclear pricing at checkout, and a repeated “Up next” section\n- No way to save for later or back out of checkout, which NUX handles from its first wireframes",
+          note: { term: "Capian", text: "a UX audit tool that captures screens as you browse, so each issue can be tagged with the heuristic it breaks and its severity." },
+          figure: {
+            beside: true, dots: true, zoom: true, ratio: "1600/900", fit: "contain", bg: "#1d2122",
+            slides: [
+              { label: "Cover", src: "nux-heuristic-1.jpg", alt: "Coursera heuristic evaluation, cover" },
+              { label: "Introduction", src: "nux-heuristic-2.jpg", alt: "Coursera heuristic evaluation, introduction" },
+              { label: "Issue 1: unclear pricing and subscription model", src: "nux-heuristic-3.jpg", alt: "Coursera heuristic evaluation, Issue 1: unclear pricing and subscription model" },
+              { label: "Issue 2: duplicate Up next sections", src: "nux-heuristic-4.jpg", alt: "Coursera heuristic evaluation, Issue 2: duplicate Up next sections" },
+              { label: "Issue 3: no visible option to like or save a course", src: "nux-heuristic-5.jpg", alt: "Coursera heuristic evaluation, Issue 3: no visible option to like or save a course" },
+              { label: "Issue 4: no clear way back from checkout", src: "nux-heuristic-6.jpg", alt: "Coursera heuristic evaluation, Issue 4: no clear way back from checkout" },
+              { label: "Issue 5: institution name missing from preview cards", src: "nux-heuristic-7.jpg", alt: "Coursera heuristic evaluation, Issue 5: institution name missing from preview cards" },
+              { label: "Executive summary", src: "nux-heuristic-8.jpg", alt: "Coursera heuristic evaluation, executive summary" }
+            ],
+            caption: "The full evaluation: the five issues, each with the heuristics it breaks, its severity and a recommendation, and a summary at the end."
+          }
+        },
+        {
+          n: "02", title: "Card sorting and the first site map", side: "l",
+          body: "In an open card sort, 9 of 10 participants grouped content by format, even when asked to sort by theme.\n\nSo the first site map became a hybrid: Mood Worlds at the core, format browsing in Search, and each world with a fixed name and light format filters."
+        },
+        {
+          n: "03", title: "Tree testing and the final site map", side: "r",
+          body: "A TreeJack test showed two breakdowns:\n\n- 0% found something new directly from the landing page; people looped between pathways that felt too alike\n- People started in the Mood Worlds but drifted into single titles\n\nIn the final map, Your Mix became the Home with Continue and Discover New, the worlds got descriptions and filters, and Explore was narrowed to community and new releases.",
+          note: { term: "TreeJack", text: "a tree testing tool by Optimal Workshop. Participants look for items in a bare text version of the site's structure, with no visual design to lean on." },
+          figure: {
+            ratio: "1809/1066", fit: "contain", bg: "#f5f5f5",
+            slides: [
+              { label: "First version", src: "nux-sitemap-first.jpg", alt: "The first NUX site map, built from the card sort" },
+              { label: "Final version", src: "nux-sitemap-final.jpg", alt: "The final NUX site map after tree testing" }
+            ],
+            caption: "The site map before and after tree testing. In the final version, Your Mix is the signed-in Home and the five Mood Worlds form the core content hierarchy."
+          }
+        },
+        {
+          n: "04", title: "Three grids for three kinds of screens", side: "l", split: true,
+          body: "I set up a grid for each kind of page:\n\n- Task screens: eight columns, 24 px margins, 16 px gutters\n- Mood Worlds: a five-by-three modular matrix, so no world dominates\n- World pages: a hierarchical grid with a 440 px hero column",
+          figure: { beside: true, width: "82%", stack: [
+            { src: "nux-grid-1.png", alt: "Grid 1, multicolumn: eight columns with 24 px margins and 16 px gutters" },
+            { src: "nux-grid-2.png", alt: "Grid 2, modular matrix: five columns and three rows of 72 px modules with 20 px gutters" },
+            { src: "nux-grid-3.png", alt: "Grid 3, hierarchical: three uneven columns with a wide hero column and 24 px gutters" } ] }
+        },
+        {
+          n: "05", title: "From wireframe to prototype", side: "r", split: true,
+          body: "The wireframes covered the personal Home and the catalogue page, where the personalization happens. Each recommendation says why it was picked, with tags people can remove, and the community section comes right after the content ends. The prototype kept this structure and added a dark theme for evening viewing.",
+          figure: {
+            duo: [
+              { ratio: "1000/1200", start: 1, slides: [
+                { label: "Wireframe", src: "nux-wf-home.jpg", alt: "Wireframe of the personal Home" },
+                { label: "Prototype", src: "nux-proto-home.jpg", alt: "The personal Home in the high-fidelity prototype" } ] },
+              { ratio: "1000/1200", start: 1, slides: [
+                { label: "Wireframe", src: "nux-wf-catalogue.jpg", alt: "Wireframe of a catalogue page" },
+                { label: "Prototype", src: "nux-proto-catalogue.jpg", alt: "A catalogue page in the high-fidelity prototype" } ] }
+            ],
+            caption: "The personal Home and a catalogue page. Switch between the wireframe and the high-fidelity prototype."
+          }
+        },
+        {
+          n: "06", title: "First-click test", side: "l", split: true,
+          body: "A first-click test of eleven tasks on the onboarding and landing screens: ten people recruited, six completed every task. Click maps and heat maps showed where people clicked first, and what they had to hunt for.",
+          figure: { src: "nux-heatmap.jpg", beside: true, alt: "Click map and heat map for one task of the first-click test", caption: "Click map and heat map for the task of finding out why something was recommended." }
+        }
+      ],
+
+      results: {
+        heading: "Results",
+        body: "- All eleven tasks reached a 100% completion rate\n- Primary actions took 3.2 to 5.1 seconds on average\n- Secondary actions, like skipping onboarding or saving for later, took 22 to 26 seconds\n\nAsked why something was recommended, people went straight to \"Why you may like it\"."
+      },
+
+      setsUp: {
+        heading: "What I Would\nChange Next",
+        body: "Next, I would give secondary actions like Skip and Save a clearer place, make the save icon less ambiguous, and separate optional paths from primary ones.\n\nI would also open future tests with a short introduction, since some hesitation came from the new concept rather than the layout."
+      },
+
+      reflectionHeading: "What I took from it",
+      reflection:
+        "The card sort was the best surprise. Asked to sort by theme, most people sorted by format, which showed how strong the existing mental model is. It turned NUX into a bridge between how people already browse and how NUX wants them to.\n\nTree testing did the same to my own assumptions: the extra pathways I added for flexibility were the source of the confusion."
+    },
+
+    {
       slug: "oasis-market",
       cardPhoto: { src: "home/oasis.jpg", credit: "Signature June", url: "https://unsplash.com/photos/iMaawezKnbE" },
       title: "Oasis Market",
@@ -514,247 +691,6 @@ const SITE = {
     },
 
     {
-      slug: "asterx",
-      title: "AsterX Expert Evaluation",
-      subtitle: "Diagnosing a start-up's interface without the budget for a study",
-      discipline: "ux",
-      lens: ["research"],
-      year: "2025–present",
-      role: "Junior UX Consultant",
-      scope: "AsterX × Québecor program, Tech3Lab",
-      context: "5th cohort, 10 junior consultants",
-      tools: ["Heuristic evaluation", "Expert review", "Accessibility evaluation"],
-      tags: ["Expert evaluation", "Consulting", "Prioritization", "Start-up"],
-      featured: false,
-      hero: "asterx-hero.jpg",
-
-      problem: {
-        heading: "The problem",
-        body:
-          "A Québec start-up needs to know what is wrong with its product. It does not have the time or money for a full user study. This is the most common real-world research constraint and the one least represented in coursework.\n\nExpert evaluation is what you do when you cannot run the study you would prefer. The risk is that it becomes opinion with a methodology sticker on it."
-      },
-
-      process: [
-        {
-          step: "Selection and pairing",
-          body: "Selected for the 5th cohort of the AsterX UX program, which places ten junior consultants with Québec start-ups for expert interface evaluation.",
-          image: ""
-        },
-        {
-          step: "Global diagnostic",
-          body: "Started at the level of the whole product rather than the individual screen: what is this interface asking users to do, and where does its structure work against that.",
-          image: ""
-        },
-        {
-          step: "Detailed findings against heuristics",
-          body: "Worked through the interface systematically against established heuristics, so that each finding is traceable to a principle rather than a preference. This is what separates expert evaluation from a design opinion.",
-          image: ""
-        },
-        {
-          step: "Prioritized recommendations",
-          body: "Ranked findings for a founding team with finite engineering time, weighting severity against effort.",
-          image: ""
-        },
-        {
-          step: "Presenting to the founders",
-          body: "Delivered the structured report and presented findings directly to the founding team.",
-          image: ""
-        }
-      ],
-
-      results: {
-        heading: "Status",
-        body: "Engagement in progress. [ Niloofar: update this once the report is delivered, and say what you can about the client. ]",
-        metrics: []
-      },
-
-      recommendations: {
-        heading: "What expert evaluation is good for",
-        body: "It is not a substitute for testing with users, and presenting it as one damages the credibility of both. It is good at finding structural problems fast, and at telling a team what to test when they do have budget."
-      },
-
-      reflection: ""
-    },
-
-    /* ---------------- UX + DESIGN ---------------- */
-    {
-      slug: "nux",
-      theme: "dark",  // always dark, no light-mode switch (her call, 11 Dec)
-      cardPhoto: { src: "home/nux.jpg", credit: "Joseph Pearson", url: "https://unsplash.com/photos/rva30A3HUWI" },
-      title: "NUX",
-      /* the line on the Projects card */
-      subtitle: "A mobile streaming concept where content is grouped by theme instead of format",
-      discipline: "ux",
-      lens: ["research", "design"],
-      year: "2025",
-      role: "UX researcher and designer",
-      scope: "Course project",
-      context: "HEC Montréal",
-      tools: ["Card sorting", "TreeJack tree testing", "First-click testing", "Figma"],
-      tags: ["Information architecture", "Card sorting", "Tree testing", "Prototyping"],
-      featured: true,
-
-      /* ---- this project uses the "dark" page design, like Barstow ----
-         A section can carry a  figure: { src, alt, caption, side }
-         (side is "l", "r" or "wide"), or a looping video with
-         figure: { video, poster, alt, caption }. */
-      layout: "dark",
-      stage: {
-        name: "NUX",
-        photo: "home/nux.jpg", photoAlt: "A cinema, colour graded",
-        credit: "Photo by Joseph Pearson on Unsplash", creditUrl: "https://unsplash.com/photos/rva30A3HUWI",
-        art: "screen",
-        phone: true, box: "#abc9db", cta: "Scroll inside\nthe phone to\nexplore it all!",
-        caption: "2025, fall\nHEC Montréal · individual project",
-        words: [
-          { text: "themes", x: 560, y: 330, sp: 0.8 },
-          { text: "streaming", x: 1300, y: 480, sp: 1 },
-          { text: "card sorting", x: 40, y: 760, sp: 1.4, tight: true },
-          { text: "prototype", x: 1500, y: 600, sp: 0.9 },
-          { text: "site map", x: 1320, y: 780, sp: 1.1 },
-          { text: "wireframes", x: 40, y: 825, sp: 0.6, tight: true },
-          { text: "play", x: 1460, y: 1050, sp: 1.3 }
-        ]
-      },
-      notes: "tooltip",
-      eyebrow: "UX ·\nResearch & Design",
-      heroSubtitle: "A Streaming Platform Organized by Theme",
-
-      meta: [
-        { k: "Scope", v: "Individual course project" },
-        { k: "",      v: "HEC Montréal" },
-        { k: "",      v: "Fall 2025" }
-      ],
-
-      summary: {
-        heading: "Summary",
-        body: "NUX is a concept for a mobile streaming platform that groups movies, series, games and learning content into thematic worlds. I took it from information architecture to a high-fidelity prototype, testing the structure along the way with card sorting, tree testing and a first-click test.",
-        figure: {
-          side: "wide",
-          alt: "The NUX prototype inside a phone held sideways. Scroll inside the screen to go from the landing page through every screen.",
-          phone: {
-            arc: {
-              bg: "nux-arc-bg.jpg", rail: "nux-arc-rail.png",
-              alt: "The NUX landing page: poster cards for films, series, games and talks orbit along an arc around the headline",
-              cards: ["nux-arc-card-01.jpg", "nux-arc-card-02.jpg", "nux-arc-card-03.jpg", "nux-arc-card-04.jpg", "nux-arc-card-05.jpg", "nux-arc-card-06.jpg", "nux-arc-card-07.jpg", "nux-arc-card-08.jpg", "nux-arc-card-09.jpg", "nux-arc-card-10.jpg", "nux-arc-card-11.jpg", "nux-arc-card-12.jpg"]
-            },
-            cta: "Scroll inside\nthe phone to\nexplore it all!",
-            screens: [
-              { src: "nux-proto-01-landing.jpg", alt: "The rest of the general landing page" },
-              { src: "nux-proto-02-sign-in.jpg", alt: "Sign in" },
-              { src: "nux-proto-03-sign-up.jpg", alt: "Sign up" },
-              { src: "nux-proto-04-get-to-know-you.jpg", alt: "Onboarding: getting to know you" },
-              { src: "nux-proto-05-plans.jpg", alt: "Plans and testimonials" },
-              { src: "nux-proto-06-home.jpg", alt: "Personal Home" },
-              { src: "nux-proto-07-home-2.jpg", alt: "Personal Home, continued" },
-              { src: "nux-proto-08-catalogue.jpg", alt: "A catalogue page" },
-              { src: "nux-proto-09-player.jpg", alt: "The streaming page" }
-            ]
-          }
-        }
-      },
-
-      problem: {
-        heading: "The Problem",
-        body: "Streaming services sort their catalogue by format and genre. NUX asks whether discovery could follow the feel of a world instead.\n\nThe design was built around Sam Frances, a photographer and keen gamer who wants something meaningful but compact on her phone. The risk was clear: if people don't think in themes, a theme-first structure only adds friction.",
-        note: { term: "Sam Frances", text: "the persona selected for this project, a gamer who follows a story across formats once it has her attention." }
-      },
-
-      /* the photo in the right column between The Problem and The Process */
-      photo: { src: "nux-cinema.jpg", alt: "A person sitting alone in a cinema of blue seats",
-               credit: "Photo by Marius Gire on Unsplash", creditUrl: "https://unsplash.com/photos/f5Ft_POZelA" },
-
-      study: {
-        heading: "The Process",
-        body: "I started with a heuristic evaluation of an existing platform, then went through five rounds of design and testing, each one testing an assumption from the last."
-      },
-
-      /* the numbered steps under The Process. side is the column the text sits in.
-         figure: { src, beside: true } sits in the other column;
-         figure: { slides: [...] } is a carousel; figure: { duo: [...] } is two side by side. */
-      steps: [
-        {
-          n: "01", title: "Heuristic evaluation of Coursera", side: "l",
-          body: "I evaluated Coursera against Nielsen's ten heuristics using Capian. Its courses are browsed, previewed and resumed much like films, which made it a good stand-in.\n\n- Five issues documented, each with a severity and a recommendation\n- Critical: unclear pricing at checkout, and a repeated “Up next” section\n- No way to save for later or back out of checkout, which NUX handles from its first wireframes",
-          note: { term: "Capian", text: "a UX audit tool that captures screens as you browse, so each issue can be tagged with the heuristic it breaks and its severity." },
-          figure: {
-            beside: true, dots: true, zoom: true, ratio: "1600/900", fit: "contain", bg: "#1d2122",
-            slides: [
-              { label: "Cover", src: "nux-heuristic-1.jpg", alt: "Coursera heuristic evaluation, cover" },
-              { label: "Introduction", src: "nux-heuristic-2.jpg", alt: "Coursera heuristic evaluation, introduction" },
-              { label: "Issue 1: unclear pricing and subscription model", src: "nux-heuristic-3.jpg", alt: "Coursera heuristic evaluation, Issue 1: unclear pricing and subscription model" },
-              { label: "Issue 2: duplicate Up next sections", src: "nux-heuristic-4.jpg", alt: "Coursera heuristic evaluation, Issue 2: duplicate Up next sections" },
-              { label: "Issue 3: no visible option to like or save a course", src: "nux-heuristic-5.jpg", alt: "Coursera heuristic evaluation, Issue 3: no visible option to like or save a course" },
-              { label: "Issue 4: no clear way back from checkout", src: "nux-heuristic-6.jpg", alt: "Coursera heuristic evaluation, Issue 4: no clear way back from checkout" },
-              { label: "Issue 5: institution name missing from preview cards", src: "nux-heuristic-7.jpg", alt: "Coursera heuristic evaluation, Issue 5: institution name missing from preview cards" },
-              { label: "Executive summary", src: "nux-heuristic-8.jpg", alt: "Coursera heuristic evaluation, executive summary" }
-            ],
-            caption: "The full evaluation: the five issues, each with the heuristics it breaks, its severity and a recommendation, and a summary at the end."
-          }
-        },
-        {
-          n: "02", title: "Card sorting and the first site map", side: "l",
-          body: "In an open card sort, 9 of 10 participants grouped content by format, even when asked to sort by theme.\n\nSo the first site map became a hybrid: Mood Worlds at the core, format browsing in Search, and each world with a fixed name and light format filters."
-        },
-        {
-          n: "03", title: "Tree testing and the final site map", side: "r",
-          body: "A TreeJack test showed two breakdowns:\n\n- 0% found something new directly from the landing page; people looped between pathways that felt too alike\n- People started in the Mood Worlds but drifted into single titles\n\nIn the final map, Your Mix became the Home with Continue and Discover New, the worlds got descriptions and filters, and Explore was narrowed to community and new releases.",
-          note: { term: "TreeJack", text: "a tree testing tool by Optimal Workshop. Participants look for items in a bare text version of the site's structure, with no visual design to lean on." },
-          figure: {
-            ratio: "1809/1066", fit: "contain", bg: "#f5f5f5",
-            slides: [
-              { label: "First version", src: "nux-sitemap-first.jpg", alt: "The first NUX site map, built from the card sort" },
-              { label: "Final version", src: "nux-sitemap-final.jpg", alt: "The final NUX site map after tree testing" }
-            ],
-            caption: "The site map before and after tree testing. In the final version, Your Mix is the signed-in Home and the five Mood Worlds form the core content hierarchy."
-          }
-        },
-        {
-          n: "04", title: "Three grids for three kinds of screens", side: "l", split: true,
-          body: "I set up a grid for each kind of page:\n\n- Task screens: eight columns, 24 px margins, 16 px gutters\n- Mood Worlds: a five-by-three modular matrix, so no world dominates\n- World pages: a hierarchical grid with a 440 px hero column",
-          figure: { beside: true, width: "82%", stack: [
-            { src: "nux-grid-1.png", alt: "Grid 1, multicolumn: eight columns with 24 px margins and 16 px gutters" },
-            { src: "nux-grid-2.png", alt: "Grid 2, modular matrix: five columns and three rows of 72 px modules with 20 px gutters" },
-            { src: "nux-grid-3.png", alt: "Grid 3, hierarchical: three uneven columns with a wide hero column and 24 px gutters" } ] }
-        },
-        {
-          n: "05", title: "From wireframe to prototype", side: "r", split: true,
-          body: "The wireframes covered the personal Home and the catalogue page, where the personalization happens. Each recommendation says why it was picked, with tags people can remove, and the community section comes right after the content ends. The prototype kept this structure and added a dark theme for evening viewing.",
-          figure: {
-            duo: [
-              { ratio: "1000/1200", start: 1, slides: [
-                { label: "Wireframe", src: "nux-wf-home.jpg", alt: "Wireframe of the personal Home" },
-                { label: "Prototype", src: "nux-proto-home.jpg", alt: "The personal Home in the high-fidelity prototype" } ] },
-              { ratio: "1000/1200", start: 1, slides: [
-                { label: "Wireframe", src: "nux-wf-catalogue.jpg", alt: "Wireframe of a catalogue page" },
-                { label: "Prototype", src: "nux-proto-catalogue.jpg", alt: "A catalogue page in the high-fidelity prototype" } ] }
-            ],
-            caption: "The personal Home and a catalogue page. Switch between the wireframe and the high-fidelity prototype."
-          }
-        },
-        {
-          n: "06", title: "First-click test", side: "l", split: true,
-          body: "A first-click test of eleven tasks on the onboarding and landing screens: ten people recruited, six completed every task. Click maps and heat maps showed where people clicked first, and what they had to hunt for.",
-          figure: { src: "nux-heatmap.jpg", beside: true, alt: "Click map and heat map for one task of the first-click test", caption: "Click map and heat map for the task of finding out why something was recommended." }
-        }
-      ],
-
-      results: {
-        heading: "Results",
-        body: "- All eleven tasks reached a 100% completion rate\n- Primary actions took 3.2 to 5.1 seconds on average\n- Secondary actions, like skipping onboarding or saving for later, took 22 to 26 seconds\n\nAsked why something was recommended, people went straight to \"Why you may like it\"."
-      },
-
-      setsUp: {
-        heading: "What I Would\nChange Next",
-        body: "Next, I would give secondary actions like Skip and Save a clearer place, make the save icon less ambiguous, and separate optional paths from primary ones.\n\nI would also open future tests with a short introduction, since some hesitation came from the new concept rather than the layout."
-      },
-
-      reflectionHeading: "What I took from it",
-      reflection:
-        "The card sort was the best surprise. Asked to sort by theme, most people sorted by format, which showed how strong the existing mental model is. It turned NUX into a bridge between how people already browse and how NUX wants them to.\n\nTree testing did the same to my own assumptions: the extra pathways I added for flexibility were the source of the confusion."
-    },
-
-    {
       slug: "habitooth",
       cardPhoto: { src: "home/habitooth.jpg", credit: "Amr Taha", url: "https://unsplash.com/photos/FMcKJXPQtY0" },
       title: "Habitooth",
@@ -980,6 +916,154 @@ const SITE = {
     },
 
     {
+      slug: "akid",
+      cardPhoto: { src: "home/akid.jpg", credit: "Hogir Saeed", url: "https://unsplash.com/photos/6gASztttN-Q" },
+      title: "AKID",
+      subtitle: "Four years of R&D and strategy consulting, from my first client deliverable to leading a project",
+      discipline: "brand",
+      lens: ["research"],
+      year: "2019–2023",
+      role: "R&D team member, marketing associate and project manager",
+      scope: "Strategy and R&D consulting",
+      context: "Food, pharmaceutical and hospitality sectors",
+      tools: ["Market research", "Field studies", "Regulations research", "Business models"],
+      tags: ["Problem framing", "Strategy", "Applied research", "Project management"],
+      featured: true,
+
+      layout: "dark",
+      stage: {
+        name: "AKID",
+        photo: "home/akid-light.jpg", photoAlt: "A hand moving a pawn on a chessboard, printed in pink",
+        credit: "Photo by Hogir Saeed on Unsplash", creditUrl: "https://unsplash.com/photos/6gASztttN-Q",
+        art: "growth",
+        caption: "2019–2023\nAKID International · R&D team",
+        words: [
+          { text: "market analysis", x: 520, y: 330, sp: 0.8 },
+          { text: "past", x: 110, y: 390, sp: 1.2, tight: true },
+          { text: "regulations", x: 1260, y: 470, sp: 1 },
+          { text: "present", x: 360, y: 540, sp: 0.7 },
+          { text: "field studies", x: 30, y: 650, sp: 1.4 },
+          { text: "future", x: 1480, y: 610, sp: 0.9, tight: true },
+          { text: "business model", x: 1250, y: 790, sp: 1.1 },
+          { text: "strategy", x: 70, y: 910, sp: 0.6 },
+          { text: "the client", x: 1430, y: 990, sp: 1.3 }
+        ]
+      },
+      notes: "tooltip",
+      eyebrow: "Research ·\nStrategy",
+      heroSubtitle: "Growing from the Back of the Room to Leading the Project",
+
+      meta: [
+        { k: "Role", v: "R&D team member, marketing associate and project manager" },
+        { k: "",     v: "AKID International Investment & Development Group" },
+        { k: "",     v: "2019–2023" }
+      ],
+
+      summary: {
+        heading: "Summary",
+        body: "For four years I worked in the R&D team of [AKID](https://www.akidltd.com/) International Investment & Development Group, a strategy and development consultancy. Companies brought AKID a business problem, and a small team researched it and built the strategy to solve it.\n\nThis page follows three of those projects, in food, pharmaceuticals and hospitality, and how my part grew from helping with a final deliverable to managing a project with the CEO. I also worked on a few architecture projects there.\n\n**A note:** the work belongs to AKID and its clients, so this page shows how I worked, not what we delivered."
+      },
+
+      problem: {
+        heading: "How AKID Thinks",
+        body: "AKID works with regenerative development. Its CEO, Dr. Ali M. S. Kashkooli, is an architect and one of the early practitioners of the field. Classic sustainability asks how to do less harm today. Regenerative development weighs each decision against the past, the present and the future.\n\nSo no project started from the brief alone. First we had to understand where a client came from, and where it could go.",
+        note: { term: "regenerative development", text: "an approach to design and business development that goes beyond doing less harm: it looks at what a place or a company already is, and plans for it to give back more than it takes." },
+        figure: {
+          diagram: {
+            alt: "The three questions AKID asked of every client: the past, the present and the future",
+            eras: {
+              sustainable: "sustainable: today, for tomorrow",
+              regenerative: "regenerative: past, present and future",
+              items: [
+                { k: "past", label: "Past", icon: "column", title: "Where it comes from", text: "The history, the identity and what the company already does well" },
+                { k: "now", label: "Present", icon: "lens", title: "Where it stands", text: "The market, the competitors, the regulations and the people it serves" },
+                { k: "next", label: "Future", icon: "sprout", title: "Where it can go", text: "A business model and a strategy it can grow into" }
+              ]
+            }
+          },
+          caption: "Sustainability looks forward from today. Regenerative development also looks back, so every project asked all three questions before any strategy was written."
+        }
+      },
+
+      study: {
+        heading: "Three Projects, Three Roles",
+        facts: [
+          { icon: "people", text: "Teams of **4 to 6**, with a mentor, reporting to the CEO." }
+        ],
+        body: "Each project put me one step further in.",
+        figure: {
+          diagram: {
+            alt: "Three rings widening around me: Azarmehr Trading, then Shina Trading, then Artimix Commercial Complex, where I was project manager",
+            rings: {
+              hint: "hover a ring",
+              items: [
+                { k: "az", n: "01", title: "Azarmehr Trading", sector: "Food industry", role: "New to the team", with: "the project team, at the very end", text: "I helped finish the presentation and the client deliverable." },
+                { k: "sh", n: "02", title: "Shina Trading", sector: "Pharmaceuticals", role: "Inside the R&D team", with: "the R&D team and my mentor", text: "I did the research and helped build the business model and strategies." },
+                { k: "ar", n: "03", title: "Artimix Commercial Complex", sector: "Hospitality", role: "Project manager", with: "the CEO, directly", text: "I helped shape the direction of the research and saw it through to the pitch." }
+              ]
+            }
+          },
+          caption: "Each project widened my scope, from one part of a project to leading one."
+        }
+      },
+
+      steps: [
+        {
+          n: "01", title: "Azarmehr Trading, food", side: "l",
+          body: "I joined AKID near the end of this project. I helped build the final presentation and the deliverable the client kept.\n\nIt was the fastest way to learn how AKID turns research into something a client can act on."
+        },
+        {
+          n: "02", title: "Shina Trading, pharmaceuticals", side: "r",
+          body: "Here I was inside the R&D team from the start:\n\n- Desk research and field studies\n- Market analysis\n- The regulations a pharmaceutical company works within\n- Helping develop the business model and the strategies"
+        },
+        {
+          n: "03", title: "Artimix Commercial Complex, hospitality", side: "l",
+          body: "My last project, and my first as project manager, working directly with the CEO. The client planned to tear down their building and put up a new commercial complex. After the research, we gave them a full plan for what the complex should include instead. I stayed with it through the strategies, the deliverable and the pitch.",
+          figure: {
+            below: true, art: "landmark",
+            toggle: [
+              { id: "plan", label: "The plan", note: "Demolish the existing building and build a new commercial complex in its place." },
+              { id: "kept", label: "What we did", note: "Keep it, renovate it and add new sections. With its setting, it could become a **landmark** with endless opportunities." }
+            ],
+            hint: "switch between the two",
+            caption: "The past turned out to be the asset."
+          }
+        }
+      ],
+
+      design: {
+        heading: "How a Project Ran",
+        body: "Every project followed the same path, from a client's problem to a strategy they could act on. Each of my projects is a line on this map.",
+        figure: {
+          diagram: {
+            alt: "The path of an AKID project, from the client's challenge to the presentation, with the parts I worked on in each project",
+            metro: {
+              stations: [
+                { title: "Challenge", text: "A client brings a business problem" },
+                { title: "Research", text: "Desk research and field studies" },
+                { title: "Market", text: "Competitors and regulations" },
+                { title: "Strategy", text: "The business model and the plan" },
+                { title: "Deliverable", text: "The report the client keeps" },
+                { title: "Pitch", text: "Presenting it to the client" }
+              ],
+              lines: [
+                { k: "ar", label: "03 Artimix, project manager", color: "#1e34c4", from: 0, to: 5 },
+                { k: "sh", label: "02 Shina, R&D team", color: "#0d0d0d", from: 1, to: 3 },
+                { k: "az", label: "01 Azarmehr, joined at the end", color: "#e296c4", from: 4, to: 5 }
+              ]
+            }
+          },
+          hint: "hover a line or a stop",
+          caption: "Each line is one of my projects, running through the stops I worked on."
+        }
+      },
+
+      reflectionHeading: "What I took from it",
+      reflection:
+        "AKID is where I learned how to work: the work ethic, the professionalism, and how to stand behind research in front of a client.\n\nIt also taught me that a brief is only a starting point. A client describes the problem as they see it today, and the job is to find out what is really going on first. I use that same habit in UX research now."
+    },
+
+    {
       slug: "mrreserve",
       anti: true,  // also an Anti-portfolio story: pink bulb badge on the card and the title
       cardPhoto: { src: "home/mrreserve.jpg", credit: "Danny Howe", url: "https://unsplash.com/photos/bn-D2bCvpik" },
@@ -994,7 +1078,7 @@ const SITE = {
       context: "Two mobile apps, one client",
       tools: ["Figma", "Interactive prototyping"],
       tags: ["Mobile design", "Booking flows", "Component libraries", "Anti-portfolio"],
-      featured: false,
+      featured: true,
 
       layout: "dark",
       stage: {
@@ -1146,157 +1230,67 @@ const SITE = {
       }
     },
 
-
-    /* ---------------- AKID (15 Dec 2026): strategy and R&D consulting ----------------
-       No client materials: every project belonged to AKID and its clients, so the page
-       shows her role, the process and what she learned, with diagrams drawn in code
-       (like Tavendi). Photo: chess by Hogir Saeed (her pick, 16 Dec). */
     {
-      slug: "akid",
-      cardPhoto: { src: "home/akid.jpg", credit: "Hogir Saeed", url: "https://unsplash.com/photos/6gASztttN-Q" },
-      title: "AKID",
-      subtitle: "Four years of R&D and strategy consulting, from my first client deliverable to leading a project",
-      discipline: "brand",
+      slug: "asterx",
+      title: "AsterX Expert Evaluation",
+      subtitle: "Diagnosing a start-up's interface without the budget for a study",
+      discipline: "ux",
       lens: ["research"],
-      year: "2019–2023",
-      role: "R&D team member, marketing associate and project manager",
-      scope: "Strategy and R&D consulting",
-      context: "Food, pharmaceutical and hospitality sectors",
-      tools: ["Market research", "Field studies", "Regulations research", "Business models"],
-      tags: ["Problem framing", "Strategy", "Applied research", "Project management"],
+      year: "2025–present",
+      role: "Junior UX Consultant",
+      scope: "AsterX × Québecor program, Tech3Lab",
+      context: "5th cohort, 10 junior consultants",
+      tools: ["Heuristic evaluation", "Expert review", "Accessibility evaluation"],
+      tags: ["Expert evaluation", "Consulting", "Prioritization", "Start-up"],
       featured: false,
-
-      layout: "dark",
-      stage: {
-        name: "AKID",
-        photo: "home/akid-light.jpg", photoAlt: "A hand moving a pawn on a chessboard, printed in pink",
-        credit: "Photo by Hogir Saeed on Unsplash", creditUrl: "https://unsplash.com/photos/6gASztttN-Q",
-        art: "growth",
-        caption: "2019–2023\nAKID International · R&D team",
-        words: [
-          { text: "market analysis", x: 520, y: 330, sp: 0.8 },
-          { text: "past", x: 110, y: 390, sp: 1.2, tight: true },
-          { text: "regulations", x: 1260, y: 470, sp: 1 },
-          { text: "present", x: 360, y: 540, sp: 0.7 },
-          { text: "field studies", x: 30, y: 650, sp: 1.4 },
-          { text: "future", x: 1480, y: 610, sp: 0.9, tight: true },
-          { text: "business model", x: 1250, y: 790, sp: 1.1 },
-          { text: "strategy", x: 70, y: 910, sp: 0.6 },
-          { text: "the client", x: 1430, y: 990, sp: 1.3 }
-        ]
-      },
-      notes: "tooltip",
-      eyebrow: "Research ·\nStrategy",
-      heroSubtitle: "Growing from the Back of the Room to Leading the Project",
-
-      meta: [
-        { k: "Role", v: "R&D team member, marketing associate and project manager" },
-        { k: "",     v: "AKID International Investment & Development Group" },
-        { k: "",     v: "2019–2023" }
-      ],
-
-      summary: {
-        heading: "Summary",
-        body: "For four years I worked in the R&D team of [AKID](https://www.akidltd.com/) International Investment & Development Group, a strategy and development consultancy. Companies brought AKID a business problem, and a small team researched it and built the strategy to solve it.\n\nThis page follows three of those projects, in food, pharmaceuticals and hospitality, and how my part grew from helping with a final deliverable to managing a project with the CEO. I also worked on a few architecture projects there.\n\n**A note:** the work belongs to AKID and its clients, so this page shows how I worked, not what we delivered."
-      },
+      hero: "asterx-hero.jpg",
 
       problem: {
-        heading: "How AKID Thinks",
-        body: "AKID works with regenerative development. Its CEO, Dr. Ali M. S. Kashkooli, is an architect and one of the early practitioners of the field. Classic sustainability asks how to do less harm today. Regenerative development weighs each decision against the past, the present and the future.\n\nSo no project started from the brief alone. First we had to understand where a client came from, and where it could go.",
-        note: { term: "regenerative development", text: "an approach to design and business development that goes beyond doing less harm: it looks at what a place or a company already is, and plans for it to give back more than it takes." },
-        figure: {
-          diagram: {
-            alt: "The three questions AKID asked of every client: the past, the present and the future",
-            eras: {
-              sustainable: "sustainable: today, for tomorrow",
-              regenerative: "regenerative: past, present and future",
-              items: [
-                { k: "past", label: "Past", icon: "column", title: "Where it comes from", text: "The history, the identity and what the company already does well" },
-                { k: "now", label: "Present", icon: "lens", title: "Where it stands", text: "The market, the competitors, the regulations and the people it serves" },
-                { k: "next", label: "Future", icon: "sprout", title: "Where it can go", text: "A business model and a strategy it can grow into" }
-              ]
-            }
-          },
-          caption: "Sustainability looks forward from today. Regenerative development also looks back, so every project asked all three questions before any strategy was written."
-        }
+        heading: "The problem",
+        body:
+          "A Québec start-up needs to know what is wrong with its product. It does not have the time or money for a full user study. This is the most common real-world research constraint and the one least represented in coursework.\n\nExpert evaluation is what you do when you cannot run the study you would prefer. The risk is that it becomes opinion with a methodology sticker on it."
       },
 
-      study: {
-        heading: "Three Projects, Three Roles",
-        facts: [
-          { icon: "people", text: "Teams of **4 to 6**, with a mentor, reporting to the CEO." }
-        ],
-        body: "Each project put me one step further in.",
-        figure: {
-          diagram: {
-            alt: "Three rings widening around me: Azarmehr Trading, then Shina Trading, then Artimix Commercial Complex, where I was project manager",
-            rings: {
-              hint: "hover a ring",
-              items: [
-                { k: "az", n: "01", title: "Azarmehr Trading", sector: "Food industry", role: "New to the team", with: "the project team, at the very end", text: "I helped finish the presentation and the client deliverable." },
-                { k: "sh", n: "02", title: "Shina Trading", sector: "Pharmaceuticals", role: "Inside the R&D team", with: "the R&D team and my mentor", text: "I did the research and helped build the business model and strategies." },
-                { k: "ar", n: "03", title: "Artimix Commercial Complex", sector: "Hospitality", role: "Project manager", with: "the CEO, directly", text: "I helped shape the direction of the research and saw it through to the pitch." }
-              ]
-            }
-          },
-          caption: "Each project widened my scope, from one part of a project to leading one."
-        }
-      },
-
-      steps: [
+      process: [
         {
-          n: "01", title: "Azarmehr Trading, food", side: "l",
-          body: "I joined AKID near the end of this project. I helped build the final presentation and the deliverable the client kept.\n\nIt was the fastest way to learn how AKID turns research into something a client can act on."
+          step: "Selection and pairing",
+          body: "Selected for the 5th cohort of the AsterX UX program, which places ten junior consultants with Québec start-ups for expert interface evaluation.",
+          image: ""
         },
         {
-          n: "02", title: "Shina Trading, pharmaceuticals", side: "r",
-          body: "Here I was inside the R&D team from the start:\n\n- Desk research and field studies\n- Market analysis\n- The regulations a pharmaceutical company works within\n- Helping develop the business model and the strategies"
+          step: "Global diagnostic",
+          body: "Started at the level of the whole product rather than the individual screen: what is this interface asking users to do, and where does its structure work against that.",
+          image: ""
         },
         {
-          n: "03", title: "Artimix Commercial Complex, hospitality", side: "l",
-          body: "My last project, and my first as project manager, working directly with the CEO. The client wanted a 5-star hospitality development. I stayed with it through the strategies, the deliverable and the pitch.",
-          figure: {
-            below: true, art: "landmark",
-            toggle: [
-              { id: "plan", label: "The plan", note: "Tear down the old building and start over." },
-              { id: "kept", label: "What we did", note: "Research showed it had **landmark value**. We kept it and built around it: less cost, more value." }
-            ],
-            hint: "switch between the two",
-            caption: "The past turned out to be the asset."
-          }
+          step: "Detailed findings against heuristics",
+          body: "Worked through the interface systematically against established heuristics, so that each finding is traceable to a principle rather than a preference. This is what separates expert evaluation from a design opinion.",
+          image: ""
+        },
+        {
+          step: "Prioritized recommendations",
+          body: "Ranked findings for a founding team with finite engineering time, weighting severity against effort.",
+          image: ""
+        },
+        {
+          step: "Presenting to the founders",
+          body: "Delivered the structured report and presented findings directly to the founding team.",
+          image: ""
         }
       ],
 
-      design: {
-        heading: "How a Project Ran",
-        body: "Every project followed the same path, from a client's problem to a strategy they could act on. Each of my projects is a line on this map.",
-        figure: {
-          diagram: {
-            alt: "The path of an AKID project, from the client's challenge to the presentation, with the parts I worked on in each project",
-            metro: {
-              stations: [
-                { title: "Challenge", text: "A client brings a business problem" },
-                { title: "Research", text: "Desk research and field studies" },
-                { title: "Market", text: "Competitors and regulations" },
-                { title: "Strategy", text: "The business model and the plan" },
-                { title: "Deliverable", text: "The report the client keeps" },
-                { title: "Pitch", text: "Presenting it to the client" }
-              ],
-              lines: [
-                { k: "ar", label: "03 Artimix, project manager", color: "#1e34c4", from: 0, to: 5 },
-                { k: "sh", label: "02 Shina, R&D team", color: "#0d0d0d", from: 1, to: 3 },
-                { k: "az", label: "01 Azarmehr, joined at the end", color: "#e296c4", from: 4, to: 5 }
-              ]
-            }
-          },
-          hint: "hover a line or a stop",
-          caption: "Each line is one of my projects, running through the stops I worked on."
-        }
+      results: {
+        heading: "Status",
+        body: "Engagement in progress. [ Niloofar: update this once the report is delivered, and say what you can about the client. ]",
+        metrics: []
       },
 
-      reflectionHeading: "What I took from it",
-      reflection:
-        "AKID is where I learned how to work: the work ethic, the professionalism, and how to stand behind research in front of a client.\n\nIt also taught me that a brief is only a starting point. A client describes the problem as they see it today, and the job is to find out what is really going on first. I use that same habit in UX research now."
+      recommendations: {
+        heading: "What expert evaluation is good for",
+        body: "It is not a substitute for testing with users, and presenting it as one damages the credibility of both. It is good at finding structural problems fast, and at telling a team what to test when they do have budget."
+      },
+
+      reflection: ""
     }
   ],
 
