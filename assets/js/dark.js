@@ -23,6 +23,9 @@ NZ.dark = function (p, host) {
     var html = esc(text);
     html = html.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
     html = html.replace(/\*([^*\s][^*]*?)\*/g, "<em>$1</em>");
+    /* [text](https://...) = an outside link, opens in a new tab (client sites, 15 Dec) */
+    html = html.replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g,
+      '<a class="sh-link" href="$2" target="_blank" rel="noopener">$1</a>');
     var links = p.links || {};
     Object.keys(links).forEach(function (phrase) {
       var ext = /^https?:/.test(links[phrase]);
@@ -138,6 +141,15 @@ NZ.dark = function (p, host) {
   /* ---------- diagrams drawn in code (dark, transparent, with hover links) ----------
      figure: { diagram: { flow | map | matrix ... } }. Any element carrying data-k
      lights up, with every other element that shares one of its keys, on hover or focus. */
+  /* handwritten navigation hint (cobalt Gochi Hand + pink drawn arrow), like the other pages.
+     dir: "down" (arrow curls down to the figure) | "left" */
+  function hintHtml(text, dir) {
+    if (!text) return "";
+    var arrow = dir === "left"
+      ? '<svg viewBox="0 0 90 50" aria-hidden="true"><path d="M84 30 C 60 40, 30 36, 10 22"/><path d="M22 10 L8 21 L24 30"/></svg>'
+      : '<svg viewBox="0 0 70 80" aria-hidden="true"><path d="M60 6 C 30 10, 12 34, 18 70"/><path d="M6 56 L18 72 L30 58"/></svg>';
+    return '<p class="dk-hint dk-hint-' + (dir || "down") + ' rise">' + (dir === "left" ? arrow : "") + "<span>" + esc(text) + "</span>" + (dir === "left" ? "" : arrow) + "</p>";
+  }
   function kAttr(keys) { return keys && keys.length ? ' data-k="' + esc(keys.join(" ")) + '" tabindex="0"' : ""; }
   function flowCard(c) {
     return '<div class="dg-card"' + kAttr(c.k) + ">" +
@@ -187,6 +199,98 @@ NZ.dark = function (p, host) {
       cells += m.x.map(function (x, c) { return '<span class="dg-xlab" style="grid-row:' + (rows + 1) + ";grid-column:" + (c + 2) + '">' + esc(x) + "</span>"; }).join("");
       out += '<div class="dg-matrix"><span class="dg-yk">' + esc(m.yLabel) + '</span><div class="dg-grid" style="--rows:' + rows + ";--cols:" + cols + '">' + cells + "</div>" +
         '<span class="dg-xk">' + esc(m.xLabel) + "</span></div>";
+    }
+    /* ladder (AKID): one rung per project, each set higher, so the role visibly grows.
+       ladder: { items: [{ k, n, title, sub, role, did: [] }] } */
+    if (d.ladder) {
+      var nL = d.ladder.items.length;
+      out += '<div class="dg-ladder" style="--n:' + nL + '">' + d.ladder.items.map(function (it, i) {
+        return '<div class="dg-rung" style="--lv:' + i + ';--up:' + (nL - 1 - i) + '"' + kAttr([it.k]) + ">" +
+          '<span class="dg-rung-n">' + esc(it.n) + "</span>" +
+          '<p class="dg-title">' + esc(it.title) + "</p>" +
+          (it.sub ? '<p class="dg-text">' + esc(it.sub) + "</p>" : "") +
+          '<p class="dg-rung-role">' + esc(it.role) + "</p>" +
+          '<div class="dg-rung-did">' + (it.did || []).map(function (x) { return '<span class="dg-pill">' + esc(x) + "</span>"; }).join("") + "</div>" +
+          "</div>";
+      }).join("") + "</div>";
+    }
+    /* metro (AKID): the project path as a transit map. Each of her projects is a coloured line that
+       only runs between the stations she worked on. metro: { stations: [{ title, text }],
+       lines: [{ k, label, color, from, to, dash }] } ; hover a line, its legend, or a station. */
+    if (d.metro) {
+      var ms = d.metro.stations, ml = d.metro.lines, nS = ms.length, MW = 1000, gap = 15;
+      var sx = function (i) { return (i + 0.5) * MW / nS; };
+      var y0 = 46, MH = y0 * 2 + gap * (ml.length - 1);
+      var svg = '<svg class="dg-metro-svg" viewBox="0 0 ' + MW + " " + MH + '" preserveAspectRatio="none" aria-hidden="true">' +
+        '<line x1="' + (sx(0) - 40) + '" y1="' + (MH / 2) + '" x2="' + (sx(nS - 1) + 40) + '" y2="' + (MH / 2) + '" class="dg-metro-track"/>' +
+        ml.map(function (l, j) {
+          var y = y0 + j * gap;
+          return '<line class="dg-metro-line" data-k="' + esc(l.k) + '" x1="' + sx(l.from) + '" y1="' + y + '" x2="' + sx(l.to) + '" y2="' + y +
+            '" stroke="' + esc(l.color) + '"' + (l.dash ? ' stroke-dasharray="2 14"' : "") + "/>";
+        }).join("") +
+        "</svg>";
+      var stops = ms.map(function (st, i) {
+        var ks = ml.filter(function (l) { return i >= l.from && i <= l.to; }).map(function (l) { return l.k; });
+        return '<div class="dg-stop"' + kAttr(ks.length ? ks : ["none" + i]) + ' style="--i:' + i + '">' +
+          '<span class="dg-stop-pin" aria-hidden="true"></span>' +
+          '<p class="dg-stop-n">' + (i < 9 ? "0" : "") + (i + 1) + "</p>" +
+          '<p class="dg-title">' + esc(st.title) + "</p>" +
+          (st.text ? '<p class="dg-text">' + esc(st.text) + "</p>" : "") + "</div>";
+      }).join("");
+      out += '<div class="dg-metro" style="--n:' + nS + ";--mh:" + MH + '">' +
+        '<div class="dg-metro-legend">' + ml.map(function (l) {
+          return '<span class="dg-mkey"' + kAttr([l.k]) + '><i style="background:' + esc(l.color) + '"></i>' + esc(l.label) + "</span>";
+        }).join("") + "</div>" +
+        '<div class="dg-metro-map">' + svg + '<div class="dg-stops">' + stops + "</div></div></div>";
+    }
+    /* rings (AKID): her scope widening project by project, as concentric rings; hover a ring for its card.
+       rings: { items: [{ k, n, title, sector, role, with, text }] } (inner first); the last is shown by default */
+    if (d.rings) {
+      var ri = d.rings.items, RC = 210, R0 = 72, RS = (RC - 8 - R0) / Math.max(1, ri.length - 1);
+      var circles = ri.map(function (it, i) { return { it: it, r: R0 + i * RS }; }).reverse().map(function (c, j) {
+        var i = ri.length - 1 - j;
+        return '<g class="dg-ring" data-k="' + esc(c.it.k) + '" tabindex="0" style="--i:' + i + '">' +
+          '<circle cx="' + RC + '" cy="' + RC + '" r="' + c.r.toFixed(1) + '"/>' +
+          '<text x="' + RC + '" y="' + (RC - c.r + 26).toFixed(1) + '" text-anchor="middle">' + esc(c.it.n) + "</text></g>";
+      }).join("");
+      var dot = '<circle class="dg-ring-me" cx="' + RC + '" cy="' + RC + '" r="9"/><text class="dg-ring-me-t" x="' + RC + '" y="' + (RC + 34) + '" text-anchor="middle">me</text>';
+      out += '<div class="dg-rings">' +
+        '<svg class="dg-rings-svg" viewBox="0 0 ' + RC * 2 + " " + RC * 2 + '" aria-hidden="true">' + circles + dot + "</svg>" +
+        '<div class="dg-rinfos">' + ri.map(function (it, i) {
+          return '<div class="dg-rinfo' + (i === ri.length - 1 ? " is-def" : "") + '" data-k="' + esc(it.k) + '">' +
+            '<p class="dg-rinfo-n">' + esc(it.n) + "</p>" +
+            '<p class="dg-title">' + esc(it.title) + "</p>" +
+            '<p class="dg-rinfo-sec">' + esc(it.sector) + "</p>" +
+            '<p class="dg-rinfo-role">' + esc(it.role) + "</p>" +
+            (it.with ? '<p class="dg-rinfo-with"><span>Worked with</span> ' + esc(it.with) + "</p>" : "") +
+            (it.text ? '<p class="dg-text dg-rinfo-t">' + esc(it.text) + "</p>" : "") + "</div>";
+        }).join("") +
+        (d.rings.hint ? '<div class="dg-rinfo-hint">' + hintHtml(d.rings.hint, "left") + "</div>" : "") + "</div></div>";
+    }
+    /* eras (AKID): past, present, future as a bold timeline on a tinted panel, with line icons.
+       eras: { items: [{ k, label, title, text, icon: "column" | "lens" | "sprout" }] } */
+    if (d.eras) {
+      var ICON = {
+        column: '<path d="M8 50 H56 M12 44 H52 M14 44 V20 M24 44 V20 M34 44 V20 M44 44 V20 M50 44 V20 M10 20 H54 L32 8 Z"/>',
+        lens: '<circle cx="27" cy="27" r="16"/><path d="M39 39 L54 54"/><path d="M19 27 a8 8 0 0 1 8 -8"/>',
+        sprout: '<path d="M32 56 V28"/><path d="M32 36 C 18 36 12 26 12 16 C 24 16 32 22 32 36"/><path d="M32 30 C 44 30 52 22 52 10 C 40 10 32 16 32 30"/><path d="M20 56 H44"/>'
+      };
+      var ne = d.eras.items.length;
+      out += '<div class="dg-eras" style="--n:' + ne + '">' +
+        '<div class="dg-eras-track" aria-hidden="true">' +
+          '<span class="er-base"></span><span class="er-fwd"></span><span class="er-back"></span>' +
+          '<span class="er-head er-head-r"></span><span class="er-head er-head-l"></span>' +
+          '<span class="er-tag er-tag-sus">' + esc(d.eras.sustainable || "sustainable") + "</span>" +
+          '<span class="er-tag er-tag-reg">' + esc(d.eras.regenerative || "regenerative") + "</span>" +
+        "</div>" +
+        '<div class="dg-eras-row">' + d.eras.items.map(function (it, i) {
+          return '<div class="dg-era" style="--i:' + i + '"' + kAttr([it.k]) + ">" +
+            '<span class="dg-era-dot" aria-hidden="true"></span>' +
+            '<svg class="dg-era-ic" viewBox="0 0 64 64" aria-hidden="true">' + (ICON[it.icon] || "") + "</svg>" +
+            '<p class="dg-era-label">' + esc(it.label) + "</p>" +
+            '<p class="dg-title">' + esc(it.title) + "</p>" +
+            '<p class="dg-text">' + esc(it.text) + "</p></div>";
+        }).join("") + "</div></div>";
     }
     if (d.persona) out += personaHtml(d.persona);
     if (d.journey) out += journeyHtml(d.journey);
@@ -451,6 +555,18 @@ NZ.dark = function (p, host) {
     if (f.screens) return screensHtml(f);
     if (f.diagram) return diagramHtml(f.diagram);
     if (f.pool) return poolHtml(f);
+    /* toggle (AKID landmark): two named states of one drawing, switched by buttons, cycling until clicked.
+       figure: { art, toggle: [{ id, label, note }] } */
+    if (f.art && f.toggle) {
+      return '<div class="dk-tog rise" data-tog>' +
+        '<div class="dk-tog-btns" role="tablist">' + f.toggle.map(function (t, i) {
+          return '<button type="button" role="tab" class="dk-tog-btn' + (i ? "" : " is-on") + '" aria-selected="' + !i + '" data-st="' + esc(t.id) + '">' + esc(t.label) + "</button>";
+        }).join("") + (f.hint ? hintHtml(f.hint, "left") : "") + "</div>" +
+        '<div class="dk-art dk-art-' + esc(f.art) + ' rise" data-state="' + esc(f.toggle[0].id) + '">' + ((window.NZ_ART || {})[f.art] || "") + "</div>" +
+        '<div class="dk-tog-notes">' + f.toggle.map(function (t, i) {
+          return '<p class="dk-tog-note' + (i ? "" : " is-on") + '" data-st="' + esc(t.id) + '">' + inline(t.note || "") + "</p>";
+        }).join("") + "</div></div>";
+    }
     if (f.art) return '<div class="dk-art dk-art-' + esc(f.art) + ' rise">' + ((window.NZ_ART || {})[f.art] || "") + "</div>";
     if (f.slides) return f.width
       ? '<div style="width:' + esc(f.width) + ';margin-left:auto">' + carousel(f) + "</div>" : carousel(f);
@@ -550,7 +666,7 @@ NZ.dark = function (p, host) {
         "</div></figure>";
     }
     if (f.diagram) {
-      return '<figure class="dk-row dk-fig"><div class="dk-col dk-wide">' + diagramHtml(f.diagram) +
+      return '<figure class="dk-row dk-fig"><div class="dk-col dk-wide">' + (f.hint ? hintHtml(f.hint, "down") : "") + diagramHtml(f.diagram) +
           (f.caption ? '<figcaption class="dk-cap rise">' + esc(f.caption) + "</figcaption>" : "") +
         "</div></figure>";
     }
@@ -960,6 +1076,31 @@ NZ.dark = function (p, host) {
 
   NZ.boot({ current: "work.html", accent: "research", themes: p.theme !== "dark" });
   NZ.observeAll();
+
+  /* toggles: buttons switch the drawing's state; it cycles on its own until someone clicks */
+  host.querySelectorAll("[data-tog]").forEach(function (tg) {
+    var art = tg.querySelector(".dk-art"), btns = tg.querySelectorAll(".dk-tog-btn"), notes = tg.querySelectorAll(".dk-tog-note");
+    var ids = Array.prototype.map.call(btns, function (b) { return b.getAttribute("data-st"); }), k = 0, auto = true;
+    function set(id) {
+      art.setAttribute("data-state", id); k = ids.indexOf(id);
+      btns.forEach(function (b) { var on = b.getAttribute("data-st") === id; b.classList.toggle("is-on", on); b.setAttribute("aria-selected", on); });
+      notes.forEach(function (n) { n.classList.toggle("is-on", n.getAttribute("data-st") === id); });
+    }
+    btns.forEach(function (b) { b.addEventListener("click", function () { auto = false; set(b.getAttribute("data-st")); }); });
+    setInterval(function () { if (auto && tg.classList.contains("in")) set(ids[(k + 1) % ids.length]); }, 4200);
+  });
+
+  /* eras: two beats, looping while on screen: sustainable (present -> future), then regenerative (past <-> future) */
+  host.querySelectorAll(".dg-eras").forEach(function (er) {
+    var dg = er.closest(".dg"), step = 0;
+    setInterval(function () {
+      if (!dg.classList.contains("in")) return;
+      step = (step + 1) % 7;                 /* 1.4 s ticks: 0 reset, 1 sustainable, 3 regenerative, hold */
+      if (step === 0) er.classList.remove("s1", "s2");
+      if (step === 1) er.classList.add("s1");
+      if (step === 3) er.classList.add("s2");
+    }, 1400);
+  });
 
   /* diagrams: hovering or focusing an element lights everything that shares a key with it */
   host.querySelectorAll(".dg").forEach(function (dg) {

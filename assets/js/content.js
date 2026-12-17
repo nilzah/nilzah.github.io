@@ -202,7 +202,7 @@ const SITE = {
 
       summary: {
         heading: "Summary",
-        body: "Oasis Market is building the first online marketplace for hot tubs in North America. The site was already live, and before scaling up, the team wanted to see where real buyers got stuck.\n\nAs a team of five from the MSc in User Experience at HEC Montréal, we evaluated the full buyer journey, from the homepage to contacting a seller.",
+        body: "[Oasis Market](https://marketoasis.co/) is building the first online marketplace for hot tubs in North America. The site was already live, and before scaling up, the team wanted to see where real buyers got stuck.\n\nAs a team of five from the MSc in User Experience at HEC Montréal, we evaluated the full buyer journey, from the homepage to contacting a seller.",
         figure: null
       },
 
@@ -386,7 +386,7 @@ const SITE = {
 
       summary: {
         heading: "Summary",
-        body: "Tavendi is a Montreal startup that helps people sell second-hand items on marketplaces like Facebook Marketplace, with its own payment system. Our team evaluated that payment experience, online and in person, for first-time buyers, and ran the whole study, from research questions to the final presentation.\n\n**A note on confidentiality:** Tavendi asked that the data and results stay private, so this page shows how the study was built, not its findings."
+        body: "[Tavendi](https://www.tavendi.com/en/) is a Montreal startup that helps people sell second-hand items on marketplaces like Facebook Marketplace, with its own payment system. Our team evaluated that payment experience, online and in person, for first-time buyers, and ran the whole study, from research questions to the final presentation.\n\n**A note on confidentiality:** Tavendi asked that the data and results stay private, so this page shows how the study was built, not its findings."
       },
 
       problem: {
@@ -1147,138 +1147,156 @@ const SITE = {
     },
 
 
-    /* ---------------- BRAND + RESEARCH / DESIGN ---------------- */
-    {
-      slug: "studio-09",
-      cardPhoto: { src: "home/studio-09.jpg", credit: "charlesdeluvio", url: "https://unsplash.com/photos/Lks7vei-eAg" },
-      title: "Studio 09",
-      subtitle: "Co-founding a design studio and building identity systems for clients who had never had one",
-      discipline: "brand",
-      lens: ["research", "design"],
-      year: "2022–2023",
-      role: "Co-founder and visual designer",
-      scope: "Design studio",
-      context: "Healthcare, HVAC, arts and culture, public sector",
-      tools: ["Illustrator", "Photoshop", "InDesign", "After Effects"],
-      tags: ["Visual identity", "Design systems", "Brand strategy", "Competitor research"],
-      featured: true,
-      hero: "studio09-hero.jpg",
-
-      problem: {
-        heading: "The problem",
-        body:
-          "Most of our clients were organizations with a real business and no coherent visual identity: a healthcare provider, an HVAC company, arts and culture organizations, public sector bodies.\n\nThese clients do not need a logo. They need a system that non-designers can keep using correctly after the designers leave."
-      },
-
-      process: [
-        {
-          step: "Founding the studio",
-          body: "Co-founded Studio 09, growing to a team of members within a few months and collaborating with other design studios, digital marketing studios, and a statue design and manufacturing company.",
-          image: ""
-        },
-        {
-          step: "Research before creative direction",
-          body: "Grounded creative direction in audience and competitor research rather than in aesthetic preference. This is the part of brand work that is genuinely research, and the part most often skipped.",
-          image: ""
-        },
-        {
-          step: "Positioning",
-          body: "Worked on brand positioning before visual identity, so that the design decisions had something to be accountable to.",
-          image: ""
-        },
-        {
-          step: "Identity systems",
-          body: "Designed visual identity systems and communication materials across print and digital.",
-          image: ""
-        },
-        {
-          step: "Reusable systems and libraries",
-          body: "Built reusable design systems and component libraries ensuring consistency across client deliverables, and so that clients could produce their own materials without breaking the identity.",
-          image: ""
-        }
-      ],
-
-      results: {
-        heading: "Clients and projects",
-        body: "Brand positioning and visual identity work across a range of sectors, plus packaging, content creation, social media, ad campaign design, and industrial photography.",
-        metrics: []
-      },
-
-      recommendations: {
-        heading: "The through-line to research",
-        body: "Identity work taught me to design for the person who has to use the system later, not for the presentation. That is the same instinct that makes a research deliverable useful: it has to survive being handed to someone who was not in the room."
-      },
-
-      reflection: "",
-
-      gallery: [
-        { name: "Modico", note: "Visual identity, social media content, and product packaging for an emerging medical products brand, starting with scrubs.", image: "brand-modico.jpg" },
-        { name: "Shahrzad Art House", note: "Brand strategy and visual identity for an arts and culture organization.", image: "brand-shahrzad.jpg" },
-        { name: "Arona Gallery", note: "Identity and communication materials.", image: "brand-arona.jpg" },
-        { name: "Zigg Plus", note: "Brand positioning and visual identity.", image: "brand-zigg.jpg" },
-        { name: "Artup", note: "Brand positioning and visual identity.", image: "brand-artup.jpg" },
-        { name: "Artimix", note: "Brand positioning and visual identity.", image: "brand-artimix.jpg" },
-        { name: "Noar", note: "Visual identity and communication design.", image: "brand-noar.jpg" },
-        { name: "Mananeshan", note: "Visual identity and communication design.", image: "brand-mananeshan.jpg" }
-      ]
-    },
-
+    /* ---------------- AKID (15 Dec 2026): strategy and R&D consulting ----------------
+       No client materials: every project belonged to AKID and its clients, so the page
+       shows her role, the process and what she learned, with diagrams drawn in code
+       (like Tavendi). Photo: chess by Hogir Saeed (her pick, 16 Dec). */
     {
       slug: "akid",
-      title: "AKID International Development Group",
-      subtitle: "Four years of applied research on problems that arrived without a brief",
+      cardPhoto: { src: "home/akid.jpg", credit: "Hogir Saeed", url: "https://unsplash.com/photos/6gASztttN-Q" },
+      title: "AKID",
+      subtitle: "Four years of R&D and strategy consulting, from my first client deliverable to leading a project",
       discipline: "brand",
       lens: ["research"],
       year: "2019–2023",
-      role: "R&D team member and marketing associate",
+      role: "R&D team member, marketing associate and project manager",
       scope: "Strategy and R&D consulting",
-      context: "Food, pharmaceutical, and retail sectors",
-      tools: ["Market research", "Competitor analysis", "Business model analysis"],
-      tags: ["Problem framing", "Strategy", "Applied research", "Stakeholder communication"],
+      context: "Food, pharmaceutical and hospitality sectors",
+      tools: ["Market research", "Field studies", "Regulations research", "Business models"],
+      tags: ["Problem framing", "Strategy", "Applied research", "Project management"],
       featured: false,
-      hero: "akid-hero.jpg",
 
-      problem: {
-        heading: "The problem",
-        body:
-          "Client organizations arrived with real business challenges and no research question. A food manufacturer, a pharmaceutical company, a retail group, each describing a symptom and asking for a solution.\n\nThe first job in every engagement was to work out what was actually being asked."
+      layout: "dark",
+      stage: {
+        name: "AKID",
+        photo: "home/akid-light.jpg", photoAlt: "A hand moving a pawn on a chessboard, printed in pink",
+        credit: "Photo by Hogir Saeed on Unsplash", creditUrl: "https://unsplash.com/photos/6gASztttN-Q",
+        art: "growth",
+        caption: "2019–2023\nAKID International · R&D team",
+        words: [
+          { text: "market analysis", x: 520, y: 330, sp: 0.8 },
+          { text: "past", x: 110, y: 390, sp: 1.2, tight: true },
+          { text: "regulations", x: 1260, y: 470, sp: 1 },
+          { text: "present", x: 360, y: 540, sp: 0.7 },
+          { text: "field studies", x: 30, y: 650, sp: 1.4 },
+          { text: "future", x: 1480, y: 610, sp: 0.9, tight: true },
+          { text: "business model", x: 1250, y: 790, sp: 1.1 },
+          { text: "strategy", x: 70, y: 910, sp: 0.6 },
+          { text: "the client", x: 1430, y: 990, sp: 1.3 }
+        ]
+      },
+      notes: "tooltip",
+      eyebrow: "Research ·\nStrategy",
+      heroSubtitle: "Growing from the Back of the Room to Leading the Project",
+
+      meta: [
+        { k: "Role", v: "R&D team member, marketing associate and project manager" },
+        { k: "",     v: "AKID International Investment & Development Group" },
+        { k: "",     v: "2019–2023" }
+      ],
+
+      summary: {
+        heading: "Summary",
+        body: "For four years I worked in the R&D team of [AKID](https://www.akidltd.com/) International Investment & Development Group, a strategy and development consultancy. Companies brought AKID a business problem, and a small team researched it and built the strategy to solve it.\n\nThis page follows three of those projects, in food, pharmaceuticals and hospitality, and how my part grew from helping with a final deliverable to managing a project with the CEO. I also worked on a few architecture projects there.\n\n**A note:** the work belongs to AKID and its clients, so this page shows how I worked, not what we delivered."
       },
 
-      process: [
+      problem: {
+        heading: "How AKID Thinks",
+        body: "AKID works with regenerative development. Its CEO, Dr. Ali M. S. Kashkooli, is an architect and one of the early practitioners of the field. Classic sustainability asks how to do less harm today. Regenerative development weighs each decision against the past, the present and the future.\n\nSo no project started from the brief alone. First we had to understand where a client came from, and where it could go.",
+        note: { term: "regenerative development", text: "an approach to design and business development that goes beyond doing less harm: it looks at what a place or a company already is, and plans for it to give back more than it takes." },
+        figure: {
+          diagram: {
+            alt: "The three questions AKID asked of every client: the past, the present and the future",
+            eras: {
+              sustainable: "sustainable: today, for tomorrow",
+              regenerative: "regenerative: past, present and future",
+              items: [
+                { k: "past", label: "Past", icon: "column", title: "Where it comes from", text: "The history, the identity and what the company already does well" },
+                { k: "now", label: "Present", icon: "lens", title: "Where it stands", text: "The market, the competitors, the regulations and the people it serves" },
+                { k: "next", label: "Future", icon: "sprout", title: "Where it can go", text: "A business model and a strategy it can grow into" }
+              ]
+            }
+          },
+          caption: "Sustainability looks forward from today. Regenerative development also looks back, so every project asked all three questions before any strategy was written."
+        }
+      },
+
+      study: {
+        heading: "Three Projects, Three Roles",
+        facts: [
+          { icon: "people", text: "Teams of **4 to 6**, with a mentor, reporting to the CEO." }
+        ],
+        body: "Each project put me one step further in.",
+        figure: {
+          diagram: {
+            alt: "Three rings widening around me: Azarmehr Trading, then Shina Trading, then Artimix Commercial Complex, where I was project manager",
+            rings: {
+              hint: "hover a ring",
+              items: [
+                { k: "az", n: "01", title: "Azarmehr Trading", sector: "Food industry", role: "New to the team", with: "the project team, at the very end", text: "I helped finish the presentation and the client deliverable." },
+                { k: "sh", n: "02", title: "Shina Trading", sector: "Pharmaceuticals", role: "Inside the R&D team", with: "the R&D team and my mentor", text: "I did the research and helped build the business model and strategies." },
+                { k: "ar", n: "03", title: "Artimix Commercial Complex", sector: "Hospitality", role: "Project manager", with: "the CEO, directly", text: "I helped shape the direction of the research and saw it through to the pitch." }
+              ]
+            }
+          },
+          caption: "Each project widened my scope, from one part of a project to leading one."
+        }
+      },
+
+      steps: [
         {
-          step: "Problem framing",
-          body: "Conducted problem framing to identify root causes rather than treating the presenting complaint as the brief. This is the skill that transferred most directly into UX research.",
-          image: ""
+          n: "01", title: "Azarmehr Trading, food", side: "l",
+          body: "I joined AKID near the end of this project. I helped build the final presentation and the deliverable the client kept.\n\nIt was the fastest way to learn how AKID turns research into something a client can act on."
         },
         {
-          step: "Market and competitor research",
-          body: "Ran market research and competitor analysis to situate the client's problem in its actual context.",
-          image: ""
+          n: "02", title: "Shina Trading, pharmaceuticals", side: "r",
+          body: "Here I was inside the R&D team from the start:\n\n- Desk research and field studies\n- Market analysis\n- The regulations a pharmaceutical company works within\n- Helping develop the business model and the strategies"
         },
         {
-          step: "Business model development",
-          body: "Contributed to business model development and strategic recommendations with measurable organizational impact.",
-          image: ""
-        },
-        {
-          step: "Communicating to senior stakeholders",
-          body: "Produced research reports and presentation deliverables to communicate findings to senior stakeholders, in contexts where the audience had no obligation to care about method.",
-          image: ""
+          n: "03", title: "Artimix Commercial Complex, hospitality", side: "l",
+          body: "My last project, and my first as project manager, working directly with the CEO. The client wanted a 5-star hospitality development. I stayed with it through the strategies, the deliverable and the pitch.",
+          figure: {
+            below: true, art: "landmark",
+            toggle: [
+              { id: "plan", label: "The plan", note: "Tear down the old building and start over." },
+              { id: "kept", label: "What we did", note: "Research showed it had **landmark value**. We kept it and built around it: less cost, more value." }
+            ],
+            hint: "switch between the two",
+            caption: "The past turned out to be the asset."
+          }
         }
       ],
 
-      results: {
-        heading: "Results",
-        body: "Strategic recommendations with measurable organizational impact across multiple sectors.\n\n[ Niloofar: if any of these are shareable with specifics, this page gets much stronger. ]",
-        metrics: []
+      design: {
+        heading: "How a Project Ran",
+        body: "Every project followed the same path, from a client's problem to a strategy they could act on. Each of my projects is a line on this map.",
+        figure: {
+          diagram: {
+            alt: "The path of an AKID project, from the client's challenge to the presentation, with the parts I worked on in each project",
+            metro: {
+              stations: [
+                { title: "Challenge", text: "A client brings a business problem" },
+                { title: "Research", text: "Desk research and field studies" },
+                { title: "Market", text: "Competitors and regulations" },
+                { title: "Strategy", text: "The business model and the plan" },
+                { title: "Deliverable", text: "The report the client keeps" },
+                { title: "Pitch", text: "Presenting it to the client" }
+              ],
+              lines: [
+                { k: "ar", label: "03 Artimix, project manager", color: "#1e34c4", from: 0, to: 5 },
+                { k: "sh", label: "02 Shina, R&D team", color: "#0d0d0d", from: 1, to: 3 },
+                { k: "az", label: "01 Azarmehr, joined at the end", color: "#e296c4", from: 4, to: 5 }
+              ]
+            }
+          },
+          hint: "hover a line or a stop",
+          caption: "Each line is one of my projects, running through the stops I worked on."
+        }
       },
 
-      recommendations: {
-        heading: "Why this is on a UX portfolio",
-        body: "Four years of being handed an ill-defined business problem and having to turn it into something researchable is the reason I am comfortable pushing back on a research mandate. A client asking for conversion research is rarely asking the question they need answered."
-      },
-
-      reflection: ""
+      reflectionHeading: "What I took from it",
+      reflection:
+        "AKID is where I learned how to work: the work ethic, the professionalism, and how to stand behind research in front of a client.\n\nIt also taught me that a brief is only a starting point. A client describes the problem as they see it today, and the job is to find out what is really going on first. I use that same habit in UX research now."
     }
   ],
 
@@ -1439,7 +1457,7 @@ const SITE = {
         dates: "2022 – 2023",
         cat: "Design",
         lens: "design",
-        project: "studio-09",
+        project: null, /* Studio 09 page removed 15 Dec (nothing on it yet) */
         interests: ["design", "strategy"],
         bullets: [
           "Co-founded a design studio serving healthcare, HVAC, arts and culture, and public sector clients",
