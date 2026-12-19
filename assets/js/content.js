@@ -330,6 +330,101 @@ const SITE = {
     },
 
     {
+      slug: "perpla",
+      cardPhoto: { src: "home/planner.jpg", credit: "Windows", url: "https://unsplash.com/photos/SwHvzwEzCfA" },
+      title: "Perpla",
+      subtitle: "One place for my tasks, my time, my focus and my workouts, with an assistant that does the typing",
+      discipline: "ux",
+      lens: ["design"],
+      year: "2026",
+      role: "Product designer, personal project",
+      scope: "Personal project, in development",
+      context: "A web app that plans a whole week across many projects",
+      tools: ["Interaction design", "AI assistant design", "Design systems", "Accessibility", "UX writing"],
+      tags: ["Product design", "AI", "Planning tools", "Design systems"],
+      featured: true,
+
+      layout: "dark",
+      stage: {
+        name: "Perpla",
+        wide: "plannerProblem",
+        caption: "2026 · personal project · in development",
+        words: [
+          { text: "this week", x: 540, y: 330, sp: 0.8 },
+          { text: "how did it go?", x: 700, y: 1100, sp: 0.6 },
+          { text: "just tell me", x: 60, y: 1180, sp: 1.3 }
+        ]
+      },
+      notes: "tooltip",
+      eyebrow: "Product ·\nAI",
+      heroSubtitle: "5 Apps Held My Tasks. None Could Tell Me Why I Wasn't Doing Them",
+
+      meta: [
+        { k: "Role", v: "Product designer" },
+        { k: "",     v: "Personal project" },
+        { k: "",     v: "2026, in development" }
+      ],
+
+      summary: {
+        heading: "Summary",
+        body: "My tasks live in Notion. My meetings live in Outlook calendar. My projects live on Trello boards. I even ask Claude to sort out my week. And I still do a bad job of it, without knowing why.\n\nAm I really procrastinating? Or am I burned out, do I just need a night out, or am I simply planning badly? Perpla learns from my own days to tell those apart, and turns the answer into recommendations for the next week. Around that sit everything a week needs: projects and free hours, focus sessions with music, workouts and the inspiration to do them, and an assistant that fills it all in for me. I use it every day, and it's still growing."
+      },
+
+      problem: {
+        heading: "The Problem",
+        body: "Each app I used does one part well. None of them sees the whole week.\n\n- A calendar knows where my hours go, not whether my thesis is getting enough of them.\n- A to-do list knows what's left, not when I'll do it.\n- A board shows progress, but it can't tell me what to start right now.\n\nAnd none of them asks the real question: when a plan falls apart, why? Every app I tried treated a missed task as my fault. Sometimes it was. Often I was tired, or the plan was unrealistic from the start.\n\nThey also want every detail entered by hand, one field at a time. I'm honestly too lazy for that, so most of my plans never made it in."
+      },
+
+      study: {
+        heading: "How It Works",
+        body: "Every project gets a weekly target in hours. The planner weighs it against the week: the fixed hours, the planned blocks and the free time left.\n\nTry it right in the laptop below, or **[open the demo full screen](demo/planner.html)**.",
+        figure: { laptop: true, iframe: "demo/planner.html", laptopNote: "it's live, try it\nright here. all\nsample data", src: "pl-mist-overview.jpg", alt: "The overview: up next, this week's plan with a ring per project, booked hours, free hours by day and hours still to plan" }
+      },
+
+      steps: [
+        {
+          n: "01", title: "The whole week, side by side", side: "r",
+          body: "Fixed hours, planned blocks and suggestions, side by side. Each project shows how far it is from its target, like **1.5 h short**. **Plan my week** fills the gaps.",
+          figure: { screen: true, src: "pl-mist-week.jpg", alt: "The week view: fixed hours striped, planned blocks in project colours, a red line for now, and each project's hours against its target" }
+        },
+        {
+          n: "02", title: "Focus, then move", side: "l",
+          body: "One button starts a focus session: Pomodoro rounds of 25 minutes on and 5 off, with focus music and Do Not Disturb.\n\nWorkouts fit around the work: a run on light days, a stretch on full ones, with inspiration photos and videos for the days I need a push.",
+          note: { term: "Pomodoro", text: "a way of working in short timed rounds, usually 25 minutes of focus and a 5 minute break, so starting feels small." },
+          figure: { screen: true, video: "pl-focus-clip.mp4", poster: "pl-focus-clip.jpg", alt: "In the dark Dusk look: starting a 25 minute focus session, the timer counting down, and the workout carousel with inspiration photos and videos" }
+        },
+        {
+          n: "03", title: "Just say it", side: "r",
+          body: "Adding a task usually means a title, a project, a date, a length and subtasks, one field at a time. I'm too lazy for that. So I just type it the way I'd say it, or drop in a screenshot of an email, and the assistant fills in every detail.",
+          figure: { screen: true, video: "pl-assistant.mp4", poster: "pl-assistant.jpg", alt: "Typing one sentence to the assistant, which adds a task with subtasks, then attaching a screenshot of an email; the assistant adds two shifts and a task" }
+        },
+        {
+          n: "04", title: "Burned out, or procrastinating?", side: "l",
+          body: "After each block the planner asks **How did it go?** The AI reads the answers and recommends what to change.\n\n- Rest keeps coming up? That's burnout, not laziness. Take a lighter day.\n- A task slips on every full day? The plan was the problem. Move it.\n\nIt learns from your own data, so its advice fits you better every week.",
+          figure: { screen: true, video: "pl-reflect-clip.mp4", poster: "pl-reflect-clip.jpg", alt: "Marking today's blocks as done or not done with a reason, then the weekly diagram of what happened and why" }
+        },
+        {
+          n: "05", title: "Make it yours", side: "r",
+          body: "No two people plan the same way, so Perpla bends. Switch between **Mist** for the day and **Dusk** for the evening, add outlines, choose how much it moves, give any project any colour from the wheel, or drop in a picture and get a palette from it.",
+          figure: { screen: true, video: "pl-custom-clip.mp4", poster: "pl-custom-clip.jpg", alt: "The Customize panel: switching from Mist to Dusk and back, turning outlines on, recolouring the Thesis project with the colour wheel, and making a palette from a picture" }
+        }
+      ],
+
+      design: {
+        heading: "Under the Hood",
+        body: "Two small pieces of the logic behind the planner. The first finds the free time in a day; the second decides whether a day gets a run or a short stretch.",
+        figure: { code: [
+          { title: "free time in a day", text: "// what's left of [start, end) once busy blocks are taken out\nfunction subtract(start, end, busy) {\n  let free = [[start, end]];\n  for (const b of busy) {\n    const next = [];\n    for (const [s, e] of free) {\n      if (b.end <= s || b.start >= e) { next.push([s, e]); continue; }\n      if (b.start > s) next.push([s, b.start]);\n      if (b.end < e) next.push([b.end, e]);\n    }\n    free = next;\n  }\n  // gaps under 30 minutes are not worth planning\n  return free.filter(([s, e]) => e - s >= 30);\n}" },
+          { title: "run or stretch?", text: "// full days get a short stretch, lighter days a run\nconst busy = hoursBooked(day) > run.busyHours;\nconst slot = findSlot(day, busy ? 30 : run.minutes);\nif (slot) slot.title = busy ? \"Stretch or yoga\" : \"Run\";" }
+        ] }
+      },
+
+      reflectionHeading: "Still in progress",
+      reflection:
+        "Perpla is still under development, and new features land almost every day. Next up is the assistant learning from each person's own history, so its suggestions get better the longer you use it.\n\nDesigning for myself was the easy part. The real work is keeping it simple while it keeps growing."
+    },
+
+    {
       slug: "oasis-market",
       cardPhoto: { src: "home/oasis.jpg", credit: "Signature June", url: "https://unsplash.com/photos/iMaawezKnbE" },
       title: "Oasis Market",
@@ -1228,101 +1323,6 @@ const SITE = {
             ] }
         ]
       }
-    },
-
-    {
-      slug: "perpla",
-      cardPhoto: { src: "home/planner.jpg", credit: "Windows", url: "https://unsplash.com/photos/SwHvzwEzCfA" },
-      title: "Perpla",
-      subtitle: "One place for my tasks, my time, my focus and my workouts, with an assistant that does the typing",
-      discipline: "ux",
-      lens: ["design"],
-      year: "2026",
-      role: "Product designer, personal project",
-      scope: "Personal project, in development",
-      context: "A web app that plans a whole week across many projects",
-      tools: ["Interaction design", "AI assistant design", "Design systems", "Accessibility", "UX writing"],
-      tags: ["Product design", "AI", "Planning tools", "Design systems"],
-      featured: false,
-
-      layout: "dark",
-      stage: {
-        name: "Perpla",
-        wide: "plannerProblem",
-        caption: "2026 · personal project · in development",
-        words: [
-          { text: "this week", x: 540, y: 330, sp: 0.8 },
-          { text: "how did it go?", x: 700, y: 1100, sp: 0.6 },
-          { text: "just tell me", x: 60, y: 1180, sp: 1.3 }
-        ]
-      },
-      notes: "tooltip",
-      eyebrow: "Product ·\nAI",
-      heroSubtitle: "5 Apps Held My Tasks. None Could Tell Me Why I Wasn't Doing Them",
-
-      meta: [
-        { k: "Role", v: "Product designer" },
-        { k: "",     v: "Personal project" },
-        { k: "",     v: "2026, in development" }
-      ],
-
-      summary: {
-        heading: "Summary",
-        body: "My tasks live in Notion. My meetings live in Outlook calendar. My projects live on Trello boards. I even ask Claude to sort out my week. And I still do a bad job of it, without knowing why.\n\nAm I really procrastinating? Or am I burned out, do I just need a night out, or am I simply planning badly? Perpla learns from my own days to tell those apart, and turns the answer into recommendations for the next week. Around that sit everything a week needs: projects and free hours, focus sessions with music, workouts and the inspiration to do them, and an assistant that fills it all in for me. I use it every day, and it's still growing."
-      },
-
-      problem: {
-        heading: "The Problem",
-        body: "Each app I used does one part well. None of them sees the whole week.\n\n- A calendar knows where my hours go, not whether my thesis is getting enough of them.\n- A to-do list knows what's left, not when I'll do it.\n- A board shows progress, but it can't tell me what to start right now.\n\nAnd none of them asks the real question: when a plan falls apart, why? Every app I tried treated a missed task as my fault. Sometimes it was. Often I was tired, or the plan was unrealistic from the start.\n\nThey also want every detail entered by hand, one field at a time. I'm honestly too lazy for that, so most of my plans never made it in."
-      },
-
-      study: {
-        heading: "How It Works",
-        body: "Every project gets a weekly target in hours. The planner weighs it against the week: the fixed hours, the planned blocks and the free time left.\n\nTry it right in the laptop below, or **[open the demo full screen](demo/planner.html)**.",
-        figure: { laptop: true, iframe: "demo/planner.html", laptopNote: "it's live, try it\nright here. all\nsample data", src: "pl-mist-overview.jpg", alt: "The overview: up next, this week's plan with a ring per project, booked hours, free hours by day and hours still to plan" }
-      },
-
-      steps: [
-        {
-          n: "01", title: "The whole week, side by side", side: "r",
-          body: "Fixed hours, planned blocks and suggestions, side by side. Each project shows how far it is from its target, like **1.5 h short**. **Plan my week** fills the gaps.",
-          figure: { screen: true, src: "pl-mist-week.jpg", alt: "The week view: fixed hours striped, planned blocks in project colours, a red line for now, and each project's hours against its target" }
-        },
-        {
-          n: "02", title: "Focus, then move", side: "l",
-          body: "One button starts a focus session: Pomodoro rounds of 25 minutes on and 5 off, with focus music and Do Not Disturb.\n\nWorkouts fit around the work: a run on light days, a stretch on full ones, with inspiration photos and videos for the days I need a push.",
-          note: { term: "Pomodoro", text: "a way of working in short timed rounds, usually 25 minutes of focus and a 5 minute break, so starting feels small." },
-          figure: { screen: true, video: "pl-focus-clip.mp4", poster: "pl-focus-clip.jpg", alt: "In the dark Dusk look: starting a 25 minute focus session, the timer counting down, and the workout carousel with inspiration photos and videos" }
-        },
-        {
-          n: "03", title: "Just say it", side: "r",
-          body: "Adding a task usually means a title, a project, a date, a length and subtasks, one field at a time. I'm too lazy for that. So I just type it the way I'd say it, or drop in a screenshot of an email, and the assistant fills in every detail.",
-          figure: { screen: true, video: "pl-assistant.mp4", poster: "pl-assistant.jpg", alt: "Typing one sentence to the assistant, which adds a task with subtasks, then attaching a screenshot of an email; the assistant adds two shifts and a task" }
-        },
-        {
-          n: "04", title: "Burned out, or procrastinating?", side: "l",
-          body: "After each block the planner asks **How did it go?** The AI reads the answers and recommends what to change.\n\n- Rest keeps coming up? That's burnout, not laziness. Take a lighter day.\n- A task slips on every full day? The plan was the problem. Move it.\n\nIt learns from your own data, so its advice fits you better every week.",
-          figure: { screen: true, video: "pl-reflect-clip.mp4", poster: "pl-reflect-clip.jpg", alt: "Marking today's blocks as done or not done with a reason, then the weekly diagram of what happened and why" }
-        },
-        {
-          n: "05", title: "Make it yours", side: "r",
-          body: "No two people plan the same way, so Perpla bends. Switch between **Mist** for the day and **Dusk** for the evening, add outlines, choose how much it moves, give any project any colour from the wheel, or drop in a picture and get a palette from it.",
-          figure: { screen: true, video: "pl-custom-clip.mp4", poster: "pl-custom-clip.jpg", alt: "The Customize panel: switching from Mist to Dusk and back, turning outlines on, recolouring the Thesis project with the colour wheel, and making a palette from a picture" }
-        }
-      ],
-
-      design: {
-        heading: "Under the Hood",
-        body: "Two small pieces of the logic behind the planner. The first finds the free time in a day; the second decides whether a day gets a run or a short stretch.",
-        figure: { code: [
-          { title: "free time in a day", text: "// what's left of [start, end) once busy blocks are taken out\nfunction subtract(start, end, busy) {\n  let free = [[start, end]];\n  for (const b of busy) {\n    const next = [];\n    for (const [s, e] of free) {\n      if (b.end <= s || b.start >= e) { next.push([s, e]); continue; }\n      if (b.start > s) next.push([s, b.start]);\n      if (b.end < e) next.push([b.end, e]);\n    }\n    free = next;\n  }\n  // gaps under 30 minutes are not worth planning\n  return free.filter(([s, e]) => e - s >= 30);\n}" },
-          { title: "run or stretch?", text: "// full days get a short stretch, lighter days a run\nconst busy = hoursBooked(day) > run.busyHours;\nconst slot = findSlot(day, busy ? 30 : run.minutes);\nif (slot) slot.title = busy ? \"Stretch or yoga\" : \"Run\";" }
-        ] }
-      },
-
-      reflectionHeading: "Still in progress",
-      reflection:
-        "Perpla is still under development, and new features land almost every day. Next up is the assistant learning from each person's own history, so its suggestions get better the longer you use it.\n\nDesigning for myself was the easy part. The real work is keeping it simple while it keeps growing."
     },
 
     {
