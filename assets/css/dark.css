@@ -1272,3 +1272,74 @@ html:not([data-theme="light"]) .dk-stage:has(.stg-set-hold) .stg-l.is-smear { co
   .dg-era-label { font-size: 40px; }
 }
 @media (prefers-reduced-motion: reduce) { .dg-era { opacity: 1; transform: none; } .er-fwd, .er-back { transform: none; } }
+
+/* Nil's Planner stage art (19 Dec): blocks rise onto the week, the now line glides, the clock ticks */
+.dk-art .pa-blk { opacity: 0; transform: translateY(-46px); }
+.dk-art.in .pa-blk { animation: paRise .9s cubic-bezier(.2,.8,.2,1) forwards; animation-delay: calc(1.1s + var(--i) * .11s); }
+@keyframes paRise { to { opacity: var(--o, 1); transform: none; } }
+.dk-art .pa-now { opacity: 0; }
+.dk-art.in .pa-now { animation: paNow 6s ease-in-out 2.6s infinite; }
+@keyframes paNow { 0% { opacity: 0; transform: translate(0,0); } 10% { opacity: 1; } 80% { opacity: 1; transform: translate(-30px, 17px); } 100% { opacity: 0; transform: translate(-30px, 17px); } }
+.dk-art .pa-mh, .dk-art .pa-hh { transform-box: view-box; }
+.dk-art.in .pa-mh { animation: paSpin 8s linear infinite; transform-origin: 0 0; }
+.dk-art.in .pa-hh { animation: paSpin 96s linear infinite; transform-origin: 0 0; }
+.dk-art .pa-clock { animation: paFloat 5s ease-in-out infinite; }
+@keyframes paSpin { to { rotate: 360deg; } }
+@keyframes paFloat { 50% { translate: 0 -8px; } }
+.dk-art:hover .pa-blk { filter: saturate(1.15); }
+@media (prefers-reduced-motion: reduce) { .dk-art .pa-blk, .dk-art .pa-now { opacity: 1; transform: none; animation: none !important; } .dk-art .pa-mh, .dk-art .pa-hh, .dk-art .pa-clock { animation: none !important; } }
+
+/* code highlights */
+.dk-code-set { display: grid; gap: calc(28 * var(--u)); }
+.dk-code { margin: 0; border: 2px solid #0d0d0d; border-radius: calc(10 * var(--u)); background: #f6f8fa; overflow: hidden; }
+.dk-code-bar { display: flex; align-items: center; gap: calc(7 * var(--u)); padding: calc(12 * var(--u)) calc(16 * var(--u)); border-bottom: 2px solid #0d0d0d; font: 500 calc(15 * var(--u))/1 "IBM Plex Mono", ui-monospace, monospace; color: #0d0d0d; }
+.dk-code-bar i { width: calc(11 * var(--u)); height: calc(11 * var(--u)); border-radius: 50%; border: 1.5px solid #0d0d0d; }
+.dk-code-bar span { margin-left: calc(10 * var(--u)); }
+.dk-code pre { margin: 0; padding: calc(20 * var(--u)) calc(22 * var(--u)); overflow-x: auto; font: 400 calc(16 * var(--u))/1.6 "IBM Plex Mono", ui-monospace, monospace; color: #0d0d0d; }
+.dk-code .cm { color: #1e34c4; }
+html:not([data-theme="light"]) .dk-code { background: #14110f; border-color: #f4eee6; } html:not([data-theme="light"]) .dk-code pre, html:not([data-theme="light"]) .dk-code-bar { color: #f4eee6; border-color: #f4eee6; } html:not([data-theme="light"]) .dk-code-bar i { border-color: #f4eee6; } html:not([data-theme="light"]) .dk-code .cm { color: #e296c4; }
+
+/* ---------- Nil's Planner: one wide stage graphic (the problem: one task, five apps) ---------- */
+.stg-set-wide { display: block; width: calc(1262 * var(--u)); margin-left: auto; margin-right: auto; }
+.stg-wide { margin: 0; width: 100%; aspect-ratio: 1262 / 560; background: #e9ecf0; border-radius: calc(3 * var(--u)); overflow: hidden; }
+.stg-wide .dk-art, .stg-wide svg { display: block; width: 100%; height: 100%; margin: 0; }
+.stg-set-wide .stg-name { right: 0; }
+.pp-art { --ink: #1e34c4; --paper: #f6f8fa; --pink: #e296c4; }
+.pp-art text { font-family: "IBM Plex Mono", ui-monospace, monospace; }
+.pp-sh { fill: var(--ink); opacity: .09; }
+.pp-card { fill: var(--paper); stroke: var(--ink); stroke-width: 2; }
+.pp-ln { fill: none; stroke: var(--ink); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.pp-hair { stroke: var(--ink); stroke-width: 1; opacity: .25; }
+.pp-ink-f { fill: var(--ink); }
+.pp-bar { fill: var(--ink); opacity: .18; }
+.pp-blk { fill: #c3cbf0; stroke: var(--ink); stroke-width: 1.2; }
+.pp-col { fill: #dfe3f7; }
+.pp-card2 { fill: var(--paper); stroke: var(--ink); stroke-width: 1.2; }
+.pp-bub { fill: #dfe3f7; stroke: var(--ink); stroke-width: 1.2; }
+.pp-pink { fill: var(--pink); stroke: var(--ink); stroke-width: 1.6; }
+.pp-mono { font-size: 13px; fill: var(--ink); }
+.pp-dim { opacity: .6; font-size: 11px; }
+.pp-head { font-size: 18px; font-weight: 600; fill: var(--ink); }
+.pp-art .pp-hand { font-family: "Gochi Hand", "Segoe Print", cursive; font-size: 19px; fill: var(--ink); }
+.pp-art .pp-big { font-size: 30px; }
+.pp-thread { fill: none; stroke: var(--pink); stroke-width: 2.4; stroke-dasharray: 7 7; stroke-linecap: round; animation: ppFlow 3.2s linear infinite; animation-delay: calc(var(--j) * -.5s); }
+.pp-dot { fill: var(--pink); stroke: var(--ink); stroke-width: 1.6; }
+.pp-arrow { fill: none; stroke: var(--pink); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.pp-win { transform-box: fill-box; transform-origin: center; animation: ppFloat 7s ease-in-out infinite; animation-delay: calc(var(--i) * -1.4s); transition: filter .4s var(--ease); }
+.pp-win:hover { filter: drop-shadow(0 6px 10px rgba(30,52,196,.18)); }
+@keyframes ppFloat { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+@keyframes ppFlow { to { stroke-dashoffset: -28; } }
+html:not([data-theme="light"]) .stg-wide { background: #1a1613; }
+html:not([data-theme="light"]) .pp-art { --ink: #abc9db; --paper: #241e1a; }
+html:not([data-theme="light"]) .pp-blk, html:not([data-theme="light"]) .pp-col, html:not([data-theme="light"]) .pp-bub { fill: #2f2823; }
+@media (max-width: 1000px) { .stg-set-wide { width: 92vw; } }
+@media (prefers-reduced-motion: reduce) { .pp-win, .pp-thread { animation: none; } }
+
+/* frameless big screens (Perpla) */
+.dk-screen { position: relative; border-radius: calc(16 * var(--u)); overflow: hidden; background: #e9e6e1;
+  box-shadow: 0 0 0 1px rgba(30,52,196,.10), 0 calc(40 * var(--u)) calc(80 * var(--u)) calc(-40 * var(--u)) rgba(20,28,70,.35); }
+.dk-screen video, .dk-screen img { display: block; width: 100%; height: auto; }
+
+/* live demo inside the laptop (Perpla) */
+.dk-ifr { position: relative; width: 100%; aspect-ratio: 1440 / 900; overflow: hidden; background: #e9e6e1; }
+.dk-ifr iframe { position: absolute; left: 0; top: 0; width: 1440px; height: 900px; border: 0; transform-origin: 0 0; transform: scale(var(--s, .5)); }

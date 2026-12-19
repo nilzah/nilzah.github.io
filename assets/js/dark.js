@@ -24,7 +24,7 @@ NZ.dark = function (p, host) {
     html = html.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
     html = html.replace(/\*([^*\s][^*]*?)\*/g, "<em>$1</em>");
     /* [text](https://...) = an outside link, opens in a new tab (client sites, 15 Dec) */
-    html = html.replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g,
+    html = html.replace(/\[([^\]]+)\]\((https?:[^)\s]+|demo\/[^)\s]+)\)/g,
       '<a class="sh-link" href="$2" target="_blank" rel="noopener">$1</a>');
     var links = p.links || {};
     Object.keys(links).forEach(function (phrase) {
@@ -547,7 +547,20 @@ NZ.dark = function (p, host) {
       }).join("") + "</div></section>";
   }
 
+  /* code highlights (Nil's Planner, 19 Dec): figure.code = [{ title, text }]; lines starting with // are comments */
+  function codeHtml(list) {
+    return '<div class="dk-code-set">' + list.map(function (c) {
+      var body = String(c.text).split("\n").map(function (ln) {
+        var i = ln.indexOf("//");
+        return i < 0 ? esc(ln) : esc(ln.slice(0, i)) + '<span class="cm">' + esc(ln.slice(i)) + "</span>";
+      }).join("\n");
+      return '<figure class="dk-code rise"><figcaption class="dk-code-bar"><i></i><i></i><i></i><span>' + esc(c.title || "") + '</span></figcaption><pre><code>' + body + "</code></pre></figure>";
+    }).join("") + "</div>";
+  }
   function mediaHtml(f) {
+    if (f.code) return codeHtml(f.code);
+    /* a live page inside the frame (Perpla demo, 19 Dec): figure.iframe = "demo/x.html", drawn at 1440x900 and scaled to fit */
+    if (f.iframe && !f.laptop) return '<div class="dk-ifr"><iframe src="' + esc(f.iframe) + '" title="' + esc(f.alt || "Live demo") + '" loading="lazy"></iframe></div>';
     if (f.laptop) return laptopHtml(mediaHtml(Object.assign({}, f, { laptop: false, caption: null, credit: null })), f.laptopNote, f.laptopNoteSide);
     if (f.phones) return phonesHtml(f);
     if (f.compare) return compareHtml(f);
@@ -649,7 +662,16 @@ NZ.dark = function (p, host) {
           (f.caption ? '<figcaption class="dk-cap rise">' + esc(f.caption) + "</figcaption>" : "") +
         "</div></figure>";
     }
-    if (f.screens || f.compare || f.curve || f.phones || f.laptop) {
+    /* a big frameless screen (Perpla, 19 Dec): figure.screen = true, with video/poster or src; no device mockup */
+    if (f.screen) {
+      return '<figure class="dk-row dk-fig dk-screenfig"' + mt(f.mt) + '><div class="dk-col dk-wide"><div class="dk-screen rise">' + (f.video
+          ? '<video src="assets/img/' + esc(f.video) + '"' + (f.poster ? ' poster="assets/img/' + esc(f.poster) + '"' : "") +
+            ' autoplay muted loop playsinline preload="metadata" aria-label="' + esc(f.alt || "") + '"></video>'
+          : '<img src="assets/img/' + esc(f.src) + '" alt="' + esc(f.alt || "") + '" loading="lazy">') + "</div>" +
+          (f.caption ? '<figcaption class="dk-cap rise">' + esc(f.caption) + "</figcaption>" : "") +
+        "</div></figure>";
+    }
+    if (f.screens || f.compare || f.curve || f.phones || f.laptop || f.code) {
       return '<figure class="dk-row dk-fig"><div class="dk-col dk-wide">' + mediaHtml(f) +
           (f.caption ? '<figcaption class="dk-cap rise">' + esc(f.caption) + "</figcaption>" : "") +
         "</div></figure>";
@@ -763,6 +785,12 @@ NZ.dark = function (p, host) {
                 '<p class="stg-cap">' + esc(sg.caption || "").replace(/\n/g, "<br>") + "</p>" +
               "</div>" +
             "</div>"
+          : sg.wide ?
+        '<div class="stg-set stg-set-wide">' +
+          '<figure class="stg-wide sh-in" style="--d:.15s"><div class="dk-art">' + ((window.NZ_ART || {})[sg.wide] || "") + "</div></figure>" +
+          '<p class="stg-cap">' + esc(sg.caption || "").replace(/\n/g, "<br>") + "</p>" +
+          '<h1 class="stg-name sh-in" style="--d:.45s"><sup>&deg;</sup>' + esc(sg.name || p.title) + "</h1>" +
+        "</div>"
           :
         '<div class="stg-set">' +
           '<div class="stg-tile sh-in" style="--d:.15s">' +
@@ -939,6 +967,11 @@ NZ.dark = function (p, host) {
         }, function () { show(j, null); });
       });
     });
+  });
+
+  host.querySelectorAll(".dk-ifr").forEach(function (el) {
+    var fit = function () { el.style.setProperty("--s", el.clientWidth / 1440); };
+    fit(); if (window.ResizeObserver) new ResizeObserver(fit).observe(el); else window.addEventListener("resize", fit);
   });
 
   /* stage letters: a slow drift, plus a push from scrolling, each line its own way */
