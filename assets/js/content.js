@@ -331,7 +331,7 @@ const SITE = {
 
     {
       slug: "perpla",
-      cardPhoto: { src: "home/planner.jpg", credit: "Windows", url: "https://unsplash.com/photos/SwHvzwEzCfA" },
+      cardPhoto: { src: "home/planner.jpg", credit: "Paico Oficial", url: "https://unsplash.com/photos/7RLFOWGA2_I" },
       title: "Perpla",
       subtitle: "One place for my tasks, my time, my focus and my workouts, with an assistant that does the typing",
       discipline: "ux",

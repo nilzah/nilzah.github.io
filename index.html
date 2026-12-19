@@ -187,7 +187,7 @@
   }
   // light mode uses its own photo treatment (near-monochrome, cool paper tones)
   function photo(src) {
-    return document.documentElement.getAttribute("data-theme") === "light" ? src.replace(/\.jpg$/, "-light.jpg?v=3") : src;
+    return document.documentElement.getAttribute("data-theme") === "light" ? src.replace(/\.jpg$/, "-light.jpg?v=4") : src;
   }
   new MutationObserver(function () {
     track.querySelectorAll("img[data-src]").forEach(function (im) { im.src = "assets/img/" + photo(im.dataset.src); });
