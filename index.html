@@ -18,8 +18,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <script>document.documentElement.setAttribute("data-theme","light")</script>
-<link rel="stylesheet" href="assets/css/core.css?v=20261300">
-<link rel="stylesheet" href="assets/css/light.css?v=20261300">
+<link rel="stylesheet" href="assets/css/core.css?v=20261301">
+<link rel="stylesheet" href="assets/css/light.css?v=20261301">
 <style>
   /* "best on a laptop" note (15 Dec, her request): small cobalt mono line with a
      line-drawn laptop, above the statement; the mobile layout is still being built */
@@ -154,8 +154,8 @@
   <div data-footer></div>
 </div>
 
-<script src="assets/js/content.js?v=20261300"></script>
-<script src="assets/js/core.js?v=20261300"></script>
+<script src="assets/js/content.js?v=20261301"></script>
+<script src="assets/js/core.js?v=20261301"></script>
 <script>
 (function () {
   // two lines on the grid label: "UX Researcher" / "Human-AI Interaction"
@@ -209,10 +209,7 @@
       "</div></article>";
   }
   function render() {
-    var items = featured.slice();
-    if (view.interest !== "all") {
-      items.sort(function (a, b) { return (matches(a) ? 0 : 1) - (matches(b) ? 0 : 1); });
-    }
+    var items = NZ.sortProjects(featured, view.interest);
     track.innerHTML = items.map(function (p, i) { return card(p, i < 3); }).join("");
     track.scrollLeft = 0;
     edges();

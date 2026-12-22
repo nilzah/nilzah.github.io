@@ -33,6 +33,20 @@ window.NZ = (function () {
   }
   function setView(v) { try { localStorage.setItem(KEY, JSON.stringify(v)); } catch (e) {} }
 
+  /* Projects in the order set for a filter (SITE.order in content.js):
+     matching projects lead, the rest follow in the "all" order. */
+  function sortProjects(list, interest) {
+    var order = SITE.order || {}, all = order.all || [], own = order[interest] || all;
+    function place(ids, p) { var i = ids.indexOf(p.slug); return i < 0 ? ids.length : i; }
+    function off(p) { return interest !== "all" && (p.lens || []).indexOf(interest) < 0 ? 1 : 0; }
+    return list.slice().sort(function (a, b) {
+      var d = off(a) - off(b);
+      if (d) return d;
+      var ids = off(a) ? all : own;
+      return place(ids, a) - place(ids, b);
+    });
+  }
+
   /* Design is the only choice that turns the page yellow.
      A case study page overrides this with its own category. */
   function paint(interest) {
@@ -205,7 +219,7 @@ window.NZ = (function () {
   return {
     esc: esc, unit: unit, boot: boot, observe: observe, observeAll: observeAll,
     layoutTapes: layoutTapes, projectCard: projectCard, lensOf: lensOf,
-    catLabel: catLabel, getView: getView, setView: setView, paint: paint,
+    catLabel: catLabel, getView: getView, setView: setView, sortProjects: sortProjects, paint: paint,
     ARROW: ARROW, OFF: OFF, LENS_LABEL: LENS_LABEL
   };
 })();

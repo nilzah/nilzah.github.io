@@ -48,6 +48,16 @@ const SITE = {
     note: "I am drawn to the kind of work where the impact is invisible but significant. The insight that reframes the whole problem. Every case study here opens at the problem and walks the whole process, because that is the part that transfers."
   },
 
+  /* ---------- PROJECT ORDER, ONE LIST PER FILTER ----------
+     Used by the home page row and the Projects page. Projects that
+     do not match the chosen filter follow, dimmed, in the "all"
+     order. A slug left out of a list goes last. */
+  order: {
+    all:      ["barstow", "nux", "perpla", "oasis-market", "tavendi", "habitooth", "akid", "mrreserve"],
+    research: ["barstow", "oasis-market", "tavendi", "habitooth", "akid", "nux"],
+    design:   ["nux", "perpla", "habitooth", "mrreserve"]
+  },
+
   /* ============================================================
      PROJECTS
      Each project page renders: problem → process timeline →
