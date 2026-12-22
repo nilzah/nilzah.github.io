@@ -1682,9 +1682,10 @@ const SITE = {
   anti: {
     live: false,
     intro: [
-      "This is not a traditional portfolio.",
+      "This won’t be a traditional portfolio.",
       "It shows the moments I missed, the ideas that fell apart, and the work that changed me rather than the work that impressed anyone.",
-      "How I think is more important than what I have made, and reflection is part of the design process rather than its aftermath."
+      "How I think is more important than what I have made, and reflection is part of the design process rather than its aftermath.",
+      "Stay tuned! :)"
     ],
     entries: []
   }
