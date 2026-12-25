@@ -48,6 +48,7 @@ html[data-top="overlap"] .stg-set:not(.stg-set-wide):not(.stg-set-hold) { displa
 html[data-top="overlap"] .stg-photo { aspect-ratio: 350 / 260; }
 html[data-top="overlap"] .stg-tile .dk-art.stg-art { position: absolute; z-index: 2; left: 0; bottom: 0; width: 46%; box-shadow: 0 0 0 6px #f6f8fa; }
 html[data-top="overlap"] .stg-cap { position: absolute; left: calc(46% + 18px); bottom: 8px; right: 0; }
+html[data-top="overlap"] .stg-photo .dk-credit { left: calc(46% + 14px); }
 html[data-top="graphic"] .stg-set:not(.stg-set-wide):not(.stg-set-hold) { display: block; }
 html[data-top="graphic"] .stg-photo { display: none; }
 html[data-top="graphic"] .stg-tile .dk-art.stg-art { aspect-ratio: 350 / 330; }
@@ -69,6 +70,9 @@ html[data-top="graphic"] .stg-cap { margin-top: 16px; }
 .stg-phone3 .stg-cta { left: 0; top: -118px; font-size: 23px; }
 .stg-phone3 .stg-cap { position: absolute; left: calc(-30 * var(--u)) !important; top: calc(530 * var(--u)) !important; margin: 0; }
 .dk-stage:has(.stg-set-hold) .stg-sub { margin-top: 70px; }
+
+/* the floating icons sit beside the phone on a laptop; there is no beside here */
+@media (max-width: 599px) { .nh-iconwrap { display: none; } }
 
 /* ==========================================================
    CASE STUDY body
