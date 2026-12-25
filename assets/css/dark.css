@@ -698,6 +698,8 @@ body:has(.dk-stage) { overflow-x: clip; }
 .stg-tile { position: relative; width: calc(400 * var(--u)); }
 .stg-tile .dk-art.stg-art { width: 100%; margin: 0; aspect-ratio: 400 / 560; background: #e9ecf0; border-radius: calc(3 * var(--u)); display: flex; align-items: center; justify-content: center; overflow: visible; }
 .stg-tile .dk-art.stg-art svg { width: 96%; flex: none; }
+/* a tall drawing (AKID) must not push the tile past the photo's bottom edge */
+@media (min-width: 1000px) { .stg-tile .dk-art.stg-art svg { max-height: calc(530 * var(--u)); } }
 .stg-cap { margin: calc(26 * var(--u)) 0 0; font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: calc(22 * var(--u)); line-height: 1.25; color: #1e34c4; }
 .stg-photo { position: relative; width: calc(840 * var(--u)); aspect-ratio: 840 / 560; margin: 0; border-radius: calc(3 * var(--u)); overflow: hidden; }
 .stg-photo img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 1.4s var(--ease); }
