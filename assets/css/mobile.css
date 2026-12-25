@@ -28,13 +28,14 @@ html { overflow-x: clip; }
    ========================================================== */
 .dk-stage { padding-top: 122px; } /* the header sits on top of the opening */
 .stg-field { top: 138px; }
-.stg-line:nth-child(even) { display: none; } /* half the words: a phone has less empty space */
+.stg-line:nth-child(even), .stg-line:nth-child(n+7) { display: none; } /* half the words: a phone has less empty space */
 .stg-photo .dk-credit { left: 8px; right: 8px; bottom: 8px; padding: 0; background: none !important; color: #fff !important; font-size: 9px; line-height: 1.3; opacity: .7; backdrop-filter: none; -webkit-backdrop-filter: none; box-shadow: none; }
 .stg-set:not(.stg-set-wide):not(.stg-set-hold) {
-  display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: 100%; margin-top: 74px;
+  display: grid; grid-template-columns: 400fr 840fr; gap: 8px; width: 100%; margin-top: 74px; /* the laptop split: graphic 1/3, photo 2/3 */
 }
 .stg-tile { display: contents; }
-.stg-tile .dk-art.stg-art, .stg-photo { width: 100%; aspect-ratio: 400 / 560; }
+.stg-tile .dk-art.stg-art { width: 100%; aspect-ratio: 400 / 560; }
+.stg-photo { width: 100%; aspect-ratio: 840 / 560; }
 .stg-tile .dk-art.stg-art { contain: size; } /* a tall drawing must not stretch its tile */
 .stg-photo { grid-column: 2; grid-row: 1; }
 .stg-photo img { object-position: var(--mpos, 50% 50%); }
@@ -42,18 +43,6 @@ html { overflow-x: clip; }
 .stg-name { right: 0; top: -42px; font-size: 28px; }
 .stg-sub { width: 100%; margin: 34px 0 0; font-size: 27px; line-height: 1.12; letter-spacing: -.4px; }
 .stg-crumb { font-size: 13px; }
-
-/* try-outs to compare: project.html?p=...&top=overlap or &top=graphic */
-html[data-top="overlap"] .stg-set:not(.stg-set-wide):not(.stg-set-hold) { display: block; padding-bottom: 64px; }
-html[data-top="overlap"] .stg-photo { aspect-ratio: 350 / 260; }
-html[data-top="overlap"] .stg-tile .dk-art.stg-art { position: absolute; z-index: 2; left: 0; bottom: 0; width: 46%; box-shadow: 0 0 0 6px #f6f8fa; }
-html[data-top="overlap"] .stg-cap { position: absolute; left: calc(46% + 18px); bottom: 8px; right: 0; }
-html[data-top="overlap"] .stg-photo .dk-credit { left: calc(46% + 14px); }
-html[data-top="graphic"] .stg-set:not(.stg-set-wide):not(.stg-set-hold) { display: block; }
-html[data-top="graphic"] .stg-photo { display: none; }
-html[data-top="graphic"] .stg-tile .dk-art.stg-art { aspect-ratio: 350 / 330; }
-html[data-top="graphic"] .stg-tile .dk-art.stg-art svg.iso-art { width: 84%; }
-html[data-top="graphic"] .stg-cap { margin-top: 16px; }
 
 /* Perpla: one wide drawing, tall enough to read; swipe it sideways */
 .stg-set-wide { width: 100%; margin-top: 74px; }
@@ -189,9 +178,9 @@ html[data-top="graphic"] .stg-cap { margin-top: 16px; }
 
 /* ---------- anti-portfolio: scene and bulb side by side ---------- */
 .an { padding-top: 56px; }
-.an .an-grid:has(.an-stage) { grid-template-columns: 1fr 31%; column-gap: 10px; }
+.an .an-grid:has(.an-stage) { grid-template-columns: 400fr 840fr; column-gap: 8px; }
 .an .an-grid:has(.an-stage) .an-name { grid-column: 1 / -1; }
-.an-stage { grid-column: 1; grid-row: 2; aspect-ratio: auto; height: 232px; }
+.an-stage { grid-column: 2; grid-row: 2; aspect-ratio: auto; height: 200px; }
 .an-side { grid-column: 2; grid-row: 2; display: contents; }
-.an-tile { grid-column: 2; grid-row: 2; height: 232px; } .an-bulb { width: 74px; }
+.an-tile { grid-column: 1; grid-row: 2; height: 200px; } .an-bulb { width: 74px; }
 .an-cap { grid-column: 1 / -1; grid-row: 3; margin: 4px 0 0; font-size: 12px; }
