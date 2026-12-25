@@ -53,9 +53,9 @@ const SITE = {
      do not match the chosen filter follow, dimmed, in the "all"
      order. A slug left out of a list goes last. */
   order: {
-    all:      ["barstow", "nux", "perpla", "oasis-market", "tavendi", "habitooth", "akid", "mrreserve"],
+    all:      ["barstow", "nux", "perpla", "oasis-market", "tavendi", "habitooth", "akid", "mrreserve", "gift-registry"],
     research: ["barstow", "oasis-market", "tavendi", "habitooth", "akid", "nux"],
-    design:   ["nux", "perpla", "habitooth", "mrreserve"]
+    design:   ["nux", "perpla", "habitooth", "mrreserve", "gift-registry"]
   },
 
   /* ============================================================
@@ -1333,6 +1333,84 @@ const SITE = {
             ] }
         ]
       }
+    },
+
+    /* ---------------- gift registry (personal project, 25 Dec 2026) ----------------
+       The name shows in title, stage.name and the four clips. The slug stays neutral. */
+    {
+      slug: "gift-registry",
+      cardPhoto: { src: "home/registry.jpg" },
+      title: "Psst",
+      subtitle: "A gift registry for my sister's birthday, built with AI using only my voice",
+      discipline: "ux",
+      lens: ["design"],
+      year: "2026",
+      role: "Personal project",
+      scope: "Personal project, in testing",
+      context: "A phone web app for one birthday and one family",
+      tools: ["Problem framing", "AI workflow", "Voice prompting"],
+      tags: ["AI", "Workflow", "Mobile", "Family"],
+      featured: true,
+
+      layout: "dark",
+      stage: {
+        name: "Psst",
+        photo: "home/registry-light.jpg", photoAlt: "A small gift box tied with a ribbon, printed in pink",
+        credit: "Photo by Michelle McEwen on Unsplash", creditUrl: "https://unsplash.com/photos/uCCgI3IFvHM",
+        art: "voice",
+        caption: "2026\npersonal project · in testing",
+        words: [
+          { text: "voice", x: 560, y: 330, sp: 0.8 },
+          { text: "mom", x: 120, y: 380, sp: 1.2, tight: true },
+          { text: "WhatsApp", x: 1300, y: 480, sp: 1 },
+          { text: "my sister", x: 380, y: 520, sp: 0.7 },
+          { text: "searching", x: 60, y: 640, sp: 1.4 },
+          { text: "prices", x: 1500, y: 600, sp: 0.9 },
+          { text: "one hour", x: 1320, y: 780, sp: 1.1 },
+          { text: "photos", x: 90, y: 900, sp: 0.6, tight: true },
+          { text: "gifts", x: 1460, y: 980, sp: 1.3 }
+        ]
+      },
+      notes: "tooltip",
+      eyebrow: "Product ·\nAI",
+      heroSubtitle: "How I Built an App for My Sister Using Only My Voice",
+
+      meta: [
+        { k: "Role", v: "Personal project" },
+        { k: "",     v: "2026, in testing" }
+      ],
+
+      summary: {
+        heading: "Summary",
+        body: "My sister was planning a WhatsApp group where she would send us pictures of things she liked, so we'd have enough time to buy her birthday presents. While she was still choosing the pictures, I told her to wait and made her an app instead.\n\nI built it with Claude using only voice commands, partly to test what Claude could do. It took about an hour, and I was doing other things at the same time."
+      },
+
+      /* everything after the summary is this one section: the need, the features it led to, their clips */
+      study: {
+        heading: "From the Need to the App",
+        body: "I told Claude the need, the features I wanted and the style it should have. Then I used it, and told Claude what to add and what to adjust. This is how each feature answers the need.",
+        figure: { tiles: {
+          hint: "drag any tile onto the big one",
+          hintTouch: "tap a tile, or swipe the big one",
+          items: [
+            { color: "cob", who: "The need", title: "I didn't want to be the one who ends up looking for everything online.",
+              text: "Even the thought of the WhatsApp group overwhelmed me. I hate that kind of searching, and I barely do it for myself.",
+              voice: "Said out loud to Claude", photos: ["speed", "puffer", "shades", "nb", "stack", "pouches"] },
+            { color: "pink", who: "For my sister", title: "Photos that sort themselves", points: ["She rates each photo", "AI names and sorts it", "It's all in one place"],
+              video: "rg-add.mp4", poster: "rg-add.jpg", photo: "speed", alt: "Picking two photos, rating them, and watching them get a name and land in their folders" },
+            { color: "lime", who: "For me", title: "Shops and prices", points: ["AI does the searching", "It finds the shops", "It checks for deals"],
+              video: "rg-price.mp4", poster: "rg-price.jpg", photo: "puffer", alt: "A green jacket from the list with three shops. A new check finds a lower price" },
+            { color: "cream", who: "For my mom", title: "A shopping plan", points: ["What to buy first", "What's already bought", "No waiting for me"],
+              video: "rg-list.mp4", poster: "rg-list.jpg", photo: "suitcase", alt: "The shopping plan: opening the first gift and marking it as bought, which updates the plan" },
+            { color: "ink", who: "For all of us", title: "Outfits from her list", points: ["What goes together", "Only things she picked"],
+              video: "rg-looks.mp4", poster: "rg-looks.jpg", photo: "hoodie", alt: "The Looks page: a short description of her style, then complete looks made from the items on her list" }
+          ],
+          note: "The people, prices and shops in the videos are made up."
+        } }
+      },
+
+      reflectionHeading: "My Take",
+      reflection: "I always use AI, but my mind was set on certain tasks I could delegate to it. I thought I had to use it for the most important ones.\n\nYet there is a whole pool of unwanted tasks that could easily be delegated, and that would make my life easier, and the lives of the people around me.\n\nThis one kind of opened my mind. It's probably one of many more personal projects to come."
     },
 
     {

@@ -558,6 +558,7 @@ NZ.dark = function (p, host) {
     }).join("") + "</div>";
   }
   function mediaHtml(f) {
+    if (f.tiles) return window.NZ_TILES.html(f.tiles);  /* gift registry: registry.js */
     if (f.code) return codeHtml(f.code);
     /* a live page inside the frame (Perpla demo, 19 Dec): figure.iframe = "demo/x.html", drawn at 1440x900 and scaled to fit */
     if (f.iframe && !f.laptop) return '<div class="dk-ifr"><iframe src="' + esc(f.iframe) + '" title="' + esc(f.alt || "Live demo") + '" loading="lazy"></iframe></div>';
@@ -671,7 +672,7 @@ NZ.dark = function (p, host) {
           (f.caption ? '<figcaption class="dk-cap rise">' + esc(f.caption) + "</figcaption>" : "") +
         "</div></figure>";
     }
-    if (f.screens || f.compare || f.curve || f.phones || f.laptop || f.code) {
+    if (f.tiles || f.screens || f.compare || f.curve || f.phones || f.laptop || f.code) {
       return '<figure class="dk-row dk-fig"><div class="dk-col dk-wide">' + mediaHtml(f) +
           (f.caption ? '<figcaption class="dk-cap rise">' + esc(f.caption) + "</figcaption>" : "") +
         "</div></figure>";
@@ -858,6 +859,7 @@ NZ.dark = function (p, host) {
       });
     });
   });
+  if (window.NZ_TILES) window.NZ_TILES.wire(host);
   host.querySelectorAll(".dk-flip").forEach(function (b) {
     b.addEventListener("click", function () {
       var on = b.classList.toggle("is-flipped"); b.setAttribute("aria-pressed", on ? "true" : "false");
