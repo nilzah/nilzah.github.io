@@ -1,0 +1,193 @@
+/* ==========================================================
+   MOBILE — phones and small windows only.
+   Every page loads this file with media="(max-width: 999px)",
+   so nothing in here can change the laptop design.
+   Loaded last: it wins over the older small-screen rules.
+   ========================================================== */
+
+/* drifting letters and wide drawings may run off the edge, but must never
+   widen the page (About, Contact and Anti-portfolio could not scroll) */
+html { overflow-x: clip; }
+.board { overflow-x: clip; }
+
+/* ---------- header, footer ---------- */
+@media (max-width: 599px) {
+  .hd { gap: 6px; padding-top: 18px; }
+  .brand a { display: inline-block; padding: 6px 0; }
+  .nav { gap: 0 20px; }
+  .nav a { padding: 10px 0; }
+  .foot-soc { padding: 8px 0; }
+}
+
+/* ---------- drifting letters: the laptop composition, scaled to the screen ---------- */
+.stg-field, .ct-field, .an-field, .col-field { --u: calc(100vw / 1300); overflow: clip; }
+.stg-l, .ct-l, .an-l, .col-l { font-size: 12px; }
+
+/* ==========================================================
+   OPENING of a case study: graphic and photo side by side, in one screen
+   ========================================================== */
+.dk-stage { padding-top: 122px; } /* the header sits on top of the opening */
+.stg-field { top: 138px; }
+.stg-line:nth-child(even) { display: none; } /* half the words: a phone has less empty space */
+.stg-photo .dk-credit { left: 8px; right: 8px; bottom: 8px; padding: 0; background: none !important; color: #fff !important; font-size: 9px; line-height: 1.3; opacity: .7; backdrop-filter: none; -webkit-backdrop-filter: none; box-shadow: none; }
+.stg-set:not(.stg-set-wide):not(.stg-set-hold) {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: 100%; margin-top: 74px;
+}
+.stg-tile { display: contents; }
+.stg-tile .dk-art.stg-art, .stg-photo { width: 100%; aspect-ratio: 400 / 560; }
+.stg-tile .dk-art.stg-art { contain: size; } /* a tall drawing must not stretch its tile */
+.stg-photo { grid-column: 2; grid-row: 1; }
+.stg-photo img { object-position: var(--mpos, 50% 50%); }
+.stg-cap { grid-column: 1 / -1; grid-row: 2; margin: 6px 0 0; font-size: 12px; line-height: 1.4; position: relative; z-index: 3; }
+.stg-name { right: 0; top: -42px; font-size: 28px; }
+.stg-sub { width: 100%; margin: 34px 0 0; font-size: 27px; line-height: 1.12; letter-spacing: -.4px; }
+.stg-crumb { font-size: 13px; }
+
+/* try-outs to compare: project.html?p=...&top=overlap or &top=graphic */
+html[data-top="overlap"] .stg-set:not(.stg-set-wide):not(.stg-set-hold) { display: block; padding-bottom: 64px; }
+html[data-top="overlap"] .stg-photo { aspect-ratio: 350 / 260; }
+html[data-top="overlap"] .stg-tile .dk-art.stg-art { position: absolute; z-index: 2; left: 0; bottom: 0; width: 46%; box-shadow: 0 0 0 6px #f6f8fa; }
+html[data-top="overlap"] .stg-cap { position: absolute; left: calc(46% + 18px); bottom: 8px; right: 0; }
+html[data-top="graphic"] .stg-set:not(.stg-set-wide):not(.stg-set-hold) { display: block; }
+html[data-top="graphic"] .stg-photo { display: none; }
+html[data-top="graphic"] .stg-tile .dk-art.stg-art { aspect-ratio: 350 / 330; }
+html[data-top="graphic"] .stg-tile .dk-art.stg-art svg.iso-art { width: 84%; }
+html[data-top="graphic"] .stg-cap { margin-top: 16px; }
+
+/* Perpla: one wide drawing, tall enough to read; swipe it sideways */
+.stg-set-wide { width: 100%; margin-top: 74px; }
+.stg-wide { width: calc(100% + 40px); margin: 0 -20px; aspect-ratio: auto; height: 300px; overflow-x: auto; overflow-y: hidden; border-radius: 0; scrollbar-width: none; }
+.stg-wide::-webkit-scrollbar { display: none; }
+.stg-wide .dk-art { width: 676px; height: 300px; }
+.stg-set-wide .stg-cap { margin-top: 16px; }
+
+/* NUX: the live sideways phone, laptop proportions scaled down */
+.stg-set-hold { --u: calc(100vw / 1130); width: 100%; height: auto; margin-top: 150px; padding: 0 0 30px; }
+.stg-phone3 { position: relative; left: auto; width: calc(1000 * var(--u)); margin: 0 auto; }
+.nh-handswrap { left: calc(-200 * var(--u)); top: calc(-100 * var(--u)); width: calc(1400 * var(--u)); }
+.stg-phone3 .stg-name { top: -58px; right: -6px; font-size: 28px; }
+.stg-phone3 .stg-cta { left: 0; top: -118px; font-size: 23px; }
+.stg-phone3 .stg-cap { position: absolute; left: calc(-30 * var(--u)) !important; top: calc(530 * var(--u)) !important; margin: 0; }
+.dk-stage:has(.stg-set-hold) .stg-sub { margin-top: 70px; }
+
+/* ==========================================================
+   CASE STUDY body
+   ========================================================== */
+.dk-facts { margin-top: 18px; }
+.dk-credit { font-size: 10px; }
+
+/* phones in a row you swipe, not a stack */
+.dk-phones { display: grid; grid-auto-flow: column; grid-auto-columns: min(62vw, 270px); justify-content: start; gap: 0 26px;
+  width: calc(100% + 40px); margin: 10px -20px 0; padding: 14px 28px 22px; overflow-x: auto; overflow-y: hidden;
+  scroll-snap-type: x proximity; scroll-padding-left: 28px; scrollbar-width: none; }
+.dk-phones::-webkit-scrollbar { display: none; }
+.dk-ph { width: 100%; grid-row: 2; scroll-snap-align: start; }
+.dk-phones .dk-lap-note.dk-ph-note { grid-row: 1; grid-column: 1; width: 78vw; margin: 0 0 22px; position: static; }
+.dk-ph-tab { padding: 9px 14px; font-size: 12px; }
+
+/* the three approaches: swipe */
+.ap-cards { display: grid; grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: min(76vw, 320px); gap: 14px;
+  width: calc(100% + 40px); margin: 0 -20px; padding: 26px 20px 12px; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-left: 20px; scrollbar-width: none; }
+.ap-cards::-webkit-scrollbar { display: none; }
+.ap-card { scroll-snap-align: start; }
+
+/* persona board: one credit line instead of one on every photo; needs as tags */
+.pb-photo .dk-credit { display: none; }
+.pb-photo:first-of-type .dk-credit { display: none; }
+.pb-diagram { padding: 10px 20px 28px; }
+.pb-groups { display: block; }
+.pb-groups .dg-group { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 22px; }
+.pb-groups .dg-group .dg-colk { flex: 0 0 100%; margin: 0; }
+.pb-groups .dg-item { margin: 0; transform: none; width: auto; }
+
+/* the confidence curve: only the current label shows, the hint sits below */
+.dk-cvpin.is-live .dk-cv-pt .dk-cv-lab { opacity: 0; }
+.dk-cvpin.is-live .dk-cv-pt.is-now .dk-cv-lab { opacity: 1; font-size: 17px; }
+.dk-cv-hint { position: static; margin-top: 16px; font-size: 12px; text-align: right; }
+.dk-flip { aspect-ratio: 1 / 1.22; }
+.dk-flip-f, .dk-flip-b { padding: 16px 14px; gap: 8px; }
+.dk-flip-t { font-size: 14px; line-height: 1.3; }
+.dk-flip-cta { font-size: 18px; }
+
+.dk-code pre { font-size: 11px; padding: 14px; }
+/* tap hints: the laptop hides "hover" notes on touch; here they say "tap" */
+@media (hover: none) { .dk-hint { display: flex; } }
+.dk-hint { font-size: 21px; }
+.dk-hint svg { width: 40px; height: 44px; } .dk-hint-left svg { width: 44px; height: 26px; }
+.dg-rinfo-hint .dk-hint { margin-left: 0; }
+.dk-tog-btns { flex-wrap: wrap; }
+.dk-tog-btn { flex: none; font-size: 14px; padding: 9px 16px; }
+.dk-tog-btns .dk-hint { flex: 0 0 100%; margin: 4px 0 0; }
+.dk-tog-notes { display: grid; min-height: 0; }
+.dk-tog-note { position: static; grid-area: 1 / 1; font-size: 13px; line-height: 1.45; }
+.dg-jk { top: -30px; } .dg-jchart { margin-top: 52px; }
+
+/* AKID: the ring drawing larger; the metro map keeps its lines and swipes sideways */
+.dg-rings-svg { width: 250px; }
+.dg-era-ic { width: 46px; height: 46px; margin-bottom: 8px; }
+.dg-metro-map { width: calc(100% + 40px); margin: 0 -20px; padding: 0 20px 8px; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; }
+.dg-metro-map::-webkit-scrollbar { display: none; }
+.dg-metro-svg { display: block; left: 20px; width: 760px; }
+.dg-stops { width: 760px; grid-template-columns: repeat(var(--n), 1fr); gap: 0; }
+.dg-stop { padding: calc((var(--mh) + 22) * 1px) 8px 0; text-align: center; }
+.dg-stop-pin { left: 50%; top: 24px; width: 26px; height: calc((var(--mh) - 48) * 1px); transform: translateX(-50%); }
+.dg-stop.is-on .dg-stop-pin { transform: translateX(-50%) scale(1.12); }
+
+/* Perpla: the laptop screen is too small to use here, so a tap opens the demo itself */
+.dk-ifr-open { position: absolute; inset: 0; z-index: 2; }
+
+/* ==========================================================
+   PROJECTS list: photo and name side by side, as on the laptop
+   ========================================================== */
+.pj-head { margin-top: 40px; }
+.pj-note { margin-top: 30px; }
+.pj-bar-list { margin-top: 44px; }
+.pj-bar-list .pc-filter, .pj-bar-list .pc-opts { flex-direction: row; flex-wrap: wrap; gap: 0 18px; }
+.pj-bar-list .pc-opt, .hg-side .pc-opt { font-size: 14px; padding: 10px 0 4px; }
+.pj-list { margin-top: 26px; }
+.pj-item { grid-template-columns: 46% 1fr; column-gap: 14px; margin-bottom: 22px; align-items: start; }
+.pj-item .pc-card { height: auto; aspect-ratio: 400 / 330; }
+.pj-list:hover .pj-item:not(:hover) { opacity: 1; }
+.pj-list:hover .pj-item.off:not(:hover), .pj-item.off { opacity: .4; }
+.pj-txt { padding-top: 0; }
+.pj-name { font-size: 18px; line-height: 1.15; }
+.pj-type { margin-top: 5px; font-size: 10px; letter-spacing: .05em; } .pj-yr { font-size: 11px; }
+.pj-sum { margin-top: 7px; font-size: 12.5px; line-height: 1.4; }
+.pj-item > .pj-cred { display: none; }
+
+/* tapped cells of the severity matrices */
+.dg-cell.is-tapped { background: #1e34c4 !important; transform: scale(1.06); }
+.dg-cell.is-tapped .dg-cell-t { opacity: 1; color: #fff; }
+
+/* tablets and narrow windows: these pages had no side margin at all */
+@media (min-width: 600px) {
+  .hg, .hg-meta, .pj, .ct-set, .an-grid { width: auto; margin-left: 20px; margin-right: 20px; }
+  .ct-name, .an-name { margin-right: 0; }
+  .pj-item { grid-template-columns: 34% 1fr; }
+}
+
+/* ---------- home ---------- */
+.hg-hero { margin-top: 40px; }
+.hg-hero .statement { font-size: clamp(30px, 8.6vw, 52px); }
+
+/* ---------- about ---------- */
+.col { margin-top: 104px; }
+.col .fd.is-in { opacity: max(.5, var(--o, 1)); } /* no hover on a phone to bring the faded text back */
+.col-field { top: 112px; height: 90px; }
+.col-row { display: none; }
+.col-row:nth-child(1) { display: block; top: 8px !important; }
+.col-row:nth-child(2) { display: block; top: 36px !important; left: calc(-1100 * var(--u)); }
+.col-p, .col-list li { font-size: 15px; text-align: left; }
+
+/* ---------- contact ---------- */
+.ct { padding: 56px 0 40px; }
+.ct-socs { padding: 18px 14px; } .ct-soc svg { width: 74px; }
+
+/* ---------- anti-portfolio: scene and bulb side by side ---------- */
+.an { padding-top: 56px; }
+.an .an-grid:has(.an-stage) { grid-template-columns: 1fr 31%; column-gap: 10px; }
+.an .an-grid:has(.an-stage) .an-name { grid-column: 1 / -1; }
+.an-stage { grid-column: 1; grid-row: 2; aspect-ratio: auto; height: 232px; }
+.an-side { grid-column: 2; grid-row: 2; display: contents; }
+.an-tile { grid-column: 2; grid-row: 2; height: 232px; } .an-bulb { width: 74px; }
+.an-cap { grid-column: 1 / -1; grid-row: 3; margin: 4px 0 0; font-size: 12px; }

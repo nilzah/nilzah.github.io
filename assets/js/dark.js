@@ -974,6 +974,25 @@ NZ.dark = function (p, host) {
     fit(); if (window.ResizeObserver) new ResizeObserver(fit).observe(el); else window.addEventListener("resize", fit);
   });
 
+  /* small screens: the demo inside the laptop is too small to use, so a tap opens it full screen */
+  if (window.matchMedia && window.matchMedia("(max-width: 999px)").matches) {
+    host.querySelectorAll(".dk-lap .dk-ifr").forEach(function (el) {
+      var a = document.createElement("a");
+      a.className = "dk-ifr-open"; a.href = el.querySelector("iframe").getAttribute("src");
+      a.setAttribute("aria-label", "Open the live demo full screen");
+      el.appendChild(a);
+      var note = el.closest(".dk-lap").parentNode.querySelector(".dk-lap-note span");
+      if (note) note.textContent = "it's live, tap to open it. all sample data";
+    });
+  }
+
+  /* touch screens have no hover: the notes say "tap" there */
+  if (window.matchMedia && window.matchMedia("(hover: none)").matches) {
+    host.querySelectorAll(".dk-cap, .pb-cap, .dk-hint span").forEach(function (el) {
+      if (/hover/i.test(el.textContent)) el.innerHTML = el.innerHTML.replace(/hover or tap/g, "tap").replace(/Hover/g, "Tap").replace(/hover/g, "tap");
+    });
+  }
+
   /* stage letters: a slow drift, plus a push from scrolling, each line its own way */
   var stLines = host.querySelectorAll(".stg-line");
   if (stLines.length) {
@@ -1138,6 +1157,7 @@ NZ.dark = function (p, host) {
   /* diagrams: hovering or focusing an element lights everything that shares a key with it */
   host.querySelectorAll(".dg").forEach(function (dg) {
     var els = dg.querySelectorAll("[data-k]");
+    var touch = !!(window.matchMedia && window.matchMedia("(hover: none)").matches);
     function light(el, on) {
       var keys = on ? el.getAttribute("data-k").split(" ") : [];
       dg.classList.toggle("is-hl", on);
@@ -1148,10 +1168,21 @@ NZ.dark = function (p, host) {
     }
     els.forEach(function (el) {
       el.addEventListener("mouseenter", function () { light(el, true); });
-      el.addEventListener("mouseleave", function () { light(el, false); });
+      if (!touch) el.addEventListener("mouseleave", function () { light(el, false); });
       el.addEventListener("focus", function () { light(el, true); });
-      el.addEventListener("blur", function () { light(el, false); });
+      if (!touch) el.addEventListener("blur", function () { light(el, false); });
     });
+    /* touch: a tap lights the item and keeps it lit; a tap anywhere else clears it */
+    if (touch) {
+      document.addEventListener("click", function (e) {
+        var el = e.target.closest && e.target.closest("[data-k]");
+        if (el && dg.contains(el)) light(el, true); else light(null, false);
+        var cell = e.target.closest && e.target.closest(".dg-cell");
+        dg.querySelectorAll(".dg-cell").forEach(function (c) { c.classList.toggle("is-tapped", c === cell); });
+      });
+      /* iOS only sends taps from elements that listen for them */
+      dg.addEventListener("click", function () {});
+    }
   });
 
   /* journey diagrams: tabs switch the person, hovering or choosing a step shows its detail */
